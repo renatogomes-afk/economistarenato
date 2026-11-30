@@ -1,0 +1,199 @@
+{
+ "data": "2026-11-29",
+ "gerado_em": "2026-11-30 08:50 UTC",
+ "inicio_acompanhamento": "2026-11-22",
+ "btc_usd": {
+  "fech": 59938.8,
+  "anterior": 61163.01,
+  "alta": 64520.28,
+  "baixa": 57208.75
+ },
+ "ptax": 5.543,
+ "votos": 3,
+ "votos_antes": 3,
+ "votos_por_sinal": {
+  "Média de 40 semanas": false,
+  "Cruzamento 10 x 40 semanas": true,
+  "IFR semanal (30/70)": true,
+  "Rompimento 20 semanas": false,
+  "MACD semanal": false,
+  "Topos e fundos (Dow)": false,
+  "Faixas de percentis 52 semanas": true
+ },
+ "votos_por_sinal_antes": {
+  "Média de 40 semanas": false,
+  "Cruzamento 10 x 40 semanas": true,
+  "IFR semanal (30/70)": true,
+  "Rompimento 20 semanas": false,
+  "MACD semanal": false,
+  "Topos e fundos (Dow)": false,
+  "Faixas de percentis 52 semanas": true
+ },
+ "estrategias": [
+  {
+   "nome": "Comprar e segurar",
+   "antes": true,
+   "agora": true,
+   "operou": false,
+   "preco_usd": null,
+   "ordem_book": null,
+   "semana_brl": -0.07758,
+   "semana_usd": -0.02002,
+   "desde_lancamento_brl": -0.07758,
+   "btc": 1.0
+  },
+  {
+   "nome": "Média de 40 semanas",
+   "antes": false,
+   "agora": false,
+   "operou": false,
+   "preco_usd": null,
+   "ordem_book": {
+    "tipo": "compra",
+    "nivel_usd": 71733.86
+   },
+   "semana_brl": 0.00203,
+   "semana_usd": 0.00075,
+   "desde_lancamento_brl": 0.00203,
+   "btc": 0.4709
+  },
+  {
+   "nome": "Cruzamento 10 x 40 semanas",
+   "antes": true,
+   "agora": true,
+   "operou": false,
+   "preco_usd": null,
+   "ordem_book": null,
+   "semana_brl": -0.07758,
+   "semana_usd": -0.02002,
+   "desde_lancamento_brl": -0.07758,
+   "btc": 0.68153
+  },
+  {
+   "nome": "IFR semanal (30/70)",
+   "antes": true,
+   "agora": true,
+   "operou": false,
+   "preco_usd": null,
+   "ordem_book": null,
+   "semana_brl": -0.07758,
+   "semana_usd": -0.02002,
+   "desde_lancamento_brl": -0.07758,
+   "btc": 0.03349
+  },
+  {
+   "nome": "Rompimento 20 semanas",
+   "antes": false,
+   "agora": false,
+   "operou": false,
+   "preco_usd": null,
+   "ordem_book": {
+    "tipo": "compra",
+    "nivel_usd": 86507.11
+   },
+   "semana_brl": 0.00203,
+   "semana_usd": 0.00075,
+   "desde_lancamento_brl": 0.00203,
+   "btc": 1.30336
+  },
+  {
+   "nome": "MACD semanal",
+   "antes": false,
+   "agora": false,
+   "operou": false,
+   "preco_usd": null,
+   "ordem_book": null,
+   "semana_brl": 0.00203,
+   "semana_usd": 0.00075,
+   "desde_lancamento_brl": 0.00203,
+   "btc": 1.63497
+  },
+  {
+   "nome": "Topos e fundos (Dow)",
+   "antes": false,
+   "agora": false,
+   "operou": false,
+   "preco_usd": null,
+   "ordem_book": {
+    "tipo": "compra",
+    "nivel_usd": 86507.11
+   },
+   "semana_brl": 0.00203,
+   "semana_usd": 0.00075,
+   "desde_lancamento_brl": 0.00203,
+   "btc": 2.0316
+  },
+  {
+   "nome": "Faixas de percentis 52 semanas",
+   "antes": true,
+   "agora": true,
+   "operou": false,
+   "preco_usd": null,
+   "ordem_book": null,
+   "semana_brl": -0.07758,
+   "semana_usd": -0.02002,
+   "desde_lancamento_brl": -0.07758,
+   "btc": 0.0155
+  },
+  {
+   "nome": "Consenso 7 x 0",
+   "antes": true,
+   "agora": true,
+   "operou": false,
+   "preco_usd": null,
+   "ordem_book": null,
+   "semana_brl": -0.07758,
+   "semana_usd": -0.02002,
+   "desde_lancamento_brl": -0.07758,
+   "btc": 0.02859
+  },
+  {
+   "nome": "Consenso 6 x 1",
+   "antes": true,
+   "agora": true,
+   "operou": false,
+   "preco_usd": null,
+   "ordem_book": null,
+   "semana_brl": -0.07758,
+   "semana_usd": -0.02002,
+   "desde_lancamento_brl": -0.07758,
+   "btc": 0.14689
+  },
+  {
+   "nome": "Consenso 5 x 2",
+   "antes": true,
+   "agora": true,
+   "operou": false,
+   "preco_usd": null,
+   "ordem_book": null,
+   "semana_brl": -0.07758,
+   "semana_usd": -0.02002,
+   "desde_lancamento_brl": -0.07758,
+   "btc": 1.8535
+  },
+  {
+   "nome": "Consenso 4 x 3",
+   "antes": false,
+   "agora": false,
+   "operou": false,
+   "preco_usd": null,
+   "ordem_book": null,
+   "semana_brl": 0.00203,
+   "semana_usd": 0.00075,
+   "desde_lancamento_brl": 0.00203,
+   "btc": 2.23521
+  },
+  {
+   "nome": "Só CDI",
+   "antes": false,
+   "agora": false,
+   "operou": false,
+   "preco_usd": null,
+   "ordem_book": null,
+   "semana_brl": 0.00203,
+   "semana_usd": 0.00077,
+   "desde_lancamento_brl": 0.00203,
+   "btc": 0.01667
+  }
+ ]
+}
