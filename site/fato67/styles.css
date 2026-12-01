@@ -128,3 +128,26 @@ p.mini{margin:4px 0 6px}
 .tb-corpo{padding:8px 32px;text-align:justify}.tb-corpo table{margin:8px 0;font-size:13px}.tb-corpo th,.tb-corpo td{border:1px solid #ccc;color:#111}
 .tb-ass{text-align:center;padding:40px 24px 32px;font-size:13px}.tb-linha{width:260px;border-top:1px solid #111;margin:0 auto 6px}
 @media print{body,#print{background:#fff!important}#print .tb-pg{padding:0}#print .tb{font-size:12pt}#print .tb-corpo{padding:8mm 18mm}@page{margin:10mm}}
+
+/* Navegação (01/12/2026): busca, contadores, atalhos e voltar */
+.lupa{margin-left:auto;background:#000;color:#fff;border-color:#444;min-height:36px;padding:6px 10px;display:inline-flex;align-items:center}
+.lupa.on{border-color:var(--accent);color:var(--accent)}
+.lupa+.google,#empresa:not([hidden])+.lupa{margin-left:8px}
+#empresa:not([hidden])~.lupa{margin-left:8px}
+nav a{position:relative}
+.badge{display:inline-block;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:#e53935;color:#fff;font:700 11px/18px Roboto,sans-serif;text-align:center;vertical-align:1px}
+.atalhos{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px}
+.atalhos a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:76px;padding:10px 6px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;text-align:center;line-height:1.2}
+.atalhos a span{font-size:22px;line-height:1;color:var(--good)}
+.atalhos a:active{background:var(--tint)}
+.volta{position:sticky;top:0;z-index:5;background:var(--bg);margin:-8px 0 8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.volta a{display:inline-flex;align-items:center;gap:6px;min-height:40px;font-weight:600;text-decoration:none;font-size:15px}
+.volta a span{font-size:24px;line-height:1}
+ul.busca li{padding:0}ul.busca a{display:block;padding:10px 0;color:var(--ink);text-decoration:none}
+#q{font-size:17px;margin:0 0 4px}
+@media (max-width:700px){
+  .atalhos{grid-template-columns:repeat(3,1fr)}
+  .badge{position:absolute;top:0;left:calc(50% + 4px);margin:0}
+  .volta{margin:-16px -12px 8px;padding:6px 12px}
+  .lupa{margin-left:auto}
+}
