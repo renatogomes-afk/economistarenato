@@ -340,12 +340,10 @@ Valores vigentes em {data_curta}.
       <div class="tb-ass"><div class="tb-linha"></div>${esc(e.responsavel || '')}${e.responsavel_cargo ? '<br>' + esc(e.responsavel_cargo) : ''}<br>${esc(razao)}</div></div>`;
   }
 
-  const views = {
-    rotinas() {
-      const hoje = iso(today);
-      const saldoPend = D.saldos.filter(s => s.tipo === 'PJ' && s.data !== hoje);
-      // "Para fazer hoje": tudo que pede um toque, com a ação na própria linha
-      const t = [];
+  // "Para fazer hoje": tudo que pede um toque, com a ação na própria linha (também alimenta o contador da aba)
+  function listaHoje() {
+    const t = [];
+  const hoje = iso(today);
       abertas().filter(p => p.venc <= addDays(1)).sort((a, b) => a.venc.localeCompare(b.venc)).forEach(p => t.push(
         `<li class="todo"><div><strong>Pagar ${esc(p.desc)}</strong> · ${brl(p.valor)}<div class="${p.venc < hoje ? 'bad' : 'muted'}">${p.venc < hoje ? `vencida em ${dt(p.venc)}` : p.venc === hoje ? 'vence hoje' : 'vence amanhã'}</div></div>${real() && p.id ? `<button data-paga="${p.id}">Paguei</button>` : ''}</li>`));
       D.receber.filter(r => r.venc <= hoje).forEach(r => t.push(
@@ -357,7 +355,82 @@ Valores vigentes em {data_curta}.
       const semConc = (D.extrato || []).filter(x => x.id && !x.conciliado).length;
       if (semConc) t.push(`<li class="todo"><div><strong>Conciliar o extrato</strong><div class="muted">${semConc} lançamento(s) ainda sem conta ligada</div></div><a class="btn" href="#contas">Conciliar</a></li>`);
       const ents = D.entrada.filter(e => !e.feito);
-      if (ents.length) t.unshift(`<li class="todo"><div><strong>Triar ${ents.length} documento(s) que chegaram</strong><div class="muted">${esc(ents.slice(0, 2).map(e => e.nome).join(', '))}${ents.length > 2 ? '…' : ''}</div></div><a class="btn primary" href="#entrada">Triar</a></li>`);
+        if (ents.length) t.unshift(`<li class="todo"><div><strong>Triar ${ents.length} documento(s) que chegaram</strong><div class="muted">${esc(ents.slice(0, 2).map(e => e.nome).join(', '))}${ents.length > 2 ? '…' : ''}</div></div><a class="btn primary" href="#entrada">Triar</a></li>`);
+    return t;
+  }
+  // Contadores de pendências nas abas do menu
+  function pendencias() {
+    const hoje = iso(today);
+    return {
+      rotinas: listaHoje().length + (D.saldos.some(s => s.tipo === 'PJ' && s.data !== hoje) ? 1 : 0),
+      pis: D.pis.filter(p => p.status !== 'enviada').length,
+      contas: abertas().filter(p => p.venc <= hoje).length + (D.extrato || []).filter(x => x.id && !x.conciliado).length,
+      arquivo: D.certidoes.filter(c => situacao(c.nome).cls !== 'enviado').length };
+  }
+  function contadores() {
+    const n = pendencias();
+    document.querySelectorAll('nav a').forEach(a => {
+      const k = a.getAttribute('href').slice(1); let b = a.querySelector('.badge');
+      if (!b) { b = document.createElement('b'); b.className = 'badge'; a.appendChild(b); }
+      b.textContent = n[k] > 99 ? '99+' : n[k] || ''; b.hidden = !n[k];
+      b.setAttribute('aria-label', n[k] ? `${n[k]} pendente(s)` : '');
+    });
+    if (real() && navigator.setAppBadge) (n.rotinas ? navigator.setAppBadge(n.rotinas) : navigator.clearAppBadge()).catch(() => {});
+  }
+
+  // ---- navegação: nome de cada tela, botão voltar e busca ----
+  const ABAS = { rotinas: 'Rotinas', painel: 'Painel', pis: 'Envios', contas: 'Contas', arquivo: 'Arquivo', cadastros: 'Cadastros',
+    entrada: 'Caixa de entrada', certidoes: 'Renovação de certidões', modelos: 'Documentos com timbrado', resumo: 'Resumo do dia', busca: 'Busca' };
+  const rota = h => { const [r, x] = h.split('/'); return [{ bancos: 'contas', financeiro: 'contas', documentos: 'arquivo', envios: 'pis', inicio: 'rotinas', hoje: 'rotinas', '': 'rotinas' }[r] || r, x]; };
+  const nomeTela = h => { const [r, x] = rota(h); if (r === 'pis' && x) return x === 'nova' ? 'Nova PI' : 'PI ' + x; if (r === 'modelos' && x) return x; return ABAS[r] || 'Voltar'; };
+  const pilha = [], posicoes = {};
+  // Volta para a tela de onde veio (com a mesma posição na lista); se abriu direto, para a tela-mãe
+  const voltar = mae => { const ant = pilha[pilha.length - 2], alvo = ant !== undefined ? ant : mae;
+    return `<div class="volta"><a href="#${esc(alvo)}" data-voltar="${esc(alvo)}"><span aria-hidden="true">‹</span> ${esc(nomeTela(alvo))}</a></div>`; };
+  const semAcento = t => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  let buscaQ = '';
+  const TELAS = [
+    ['Rotinas (início)', 'o que fazer hoje', '#rotinas'], ['Painel financeiro', 'saldo, fluxo de caixa, próximos 7 dias', '#painel'],
+    ['Envios', 'PIs e processos', '#pis'], ['Nova PI', 'cadastrar pedido de inserção', '#pis/nova'],
+    ['Subir documento', 'caixa de entrada: certidão, boleto, guia, NF', '#entrada'], ['Lançar conta', 'nova conta a pagar ou a receber', '#contas/nova'],
+    ['Informar saldo', 'saldo do banco hoje', '#contas/saldo'], ['Importar extrato', 'OFX ou CSV do banco', '#contas/extrato'],
+    ['Contas', 'a pagar, a receber, conciliar extrato', '#contas'], ['Arquivo', 'documentos por mês, gavetas', '#arquivo'],
+    ['Renovação de certidões', 'onde emitir, o que vence', '#certidoes'], ['Documentos com timbrado', 'declarações, tabela de preços', '#modelos'],
+    ['Resumo do dia', 'mensagem para o WhatsApp', '#resumo'], ['Cadastros', 'clientes, agências, e-mails, empresa', '#cadastros']];
+  function resultados(q) {
+    const palavras = semAcento(q).split(/\s+/).filter(Boolean);
+    const bate = (...campos) => { const t = ' ' + semAcento(campos.join(' ')).replace(/[^\w.,@$#-]+/g, ' '); return palavras.every(w => t.includes(' ' + w)); };  // cada palavra casa com o começo de uma palavra
+    const valores = v => v ? `${v} ${fmt(v)} ${fmt(v).replace(/\./g, '')} ${brl(v)}` : '';
+    const g = [];
+    const grupo = (titulo, itens) => { if (itens.length) g.push(`<h2 class="etapa">${titulo} <span class="muted">${itens.length}</span></h2><div class="card"><ul class="alerts busca">${itens.slice(0, 8).map(([t, d, h]) =>
+      `<li><a href="${esc(h)}"><strong>${esc(t)}</strong>${d ? `<div class="muted">${esc(d)}</div>` : ''}</a></li>`).join('')}</ul>${itens.length > 8 ? `<p class="muted mini">e mais ${itens.length - 8}: refine a busca.</p>` : ''}</div>`); };
+    if (!palavras.length) { grupo('Telas e atalhos', TELAS); return g.join(''); }
+    grupo('Telas e atalhos', TELAS.filter(([t, d]) => bate(t, d)));
+    grupo('PIs', D.pis.filter(p => bate('pi', p.numero, p.orgao, p.cliente, p.proposta, p.projeto, p.negocio, p.campanha, valores(p.valor), p.status))
+      .map(p => [`PI ${p.numero} · ${p.orgao}`, `${p.cliente} · ${p.status === 'enviada' ? 'enviada' : proximo(p).txt}`, '#pis/' + encodeURIComponent(p.numero)]));
+    grupo('Contas a pagar', abertas().filter(p => bate(p.desc, p.fornecedor, p.categoria, p.origem, valores(p.valor), 'pagar'))
+      .map(p => [p.desc, `${brl(p.valor)} · vence ${dt(p.venc)}${p.fornecedor && p.fornecedor !== '—' ? ' · ' + p.fornecedor : ''}`, '#contas']));
+    grupo('A receber', D.receber.filter(r => bate(r.cliente, r.ref, valores(r.valor), 'receber'))
+      .map(r => [r.cliente, `${brl(r.valor)} · ${r.ref || ''} · previsto ${dt(r.venc)}`, '#contas']));
+    grupo('Documentos', D.certidoes.filter(c => bate(c.nome, 'certidao documento')).map(c => [c.nome, situacao(c.nome).txt, ehRegistro(c.nome) || ehProprio(c.nome) ? '#arquivo' : '#certidoes'])
+      .concat(modelosTodos().filter(m => !cert(m.nome) && bate(m.nome, 'timbrado modelo')).map(m => [m.nome, 'documento com timbrado', '#modelos/' + encodeURIComponent(m.nome)])));
+    grupo('Caixa de entrada', D.entrada.filter(e => !e.feito && bate(e.nome, e.de, e.assunto)).map(e => [e.nome, e.de ? 'de ' + e.de : 'esperando triagem', '#entrada']));
+    grupo('Clientes e agências', D.orgaos.filter(o => bate(o.nome, o.razao_social, o.cnpj, o.email, 'orgao cliente')).map(o => [o.nome, `cliente (órgão)${o.registro ? ' · ' + o.registro : ''}`, '#cadastros'])
+      .concat(D.agencias.filter(a => bate(a.nome, a.cnpj, a.padrao, a.atendentes.map(x => x.nome + ' ' + x.email + ' ' + x.cliente).join(' '), 'agencia'))
+        .map(a => [a.nome, `agência${a.padrao ? ' · ' + a.padrao : ''}`, '#cadastros'])));
+    return g.length ? g.join('') : `<p class="muted">Nada encontrado para "${esc(q)}". Tente o número da PI, o nome do órgão, da agência ou um valor.</p>`;
+  }
+
+  const views = {
+    busca() {
+      return `<h1>Buscar</h1><p class="sub">PI, órgão, agência, conta, valor, documento ou o nome de uma tela.</p>
+      <div class="form"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ex.: 10234, Assembleia, DAS, 2.250" value="${esc(buscaQ)}" aria-label="Buscar"></div>
+      <div id="q-out">${resultados(buscaQ)}</div>`;
+    },
+    rotinas() {
+      const hoje = iso(today);
+      const saldoPend = D.saldos.filter(s => s.tipo === 'PJ' && s.data !== hoje);
+      const t = listaHoje(), semConc = (D.extrato || []).filter(x => x.id && !x.conciliado).length, ents = D.entrada.filter(e => !e.feito);
       // Rotinas fixas da empresa, cada uma com a situação de agora
       const ext = D.extrato || [], ultExt = ext.length ? ext.map(x => x.data).sort().pop() : null;
       const certRuins = D.certidoes.filter(c => situacao(c.nome).cls !== 'enviado').length;
@@ -371,8 +444,12 @@ Valores vigentes em {data_curta}.
         ['Todo mês', `Arquivo de ${nomeMes(iso(today).slice(0, 7))}: manter certidões e registros em dia`, certRuins ? ['classificar', `${certRuins} para atualizar`] : ['enviado', 'em dia'], '#arquivo'],
         ['A cada PI', 'NF, prints e envio do processo', emAndamento ? ['pendente', `${emAndamento} em andamento`] : ['enviado', 'nenhuma pendente'], '#pis']];
       return `<h1>${saudacao()}, ${esc(primeiro())}</h1><p class="sub">Rotinas de ${dt(hoje)}${real() ? ' · ' + esc(D.empresa.nome) : ''}</p>
+      <div class="atalhos">
+        <a href="#entrada"><span aria-hidden="true">⇪</span>Subir documento</a><a href="#pis/nova"><span aria-hidden="true">✉</span>Nova PI</a>
+        <a href="#contas/nova"><span aria-hidden="true">＋</span>Lançar conta</a><a href="#contas/extrato"><span aria-hidden="true">⇩</span>Importar extrato</a>
+        <a href="#resumo"><span aria-hidden="true">✆</span>Resumo no WhatsApp</a><a href="#busca"><span aria-hidden="true">⌕</span>Buscar</a></div>
       ${saldoPend.length ? cartaoSaldo(true) : ''}
-      <div class="card" style="margin-bottom:12px"><div class="head" style="margin:0"><strong>Para fazer hoje</strong><a class="btn" href="#entrada">+ Subir documento</a></div>
+      <div class="card" style="margin-bottom:12px"><strong>Para fazer hoje</strong>
         ${t.length ? `<ul class="alerts">${t.join('')}</ul>` : `<p class="good" style="margin:8px 0 0">Tudo em dia.${saldoPend.length ? ' Só falta o saldo acima.' : ''}</p>`}</div>
       <div class="card"><strong>Rotinas da empresa</strong><ul class="alerts">${rot.map(([q, o, st, h]) => `<li class="todo"><div><span class="muted">${q}</span><div><strong>${o}</strong></div></div>${st ? `<a href="${h}"><span class="tag ${st[0]}">${st[1]}</span></a>` : `<a class="btn" href="${h}">Abrir</a>`}</li>`).join('')}</ul></div>`;
     },
@@ -409,7 +486,7 @@ Valores vigentes em {data_curta}.
         <td class="num">${brl(r.valor)}${real() && r.id ? `<div><button class="link" data-recebi="${r.id}">recebi</button></div>` : ''}</td></tr>`).join('');
       return `<h1>Contas</h1><p class="sub">Linha de produção em três etapas: lançar as contas, atualizar o banco e conciliar um com o outro.</p>
       <h2 class="etapa"><span>1</span> Lançar contas a pagar e a receber</h2>
-      <details class="card form" style="margin-bottom:12px"><summary><strong>+ Nova conta</strong></summary>
+      <details class="card form" id="nc-card" style="margin-bottom:12px"><summary><strong>+ Nova conta</strong></summary>
         <div class="seg" role="group"><button type="button" class="on" data-nc="pagar">A pagar</button><button type="button" data-nc="receber">A receber</button></div><input type="hidden" id="nc-tipo" value="pagar">
         <label><span id="nc-l1">Descrição</span><input id="nc-desc" placeholder="ex.: Aluguel"></label>
         <label><span id="nc-l2">Observação (opcional)</span><input id="nc-ref" placeholder="ex.: fornecedor, nº do boleto"></label>
@@ -422,7 +499,7 @@ Valores vigentes em {data_curta}.
         <div class="btns"><button class="primary" id="wa-go">Ler mensagens</button></div><div id="wa-out"></div></details>
       <h2 class="etapa"><span>2</span> Atualizar o banco</h2>
       ${cartaoSaldo(false)}
-      <div class="card form" style="margin-bottom:12px"><strong>Importar extrato</strong>
+      <div class="card form" id="ex-card" style="margin-bottom:12px"><strong>Importar extrato</strong>
         <p class="muted">C6 e Banco do Brasil: extrato › exportar › OFX. Mercado Pago: Seu dinheiro › Relatórios › CSV. Importar de novo o mesmo período não duplica.</p>
         <label>Conta<select id="ex-conta">${contas.map(s => `<option value="${esc(s.id || '')}">${esc(s.conta)}</option>`).join('')}</select></label>
         <label>Arquivo (.ofx ou .csv)<input type="file" id="ex-file" accept=".ofx,.csv,.txt,text/csv,application/x-ofx"></label>
@@ -450,7 +527,7 @@ Valores vigentes em {data_curta}.
         const dst = destino(pi.cliente, pi.orgao);
         const px = proximo(pi), up = (tipo, txt, multi) => real() ? `<label class="btn up${multi === 'p' ? ' primary' : ''}">${txt}<input type="file" class="pi-up" data-tipo="${tipo}" accept="${tipo === 'print' ? 'image/*,application/pdf' : 'application/pdf,image/*'}" ${tipo === 'print' ? 'multiple' : ''} hidden></label>` : '';
         const mail = real() && dst.email ? `<a class="btn${px.cls === 'enviado' && pi.status !== 'enviada' ? ' primary' : ''}" href="mailto:${esc(dst.email)}?subject=${encodeURIComponent(assunto(pi))}&body=${encodeURIComponent(corpo(pi))}">Abrir e-mail</a>` : '';
-        return `<p><a href="#pis">← PIs</a></p><h1>PI ${esc(pi.numero)}</h1><p class="sub">${esc(pi.orgao)} · ${esc(pi.cliente)}</p>
+        return `${voltar('pis')}<h1>PI ${esc(pi.numero)}</h1><p class="sub">${esc(pi.orgao)} · ${esc(pi.cliente)}</p>
         <div class="card destaque" style="margin-bottom:12px"><span class="tag ${px.cls}">${pi.status === 'enviada' ? 'enviada' : px.cls === 'enviado' ? 'pronta' : 'pendente'}</span>
           <p style="margin:8px 0 0"><strong>${esc(px.txt)}</strong></p>
           <div class="btns wrap">${px.nf ? '<a class="btn primary" href="#" data-abrir="nf-card">Dados da NF</a>' + up('nf', '+ Anexar NF') : ''}${px.prints ? up('print', '+ Anexar prints', 'p') : ''}${px.docs ? '<a class="btn primary" href="#arquivo">Atualizar documentos</a>' : ''}
@@ -486,7 +563,7 @@ Valores vigentes em {data_curta}.
         return i === 3 ? `<details style="margin-top:16px"><summary><strong>${n} (${l.length})</strong></summary>${l.map(cartao).join('')}</details>` : `<h2 class="etapa"><span>${i + 1}</span> ${n}</h2>${l.map(cartao).join('')}`; }).join('')}`;
     },
     novaPi() {
-      return `<p><a href="#pis">← PIs</a></p><h1>Nova PI</h1><p class="sub">Escolha o órgão e a plataforma junta os documentos certos e monta o e-mail.</p>
+      return `${voltar('pis')}<h1>Nova PI</h1><p class="sub">Escolha o órgão e a plataforma junta os documentos certos e monta o e-mail.</p>
       <div class="card form"><label>Número da PI<input id="f-num" inputmode="numeric" placeholder="ex.: 10250"></label>
         <label>Cliente final (órgão)<select id="f-org">${D.orgaos.map(o => `<option>${esc(o.nome)}</option>`).join('')}</select></label>
         <label>Agência<select id="f-cli">${D.agencias.map(a => `<option>${esc(a.nome)}</option>`).join('')}</select></label>
@@ -646,7 +723,7 @@ Valores vigentes em {data_curta}.
           ${rem ? `<label class="check f-sempre"><input type="checkbox" class="t-sempre" ${regra && regra.automatico ? 'checked' : ''}> Daqui pra frente, fazer isso sozinho com o que vier de ${esc(rem)}</label>${regra ? `<p class="muted" style="margin:4px 0 0">Você já escolheu "${esc(DESTINOS[regra.destino])}" para este remetente ${regra.vezes} vez(es).</p>` : ''}` : ''}
           <div class="btns"><button class="primary t-ok" ${real() ? '' : 'disabled title="Demonstração"'}>Confirmar</button></div></div>`; };
       const lista = D.entrada.map((e, i) => (e.feito ? '' : card(e, i))).join('');
-      return `<p><a href="#rotinas">← Rotinas</a></p><h1>Caixa de entrada</h1><p class="sub">Documentos e cobranças que chegaram. A plataforma lê o PDF e sugere o destino; você confirma ou troca. Cada escolha vira regra para o mesmo remetente.</p>
+      return `${voltar('rotinas')}<h1>Caixa de entrada</h1><p class="sub">Documentos e cobranças que chegaram. A plataforma lê o PDF e sugere o destino; você confirma ou troca. Cada escolha vira regra para o mesmo remetente.</p>
       <div class="card form" style="margin-bottom:12px"><strong>Subir documento</strong><p class="muted">Certidão, boleto, DAS, nota fiscal, print… pode escolher vários de uma vez.</p>
         <label class="btn up primary">Escolher arquivos<input type="file" id="ent-up" accept="application/pdf,image/*" multiple hidden></label><div id="ent-out"></div></div>
       ${lista || '<p class="muted">Nada esperando triagem.</p>'}`;
@@ -664,7 +741,7 @@ Valores vigentes em {data_curta}.
             <label>Validade de costume (dias)<input id="td-dias-${esc(c.nome)}" inputmode="numeric" value="${esc(t.validade_dias || '')}"></label>
             <label>Como emitir (lembrete)<input id="td-como-${esc(c.nome)}" value="${esc(t.como || '')}"></label>
             <div class="btns"><button data-td-save="${esc(c.nome)}" ${dis}>Guardar</button></div></details></div>`; };
-      return `<p><a href="#arquivo">← Arquivo</a></p><h1>Renovação de certidões</h1>
+      return `${voltar('arquivo')}<h1>Renovação de certidões</h1>
       <p class="sub">Todo dia 1 esta lista vai para as Rotinas com as certidões que vencem nos próximos 30 dias, para nenhuma vencer no meio de um processo.</p>
       <div class="card destaque" style="margin-bottom:12px"><strong>${pend.length ? `${pend.length} para renovar agora` : 'Tudo válido pelos próximos 30 dias'}</strong>
         <p class="muted" style="margin:6px 0 0">Para cada uma: toque em "Emitir no site oficial", cole o CNPJ, resolva o "não sou robô" e baixe o PDF. Depois "Guardar a nova" (ou encaminhe o PDF para a caixa de entrada): a plataforma lê a validade sozinha e a nova versão passa a ir nos processos.</p></div>
@@ -679,7 +756,7 @@ Valores vigentes em {data_curta}.
       const m = sel && todos.find(x => x.nome === sel);
       if (m) {
         const vars = NFx.varsEmpresa(empDados(), iso(today)), livres = NFx.faltando(m.corpo, vars), c = cert(m.nome);
-        return `<p><a href="#modelos">← Documentos com timbrado</a></p><h1>${esc(m.nome)}</h1><p class="sub">Data e dados da empresa entram sozinhos. Preencha o que for deste documento, gere o PDF e assine com o certificado digital.</p>
+        return `${voltar('modelos')}<h1>${esc(m.nome)}</h1><p class="sub">Data e dados da empresa entram sozinhos. Preencha o que for deste documento, gere o PDF e assine com o certificado digital.</p>
         <div class="card form" style="margin-bottom:12px"><label>Data do documento<input type="date" id="tb-data" value="${iso(today)}"></label>
           ${livres.map(k => `<label>${esc(k.replace(/_/g, ' '))}<textarea class="tb-campo" data-k="${esc(k)}" rows="${/profission|tabela|lista/.test(k) ? 4 : 1}"></textarea></label>`).join('')}
           ${c ? `<p class="muted">Versão guardada no Arquivo: <span class="tag ${situacao(m.nome).cls}">${situacao(m.nome).txt}</span></p>` : ''}</div>
@@ -696,7 +773,7 @@ Valores vigentes em {data_curta}.
           <label>Texto-base<textarea id="md-corpo-${esc(k)}" rows="12">${esc(x.corpo)}</textarea></label>
           <label>Validade (dias, se o órgão exigir data recente)<input id="md-dias-${esc(k)}" inputmode="numeric" value="${esc(x.validade_dias || '')}"></label>
           <div class="btns"><button class="primary" data-md-save="${esc(k)}" ${x.id ? `data-id="${x.id}"` : ''} ${dis}>${x.base ? 'Usar este texto' : 'Guardar'}</button>${x.id ? `<button class="link perigo" data-md-del="${x.id}" ${dis}>excluir</button>` : ''}</div>`; };
-      return `<p><a href="#arquivo">← Arquivo</a></p><div class="head"><div><h1>Documentos com timbrado</h1><p class="sub">Declarações e tabela de preços que os clientes exigem: o texto-base fica guardado e cada emissão sai com data e dados atualizados.</p></div></div>
+      return `${voltar('arquivo')}<div class="head"><div><h1>Documentos com timbrado</h1><p class="sub">Declarações e tabela de preços que os clientes exigem: o texto-base fica guardado e cada emissão sai com data e dados atualizados.</p></div></div>
       ${todos.map(x => `<div class="card" style="margin-bottom:8px"><div class="head" style="margin:0"><div><strong>${esc(x.nome)}</strong><div class="muted">${x.base ? `texto-base sugerido: revise antes de usar${/\|/.test(x.corpo) ? ' (edite as linhas da tabela uma vez; valem para as próximas)' : ''}` : `campos: ${NFx.campos(x.corpo).map(esc).join(', ') || '—'}`}</div></div>
           ${cert(x.nome) ? `<span class="tag ${situacao(x.nome).cls}">${situacao(x.nome).txt}</span>` : ''}</div>
         <div class="btns wrap"><a class="btn primary" href="#modelos/${encodeURIComponent(x.nome)}">Gerar com timbrado</a></div>
@@ -706,7 +783,7 @@ Valores vigentes em {data_curta}.
     },
     resumo() {
       const msg = textoResumo();
-      return `<p><a href="#painel">← Painel</a></p><h1>Resumo do dia</h1><p class="sub">Prévia da mensagem. O envio automático todo dia de manhã vem numa próxima etapa.</p>
+      return `${voltar('painel')}<h1>Resumo do dia</h1><p class="sub">Prévia da mensagem. O envio automático todo dia de manhã vem numa próxima etapa.</p>
       <div class="phone"><div class="bubble">${esc(msg).replace(/\*(.+?)\*/g, '<strong>$1</strong>')}</div></div>
       <div class="btns" style="justify-content:center"><a class="btn primary" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Mandar no WhatsApp</a></div>`;
     }
@@ -722,6 +799,8 @@ Valores vigentes em {data_curta}.
   const valorBR = s => window.Extrato.num(s);
 
   function bind(route) {
+    const q = document.getElementById('q');
+    if (q) q.addEventListener('input', () => { buscaQ = q.value; document.getElementById('q-out').innerHTML = resultados(buscaQ); });
     const go = document.getElementById('wa-go');
     if (go) go.addEventListener('click', () => {
       const keep = document.getElementById('wa').value;
@@ -1017,14 +1096,39 @@ Valores vigentes em {data_curta}.
     }
   }
   function render() {
-    let [route, sel] = decodeURIComponent(location.hash.slice(1)).split('/');
-    route = { bancos: 'contas', financeiro: 'contas', documentos: 'arquivo', envios: 'pis', inicio: 'rotinas', hoje: 'rotinas' }[route] || route;
+    const hash = decodeURIComponent(location.hash.slice(1));
+    let [route, sel] = rota(hash);
+    // Pilha das telas visitadas: voltar restaura a posição; regravar a mesma tela não pula para o topo
+    const topo = pilha[pilha.length - 1]; if (topo !== undefined) posicoes[topo] = window.scrollY;
+    let modo = 'nova';
+    if (hash === topo) modo = 'mesma';
+    else if (pilha.length > 1 && pilha[pilha.length - 2] === hash) { pilha.pop(); modo = 'volta'; }
+    else { pilha.push(hash); try { history.replaceState({ ant: topo }, ''); } catch (e) { /* ok */ } }
     const r = views[route] && route !== 'novaPi' ? route : 'rotinas';
     document.getElementById('app').innerHTML = views[r](sel);
     const aba = { entrada: 'rotinas', resumo: 'painel', certidoes: 'arquivo', modelos: 'arquivo' }[r] || r;
-    document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + aba));
-    bind(r); window.scrollTo(0, 0);
+    document.querySelectorAll('nav a').forEach(a => { const on = a.getAttribute('href') === '#' + aba; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    document.getElementById('buscar').classList.toggle('on', r === 'busca');
+    contadores();
+    bind(r);
+    window.scrollTo(0, modo === 'nova' ? 0 : posicoes[hash] || 0);
+    if (modo !== 'nova') return;
+    // Atalhos que abrem um pedaço da tela de Contas
+    const ir = (id, foco) => { const el = document.getElementById(id); if (!el) return; if (el.tagName === 'DETAILS') el.open = true; el.scrollIntoView({ block: 'start' }); const f = foco && document.getElementById(foco); if (f) f.focus({ preventScroll: true }); };
+    if (r === 'contas' && sel === 'nova') ir('nc-card', 'nc-desc');
+    if (r === 'contas' && sel === 'extrato') ir('ex-card');
+    if (r === 'contas' && sel === 'saldo') { const c = document.querySelector('input[data-saldo]'); if (c) { c.closest('.card').scrollIntoView({ block: 'start' }); c.focus({ preventScroll: true }); } }
+    if (r === 'busca' && !matchMedia('(pointer:coarse)').matches) document.getElementById('q').focus();
   }
+  // Voltar: se a tela anterior é a de onde veio, usa o voltar do navegador (o botão do Android continua coerente)
+  document.addEventListener('click', ev => {
+    const a = ev.target.closest('[data-voltar]'); if (!a) return;
+    if (history.state && history.state.ant === a.dataset.voltar) { ev.preventDefault(); history.back(); }
+  });
+  // Tocar na aba em que já está: volta para o topo
+  document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => {
+    if (a.getAttribute('href') === '#' + decodeURIComponent(location.hash.slice(1))) window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+  document.getElementById('buscar').addEventListener('click', () => { location.hash = 'busca'; });
 
   // ---- login e troca de modo ----
   let empresaEscolhida = null;

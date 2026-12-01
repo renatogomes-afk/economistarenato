@@ -1,10 +1,16 @@
 {
   "name": "FATO67 · Plataforma financeira",
   "short_name": "FATO67",
-  "start_url": "./#painel",
+  "start_url": "./#rotinas",
   "scope": "./",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#000000",
+  "shortcuts": [
+    { "name": "Subir documento", "url": "./#entrada", "icons": [{ "src": "marca/icone-192.png", "sizes": "192x192" }] },
+    { "name": "Nova PI", "url": "./#pis/nova", "icons": [{ "src": "marca/icone-192.png", "sizes": "192x192" }] },
+    { "name": "Lançar conta", "url": "./#contas/nova", "icons": [{ "src": "marca/icone-192.png", "sizes": "192x192" }] },
+    { "name": "Buscar", "url": "./#busca", "icons": [{ "src": "marca/icone-192.png", "sizes": "192x192" }] }
+  ],
   "icons": [{ "src": "marca/icone-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "marca/icone-270.png", "sizes": "270x270", "type": "image/png" }]
 }
