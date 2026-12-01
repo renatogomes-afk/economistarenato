@@ -1,0 +1,220 @@
+{
+ "data": "2026-11-30",
+ "parcial": false,
+ "gerado_em": "2026-12-01 02:13 UTC",
+ "domingo": "2026-11-29",
+ "btc_usd": {
+  "fech": 59539.5,
+  "alta": 60572.36,
+  "baixa": 57776.63,
+  "ontem": 59938.8,
+  "domingo": 59938.8,
+  "alta_semana": 60572.36,
+  "baixa_semana": 57776.63
+ },
+ "votos_domingo": 3,
+ "votos_agora": 3,
+ "estrategias": [
+  {
+   "nome": "Média de 40 semanas",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": true,
+   "acionada_usd": null,
+   "ordem": {
+    "tipo": "compra",
+    "nivel_usd": 71734.91
+   }
+  },
+  {
+   "nome": "Cruzamento 10 x 40 semanas",
+   "domingo": true,
+   "agora": true,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "IFR semanal (30/70)",
+   "domingo": true,
+   "agora": true,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Rompimento 20 semanas",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": true,
+   "acionada_usd": null,
+   "ordem": {
+    "tipo": "compra",
+    "nivel_usd": 86507.11
+   }
+  },
+  {
+   "nome": "MACD semanal",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Topos e fundos (Dow)",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": true,
+   "acionada_usd": null,
+   "ordem": {
+    "tipo": "compra",
+    "nivel_usd": 86507.11
+   }
+  },
+  {
+   "nome": "Faixas de percentis 52 semanas",
+   "domingo": true,
+   "agora": true,
+   "mudou": false,
+   "book": true,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Consenso 7 x 0",
+   "domingo": true,
+   "agora": true,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Consenso 6 x 1",
+   "domingo": true,
+   "agora": true,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Consenso 5 x 2",
+   "domingo": true,
+   "agora": true,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Consenso 4 x 3",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  }
+ ],
+ "mercado": {
+  "variaveis": [
+   {
+    "rotulo": "S&P 500",
+    "simbolo": "^GSPC",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 7344.72998046875,
+    "anterior": 7297.490234375
+   },
+   {
+    "rotulo": "Nasdaq",
+    "simbolo": "^IXIC",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 24479.20703125,
+    "anterior": 24129.5
+   },
+   {
+    "rotulo": "Dólar (DXY)",
+    "simbolo": "DX-Y.NYB",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 104.39099884033203,
+    "anterior": 104.01000213623047
+   },
+   {
+    "rotulo": "Ouro",
+    "simbolo": "GC=F",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 3617.199951171875,
+    "anterior": 3639.60009765625
+   },
+   {
+    "rotulo": "Juro de 10 anos dos EUA",
+    "simbolo": "^TNX",
+    "unidade": "pb",
+    "aberto": true,
+    "valor": 4.922999858856201,
+    "anterior": 4.935999870300293
+   },
+   {
+    "rotulo": "VIX (medo na bolsa)",
+    "simbolo": "^VIX",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 21.959999084472656,
+    "anterior": 23.809999465942383
+   },
+   {
+    "rotulo": "Ether (ETH)",
+    "simbolo": "ETH-USD",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 1663.5,
+    "anterior": 1654.5
+   }
+  ],
+  "erros": [],
+  "medo_ganancia": {
+   "valor": 19,
+   "classe": "medo extremo"
+  },
+  "manchetes": [
+   {
+    "titulo": "Anthropic's AI finds new way to attack encryption but poses no 'real-world' consequences",
+    "link": "https://www.coindesk.com/tech/2026/11/30/anthropic-s-ai-finds-new-way-to-attack-encryption-but-poses-no-real-world-consequences"
+   },
+   {
+    "titulo": "U.S. Senate committee advances CFTC nominees to final vote",
+    "link": "https://www.coindesk.com/policy/2026/11/30/u-s-senate-committee-advances-cftc-nominees-to-final-vote"
+   },
+   {
+    "titulo": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe",
+    "link": "https://www.coindesk.com/tech/2026/11/30/anthropic-s-claude-discovers-major-cryptography-breakthrough-but-researchers-say-bitcoin-and-ethereum-are-safe"
+   },
+   {
+    "titulo": "AI shopping agents reached half of Black Friday merchants but handled under 1% of orders",
+    "link": "https://www.coindesk.com/business/2026/11/30/ai-shopping-agents-reached-half-of-black-friday-merchants-but-handled-under-1-of-orders"
+   },
+   {
+    "titulo": "Quantum-resistant signatures for bitcoin wallets proposed by Localhost",
+    "link": "https://www.coindesk.com/markets/2026/11/30/do-not-publish-quantum-resistant-signatures-for-bitcoin-wallets-proposed-by-localhost"
+   }
+  ]
+ },
+ "consideracoes": [
+  "Dia de pouca variação: o bitcoin fechou em baixa de 0,7%.",
+  "O bitcoin andou na contramão das bolsas americanas: a Nasdaq subiu 1,4%.",
+  "O índice do dólar (DXY) subiu 0,4%. Dólar forte costuma pesar sobre o bitcoin.",
+  "O índice Fear & Greed do cripto marcava 19 de 100 (medo extremo)."
+ ]
+}
