@@ -4,6 +4,19 @@
   const br = s => s.split('-').reverse().join('/');
   const d = n => { const x = new Date(); x.setHours(0,0,0,0); x.setDate(x.getDate() + n); return x.toISOString().slice(0,10); };
   window.DEMO = {
+    // Dados fictícios da empresa para NF, timbrado e e-mail
+    empresaDemo: { nome: 'Empresa Demonstração', razao_social: 'EMPRESA DEMONSTRACAO COMUNICACAO LTDA', cnpj: '11.222.333/0001-81', site: 'https://empresa.exemplo',
+      endereco: 'Rua Exemplo, 100 - Centro', municipio: 'Cidade Exemplo/UF', cep: '00000-000', telefone: '(00) 0000-0000', email_contato: 'contato@empresa.exemplo',
+      responsavel: 'Fulano de Tal', responsavel_cargo: 'Sócio-administrador',
+      dados_bancarios: 'BANCO EXEMPLO S.A., EMPRESA DEMONSTRACAO COMUNICACAO LTDA, CNPJ:11.222.333/0001-81, AG 0001, CONTA CORRENTE 0000000-0, CHAVE PIX CNPJ: 11222333000181',
+      nf_codigo_nacional: '01.03.01 - Processamento de dados, textos, imagens...', nf_codigo_municipal: '01.03.01.002 - PORTAIS, PROVEDORES DE CONTEUDO E OUTROS SERVICOS DE INFORMACOES NA INTERNET',
+      email_escritorio: 'fiscal@escritorio.exemplo' },
+    tiposDoc: [
+      { tipo: 'CND Federal (Receita e PGFN)', link: 'https://servicos.receitafederal.gov.br/servico/certidoes/', validade_dias: 180, como: 'Certidão de débitos federais, pessoa jurídica, pelo CNPJ.' },
+      { tipo: 'CND Trabalhista (TST)', link: 'https://cndt-certidao.tst.jus.br/inicio.faces', validade_dias: 180, como: 'Emitir certidão, pelo CNPJ.' },
+      { tipo: 'CRF do FGTS', link: 'https://consulta-crf.caixa.gov.br/consultacrf/pages/consultaEmpregador.jsf', validade_dias: 30, como: 'Consulta regularidade do empregador. Vence a cada 30 dias.' }],
+    modelos: [],
+    remetentes: [{ id: 'demo', nome: 'Fulano · Empresa', email: 'fulano@empresa.exemplo', smtp_host: 'smtp.gmail.com', smtp_porta: 465, tem_senha: true }],
     saldos: [
       { conta: 'C6 Bank PJ', tipo: 'PJ', saldo: 48320.55 },
       { conta: 'C6 Bank PF', tipo: 'PF', saldo: 3120.10 },
@@ -37,7 +50,7 @@
     padrao: ['CND Trabalhista (TST)', 'Tabela comercial assinada', 'Declaração de profissionais habilitados'],
     orgaos: [
       // mapeado: false = ainda não sabemos o que o órgão exige, então vai tudo (como o Roger faz hoje)
-      { nome: 'Prefeitura da Capital', registro: 'CERCA Municipal', extras: [], mapeado: false },
+      { nome: 'Prefeitura da Capital', registro: 'CERCA Municipal', extras: [], mapeado: false, razao_social: 'MUNICIPIO DA CAPITAL', cnpj: '11.222.333/0001-81', endereco: 'Praça Central, 1', municipio: 'CAPITAL / UF', cep: '00000-000', email: 'compras@capital.exemplo' },
       { nome: 'Câmara Municipal da Capital', registro: 'CERCA Municipal', extras: [], mapeado: false },
       { nome: 'Governo do Estado', registro: 'CERCA Estadual', extras: ['CND Trabalhista (TST)', 'Tabela comercial assinada', 'Declaração de profissionais habilitados', 'Certidão de falência e concordata', 'Comprovante de inscrição no Simples'], mapeado: true },
       { nome: 'Tribunal de Contas do Estado', registro: 'CERCA Estadual', extras: [], mapeado: false },
@@ -46,7 +59,7 @@
     ],
     // Agência → e-mail padrão e atendentes por cliente (órgão ou município)
     agencias: [
-      { nome: 'Agência Exemplo Um', padrao: 'midia@agencia-um.exemplo', atendentes: [
+      { nome: 'Agência Exemplo Um', cnpj: '11.222.333/0001-81', padrao: 'midia@agencia-um.exemplo', atendentes: [
         { cliente: 'Prefeitura do Município B', nome: 'Ana', email: 'ana@agencia-um.exemplo' },
         { cliente: 'Prefeitura da Capital', nome: 'Bruno', email: 'bruno@agencia-um.exemplo' } ] },
       { nome: 'Agência Exemplo Dois', padrao: 'processos@agencia-dois.exemplo', atendentes: [
@@ -61,11 +74,12 @@
     ],
     // PI = pedido de inserção: a unidade de organização
     pis: [
-      { numero: '10234', orgao: 'Assembleia Legislativa', cliente: 'Agência Exemplo Um', data: d(-2),
+      { numero: '10234', orgao: 'Assembleia Legislativa', cliente: 'Agência Exemplo Um', data: d(-2), proposta: '3010', negocio: 'N-4471', periodos: [{ inicio: d(-9), fim: d(-3) }], valor: 9500, nf_status: 'emitida',
         pasta: { nf: 'NFSe_0151.pdf', prints: ['print_veiculacao_1.jpg', 'print_veiculacao_2.jpg'] }, status: 'pronta' },
-      { numero: '10241', orgao: 'Prefeitura do Município B', cliente: 'Agência Exemplo Um', data: d(0),
+      { numero: '10241', orgao: 'Prefeitura do Município B', cliente: 'Agência Exemplo Um', data: d(0), nf_status: 'pendente',
         pasta: { nf: null, prints: ['print_veiculacao_1.jpg'] }, status: 'pendente' },
-      { numero: '10198', orgao: 'Prefeitura da Capital', cliente: 'Agência Exemplo Um', data: d(-19),
+      { numero: '10198', orgao: 'Prefeitura da Capital', cliente: 'Agência Exemplo Um', data: d(-19), proposta: '2156', projeto: '#2176', campanha: 'Mídia Sites Campanha Exemplo',
+        periodos: [{ inicio: d(-30), fim: d(-27) }, { inicio: d(-24), fim: d(-23) }], valor: 2250, nf_status: 'emitida',
         pasta: { nf: 'NFSe_0147.pdf', prints: ['print_1.jpg', 'print_2.jpg', 'print_3.jpg'] }, status: 'enviada' }
     ],
     pagar: [

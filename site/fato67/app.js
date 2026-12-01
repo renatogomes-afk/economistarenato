@@ -42,6 +42,10 @@
     return { cls: 'enviado', txt: `válida até ${dt(c.validade)}` };
   }
   const orgaoDe = nome => D.orgaos.find(x => x.nome === nome);
+  // Certidões a renovar no mês: vencidas, sem data ou vencendo nos próximos 30 dias (registros e documentos próprios ficam de fora)
+  const ehProprio = n => (D.modelos || []).some(m => m.nome === n) || MODELOS_BASE.some(m => m.nome === n);
+  const certidoesRenovaveis = () => D.certidoes.filter(c => !c.internas && !ehRegistro(c.nome) && !ehProprio(c.nome) && !/simples/i.test(c.nome));
+  const paraRenovar = () => certidoesRenovaveis().filter(c => !c.validade || c.semArquivo || diasAte(c.validade) <= 30);
   // Cliente (órgão) mapeado: só a lista que ele exige. Não mapeado (ou "enviar tudo"): todas as certidões, mais o registro desse órgão.
   // Certificado de registro cadastral (CERCA, CRC): um documento só, emitido pelo órgão, que lista certidões internas
   const ehRegistro = n => D.orgaos.some(x => x.registro === n) || /cerca|crc|registro cadastral/i.test(n) || !!(cert(n) && cert(n).internas);
@@ -76,13 +80,33 @@
     return at ? { email: at.email, txt: `${at.nome}, atendente de ${orgao}` }
       : { email: a.padrao, txt: a.padrao ? 'e-mail padrão da agência (sem atendente para este cliente)' : 'agência ainda sem e-mail cadastrado' };
   }
+  // Todos os e-mails possíveis para o processo: atendente, e-mail padrão da agência e e-mail do próprio órgão
+  function destinatarios(pi) {
+    const a = agenciaDe(pi.cliente), o = orgaoDe(pi.orgao), l = [];
+    if (a) a.atendentes.filter(x => x.cliente === pi.orgao).forEach(x => l.push({ email: x.email, txt: `${x.nome || 'atendente'} (${a.nome}, atende ${pi.orgao})` }));
+    if (a && a.padrao) l.push({ email: a.padrao, txt: `e-mail padrão da ${a.nome}` });
+    if (o && o.email) l.push({ email: o.email, txt: `e-mail de ${o.nome}` });
+    return l.filter((x, i) => l.findIndex(y => y.email === x.email) === i);
+  }
   const manualDe = (agencia, orgao) => D.manuais.find(m => m.agencia === agencia && m.cliente === orgao);
   const passos = (agencia, orgao) => (manualDe(agencia, orgao) || { passos: D.passosPadrao }).passos;
 
   // Anexos da PI: começa pela regra do órgão; o Roger marca e desmarca
   const docsPi = pi => (pi.sel = pi.sel || exigidos(pi.orgao).concat(pi.avulsos || []));
-  const assunto = pi => `Processo - PI ${pi.numero} ${pi.orgao}`;
-  const corpo = pi => `Segue anexo os documentos referentes ao processo da PI ${pi.numero} (${pi.orgao}).\n\nAtt\nRoger Usai`;
+  // Dados da empresa (NF, timbrado, e-mail); na demonstração, dados fictícios
+  const NFx = window.NF;
+  const empDados = () => (real() ? D.empresa : D.empresaDemo) || {};
+  // Texto do e-mail: o do cliente (órgão), senão o da agência, senão o padrão da empresa
+  function modeloEmail(pi) {
+    const o = orgaoDe(pi.orgao) || {}, a = agenciaDe(pi.cliente) || {}, e = empDados();
+    return { assunto: o.assunto_email || a.assunto_email || e.assunto_email || NFx.ASSUNTO, corpo: o.texto_email || a.texto_email || e.texto_email || NFx.CORPO,
+      origem: o.texto_email ? `texto próprio de ${pi.orgao}` : a.texto_email ? `texto próprio da agência ${pi.cliente}` : e.texto_email ? 'texto padrão da empresa' : 'texto padrão' };
+  }
+  // Campo sem valor some do texto (e o que ficou pendurado em volta dele)
+  const limpaCampos = t => t.replace(/\{[^{}\n]{1,40}\}/g, '').replace(/\(\s*\)/g, '').replace(/[ \t]+([,.:;])/g, '$1').replace(/:\s*\./g, '.').replace(/[ \t]{2,}/g, ' ');
+  const assunto = pi => limpaCampos(NFx.preencher(modeloEmail(pi).assunto, NFx.varsPi(pi, empDados()))).trim();
+  const corpo = pi => limpaCampos(NFx.preencher(modeloEmail(pi).corpo, NFx.varsPi(pi, empDados())));
+  const fmtData = s => s ? NFx.br(String(s).slice(0, 10)) : '';
   const piAtual = () => D.pis.find(p => p.numero === decodeURIComponent(location.hash).split('/')[1]);
 
   // ---- fluxo de caixa (conta PJ) ----
@@ -183,7 +207,8 @@
     const lista = l => l.length > 3 ? `${l.slice(0, 3).join(', ')} e mais ${l.length - 3}` : l.join(', ');
     const semArq = docsPi(pi).filter(n => cert(n) && cert(n).semArquivo);
     if (semArq.length) return { cls: 'pendente', txt: `Falta guardar o PDF de: ${lista(semArq)}.`, docs: true };
-    if (!pi.pasta.nf) return { cls: 'pendente', txt: 'Falta anexar a NF.', nf: true };
+    if (!pi.pasta.nf) return pi.nf_status === 'solicitada' ? { cls: 'pendente', txt: `NF pedida em ${fmtData(pi.nf_solicitada)}: anexe o PDF quando chegar.`, nf: true }
+      : { cls: 'pendente', txt: 'Falta a NF: preencha os dados e emita ou peça a emissão.', nf: true };
     if (!pi.pasta.prints.length) return { cls: 'pendente', txt: 'Falta anexar os prints de veiculação.', prints: true };
     return { cls: 'enviado', txt: 'Pronta: baixe o ZIP, abra o e-mail, anexe e envie.' };
   }
@@ -211,6 +236,110 @@ ${alertas.map(c => `• ${c.nome}: ${situacao(c.nome).txt}`).join('\n') || '• 
 Abrir: economistarenato.com.br/fato67`;
   }
 
+  // ---- nota fiscal da PI ----
+  function cartaoNf(pi) {
+    const o = orgaoDe(pi.orgao) || {}, a = agenciaDe(pi.cliente) || {}, e = empDados();
+    const av = NFx.conferir(pi, o, e), desc = NFx.descricao(pi, e), ficha = NFx.ficha(pi, o, a, e);
+    const st = pi.pasta.nf ? ['enviado', 'NF anexada'] : pi.nf_status === 'solicitada' ? ['pendente', `pedida em ${fmtData(pi.nf_solicitada)}`] : ['classificar', 'falta emitir'];
+    const per = pi.periodos && pi.periodos.length ? pi.periodos : [{}], outros = (pi.outros || []).concat([{}]);
+    const dis = real() ? '' : 'disabled title="Demonstração"', emEsc = e.email_escritorio || '';
+    const assuntoNf = `Emissão de NF - PI ${pi.numero} ${pi.orgao}`;
+    return `<details class="card form" id="nf-card" style="margin-bottom:12px"${!pi.pasta.nf && pi.status !== 'enviada' ? ' open' : ''}><summary><strong>Nota fiscal</strong> <span class="tag ${st[0]}">${st[1]}</span>${pi.nf_numero ? ` <span class="muted">nº ${esc(pi.nf_numero)}</span>` : ''}</summary>
+      <p class="muted" style="margin-top:0">Todo número que existir vai na descrição: sobrar não tem problema; faltar faz cancelar e reemitir a nota.</p>
+      <div class="grid2"><label>Proposta<input id="nf-proposta" value="${esc(pi.proposta || '')}"></label>
+        <label>Projeto<input id="nf-projeto" value="${esc(pi.projeto || '')}" placeholder="ex.: #2176"></label>
+        <label>Nº do negócio<input id="nf-negocio" value="${esc(pi.negocio || '')}"></label>
+        <label>PI<input value="${esc(pi.numero)}" disabled></label></div>
+      <p class="mini"><strong>Outros números</strong> <span class="muted">(empenho, autorização, contrato…)</span></p>
+      ${outros.map(x => `<div class="grid2 nf-outro"><label>Nome<input class="nf-or" value="${esc(x.rotulo || '')}" placeholder="ex.: Empenho"></label><label>Número<input class="nf-ov" value="${esc(x.valor || '')}"></label></div>`).join('')}
+      <label>Campanha / descrição da mídia<input id="nf-campanha" value="${esc(pi.campanha || '')}" placeholder="ex.: Mídia Sites Cursos Técnicos"></label>
+      <p class="mini"><strong>Períodos de veiculação</strong></p>
+      <div id="nf-pers">${per.map(x => `<div class="grid2 nf-per"><label>De<input type="date" class="nf-ini" value="${esc(x.inicio || '')}"></label><label>Até<input type="date" class="nf-fim" value="${esc(x.fim || '')}"></label></div>`).join('')}</div>
+      <button type="button" class="link" id="nf-mais-per">+ outro período</button>
+      <label style="margin-top:8px">Valor<input id="nf-valor" inputmode="decimal" value="${pi.valor ? fmt(pi.valor) : ''}" placeholder="ex.: 2.250,00"></label>
+      <div class="btns"><button class="primary" id="nf-salvar" ${dis}>Guardar e montar a NF</button></div>
+      ${av.length ? `<ul class="alerts">${av.map(x => `<li class="bad">${esc(x)}</li>`).join('')}</ul>` : '<p class="good">Conferido: nada faltando.</p>'}
+      <p class="mini"><strong>Descrição do serviço</strong></p><pre class="mail" id="nf-desc">${esc(desc)}</pre>
+      <details><summary>Ficha completa da NF (tomador, intermediário, códigos, valor)</summary><pre class="mail" id="nf-ficha">${esc(ficha)}</pre></details>
+      <div class="btns wrap"><button data-copiar="nf-desc">Copiar descrição</button><button data-copiar="nf-ficha">Copiar ficha</button>
+        <a class="btn" href="https://www.nfse.gov.br/EmissorNacional" target="_blank" rel="noopener">Abrir o Emissor Nacional</a></div>
+      <p class="mini"><strong>Ou pedir a emissão a outra pessoa</strong></p>
+      <div class="btns wrap"><a class="btn" data-pedir="1" href="https://wa.me/?text=${encodeURIComponent('Pedido de emissão de NF\n\n' + ficha)}" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        <a class="btn" data-pedir="1" href="mailto:${esc(emEsc)}?subject=${encodeURIComponent(assuntoNf)}&body=${encodeURIComponent('Por favor, emitir a NF abaixo.\n\n' + ficha)}">Pedir por e-mail</a></div>
+      ${real() ? `<div class="form inline"><input id="nf-num" placeholder="Nº da NF emitida" value="${esc(pi.nf_numero || '')}"><button id="nf-num-ok">Guardar nº</button></div>
+        <label class="btn up">${pi.pasta.nf ? 'Trocar o PDF da NF' : '+ Anexar o PDF da NF'}<input type="file" class="pi-up" data-tipo="nf" accept="application/pdf,image/*" hidden></label>` : ''}
+    </details>`;
+  }
+
+  // ---- envio do processo: e-mail escolhido, destinatários, texto do cliente e anexos ----
+  function anexosEnvio(pi) {
+    if (!real()) return { lista: arquivosPi(pi).map(n => ({ nome: n })), faltam: [] };
+    const arqs = pi.pasta.arquivos || [], lista = [], faltam = [], ext = c => (c.match(/\.\w+$/) || ['.pdf'])[0];
+    docsPi(pi).forEach((n, i) => { const c = cert(n) || arqs.find(a => a.tipo === 'avulso' && a.nome === n);
+      if (!c || !c.arquivo) faltam.push(n); else lista.push({ caminho: c.arquivo, nome: `${String(i + 1).padStart(2, '0')}_${nomeArq(n.replace(/\.\w+$/, ''))}${ext(c.arquivo)}` }); });
+    arqs.filter(a => a.tipo !== 'avulso').forEach(a => lista.push({ caminho: a.arquivo, nome: (a.tipo === 'nf' ? 'NF_' : '') + a.nome }));
+    return { lista, faltam };
+  }
+  function cartaoEnvio(pi) {
+    const ds = destinatarios(pi), rems = D.remetentes || [], m = modeloEmail(pi), { lista, faltam } = anexosEnvio(pi), ult = pi.envio;
+    const pode = real() && rems.some(r => r.tem_senha);
+    const de = rems.length ? `<label>Sair do e-mail<select id="ev-de">${rems.map(r => `<option value="${r.id}">${esc(r.nome ? r.nome + ' · ' : '')}${esc(r.email)}${r.tem_senha ? '' : ' (falta a senha de app)'}</option>`).join('')}</select></label>`
+      : `<p class="muted">Para mandar direto daqui, cadastre o e-mail de saída em <a href="#cadastros">Cadastros › E-mails de envio</a>.</p>`;
+    return `<details class="card form" id="envio-card" style="margin-bottom:12px"${proximo(pi).cls === 'enviado' && pi.status !== 'enviada' ? ' open' : ''}><summary><strong>Enviar o processo</strong>${ult ? ` <span class="muted">· enviado em ${fmtData(ult.em)} de ${esc(ult.de || '')}</span>` : ''}</summary>
+      ${de}
+      <p class="mini"><strong>Para</strong></p>
+      ${ds.map((d, i) => `<label class="check"><input type="checkbox" class="ev-para" value="${esc(d.email)}" ${i === 0 ? 'checked' : ''}> <span>${esc(d.email)} <span class="muted">· ${esc(d.txt)}</span></span></label>`).join('') || '<p class="muted">Nenhum e-mail cadastrado para esta agência ou cliente.</p>'}
+      <label>Outros destinatários (separe por vírgula)<input id="ev-outros" inputmode="email"></label>
+      <label>Cópia (CC)<input id="ev-cc" inputmode="email"></label>
+      <label>Assunto<input id="ev-assunto" value="${esc(assunto(pi))}"></label>
+      <label>Texto <span class="muted">(${esc(m.origem)}; muda em Cadastros)</span><textarea id="ev-corpo" rows="9">${esc(corpo(pi))}</textarea></label>
+      <p class="mini"><strong>Anexos (${lista.length})</strong></p><p class="muted" style="margin:0">${lista.map(a => esc(a.nome)).join(' · ') || 'nenhum arquivo guardado'}</p>
+      ${faltam.length ? `<p class="bad">Sem PDF guardado na plataforma (não vai junto): ${faltam.map(esc).join(', ')}.</p>` : ''}
+      <div class="btns wrap">${pode ? '<button class="primary" id="ev-enviar">Enviar agora</button>' : ''}<button id="ev-share">Compartilhar com anexos</button><button id="ev-mailto">Abrir no meu e-mail</button></div>
+      <p class="muted">"Enviar agora" sai do e-mail escolhido, com os anexos, e arquiva a PI como enviada. "Compartilhar" (no celular) abre o Gmail ou o WhatsApp com os arquivos anexados; o destinatário fica copiado para colar. "Abrir no meu e-mail" monta só o texto: baixe o ZIP e anexe.</p>
+      ${ult ? `<p class="muted">Último envio: ${fmtData(ult.em)}, para ${esc((ult.para || []).join(', '))}${ult.cc && ult.cc.length ? ', cópia ' + esc(ult.cc.join(', ')) : ''}; ${(ult.anexos || []).length} anexo(s).</p>` : ''}
+    </details>`;
+  }
+
+  // ---- documentos próprios com timbrado ----
+  const MODELOS_BASE = [
+    { nome: 'Declaração de não parentesco', validade_dias: null, corpo: `DECLARAÇÃO DE INEXISTÊNCIA DE PARENTESCO
+
+{empresa}, inscrita no CNPJ sob o nº {cnpj}, com sede em {endereco}, {municipio}, neste ato representada por {responsavel}, {cargo}, DECLARA, para os devidos fins e sob as penas da lei, que seus sócios, administradores e responsáveis não são cônjuges, companheiros ou parentes em linha reta, colateral ou por afinidade, até o terceiro grau, de agentes públicos que exerçam cargo em comissão ou função de confiança no órgão {orgao}, nos termos da Súmula Vinculante nº 13 do Supremo Tribunal Federal.
+
+Por ser expressão da verdade, firma a presente declaração.
+
+{cidade}, {data}.` },
+    { nome: 'Declaração de profissionais habilitados', validade_dias: null, corpo: `DECLARAÇÃO DE PROFISSIONAIS HABILITADOS
+
+{empresa}, inscrita no CNPJ sob o nº {cnpj}, com sede em {endereco}, {municipio}, DECLARA, para os devidos fins, que dispõe de profissionais devidamente habilitados para a execução dos serviços de comunicação e veiculação de conteúdo, a saber:
+
+{profissionais}
+
+{cidade}, {data}.` },
+    { nome: 'Tabela comercial assinada', validade_dias: null, corpo: `TABELA COMERCIAL DE PREÇOS
+
+{empresa} · CNPJ {cnpj} · {site}
+
+Formato | Período | Valor
+Banner topo do site | 7 dias | R$ 0,00
+Matéria patrocinada | publicação | R$ 0,00
+
+Valores vigentes em {data_curta}.
+
+{cidade}, {data}.` }];
+  const modelosTodos = () => { const l = (D.modelos || []).map(m => ({ ...m, salvo: true })); MODELOS_BASE.forEach(b => { if (!l.some(m => m.nome === b.nome)) l.push({ ...b, base: true }); }); return l; };
+  function timbrado(texto) {
+    const e = empDados(), razao = e.razao_social || e.nome || '';
+    const linhas = String(texto).split(/\n/); let i = linhas.findIndex(l => l.trim());
+    const titulo = i >= 0 && linhas[i].trim() === linhas[i].trim().toUpperCase() ? linhas[i].trim() : '';
+    const resto = (titulo ? linhas.slice(i + 1) : linhas).join('\n').trim();
+    const corpoHtml = resto.split(/\n\s*\n/).map(p => p.includes('|') ? `<table>${p.split('\n').filter(l => l.includes('|')).map((l, k) => `<tr>${l.split('|').map(c => k ? `<td>${esc(c.trim())}</td>` : `<th>${esc(c.trim())}</th>`).join('')}</tr>`).join('')}</table>${p.split('\n').filter(l => !l.includes('|')).map(l => `<p>${esc(l)}</p>`).join('')}` : `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
+    return `<div class="tb"><div class="tb-top"><img src="marca/logo-branco.png" alt=""><div><strong>${esc(razao)}</strong>${e.cnpj ? ` · CNPJ ${esc(NFx.cnpjFmt(e.cnpj))}` : ''}<br>${[e.endereco, e.municipio, e.cep && 'CEP ' + e.cep].filter(Boolean).map(esc).join(' · ')}<br>${[e.telefone, e.email_contato, e.site].filter(Boolean).map(esc).join(' · ')}</div></div>
+      ${titulo ? `<h2>${esc(titulo)}</h2>` : ''}<div class="tb-corpo">${corpoHtml}</div>
+      <div class="tb-ass"><div class="tb-linha"></div>${esc(e.responsavel || '')}${e.responsavel_cargo ? '<br>' + esc(e.responsavel_cargo) : ''}<br>${esc(razao)}</div></div>`;
+  }
+
   const views = {
     rotinas() {
       const hoje = iso(today);
@@ -222,7 +351,7 @@ Abrir: economistarenato.com.br/fato67`;
       D.receber.filter(r => r.venc <= hoje).forEach(r => t.push(
         `<li class="todo"><div><strong>Receber de ${esc(r.cliente)}</strong> · ${brl(r.valor)}<div class="muted">${esc(r.ref)} · previsto para ${dt(r.venc)}</div></div>${real() && r.id ? `<button data-recebi="${r.id}">Recebi</button>` : ''}</li>`));
       D.certidoes.filter(c => ['classificar'].includes(situacao(c.nome).cls) || (c.validade && diasAte(c.validade) <= 15)).forEach(c => t.push(
-        `<li class="todo"><div><strong>${esc(c.nome)}</strong><div class="${situacao(c.nome).cls === 'classificar' ? 'bad' : 'muted'}">${situacao(c.nome).txt}</div></div><a class="btn" href="#arquivo">Atualizar</a></li>`));
+        `<li class="todo"><div><strong>${esc(c.nome)}</strong><div class="${situacao(c.nome).cls === 'classificar' ? 'bad' : 'muted'}">${situacao(c.nome).txt}</div></div><a class="btn" href="#certidoes">Renovar</a></li>`));
       D.pis.filter(p => p.status !== 'enviada').forEach(p => t.push(
         `<li class="todo"><div><strong>PI ${esc(p.numero)}</strong> · ${esc(p.orgao)}<div class="muted">${esc(proximo(p).txt)}</div></div><a class="btn" href="#pis/${encodeURIComponent(p.numero)}">Abrir</a></li>`));
       const semConc = (D.extrato || []).filter(x => x.id && !x.conciliado).length;
@@ -232,12 +361,13 @@ Abrir: economistarenato.com.br/fato67`;
       // Rotinas fixas da empresa, cada uma com a situação de agora
       const ext = D.extrato || [], ultExt = ext.length ? ext.map(x => x.data).sort().pop() : null;
       const certRuins = D.certidoes.filter(c => situacao(c.nome).cls !== 'enviado').length;
-      const emAndamento = D.pis.filter(p => p.status !== 'enviada').length;
+      const emAndamento = D.pis.filter(p => p.status !== 'enviada').length, renovar = paraRenovar().length;
       const rot = [
         ['Todo dia', 'Informar o saldo do C6 PJ', saldoPend.length ? ['pendente', 'falta hoje'] : ['enviado', 'feito hoje'], '#contas'],
         ['Sempre que chegar', 'Triar documentos e cobranças (caixa de entrada)', ents.length ? ['pendente', `${ents.length} esperando`] : ['enviado', 'vazia'], '#entrada'],
         ['Todo dia', 'Lançar as contas anotadas no grupo do WhatsApp', null, '#contas'],
         ['Toda semana', 'Importar o extrato e conciliar', !ultExt ? ['pendente', 'nenhum extrato'] : semConc ? ['pendente', `${semConc} sem conciliar`] : diasAte(ultExt) < -7 ? ['pendente', `último em ${dt(ultExt)}`] : ['enviado', 'em dia'], '#contas'],
+        ['Todo mês, dia 1', 'Renovar as certidões que vencem nos próximos 30 dias', renovar ? ['pendente', `${renovar} para renovar`] : ['enviado', 'em dia'], '#certidoes'],
         ['Todo mês', `Arquivo de ${nomeMes(iso(today).slice(0, 7))}: manter certidões e registros em dia`, certRuins ? ['classificar', `${certRuins} para atualizar`] : ['enviado', 'em dia'], '#arquivo'],
         ['A cada PI', 'NF, prints e envio do processo', emAndamento ? ['pendente', `${emAndamento} em andamento`] : ['enviado', 'nenhuma pendente'], '#pis']];
       return `<h1>${saudacao()}, ${esc(primeiro())}</h1><p class="sub">Rotinas de ${dt(hoje)}${real() ? ' · ' + esc(D.empresa.nome) : ''}</p>
@@ -323,8 +453,8 @@ Abrir: economistarenato.com.br/fato67`;
         return `<p><a href="#pis">← PIs</a></p><h1>PI ${esc(pi.numero)}</h1><p class="sub">${esc(pi.orgao)} · ${esc(pi.cliente)}</p>
         <div class="card destaque" style="margin-bottom:12px"><span class="tag ${px.cls}">${pi.status === 'enviada' ? 'enviada' : px.cls === 'enviado' ? 'pronta' : 'pendente'}</span>
           <p style="margin:8px 0 0"><strong>${esc(px.txt)}</strong></p>
-          <div class="btns wrap">${px.nf ? up('nf', '+ Anexar NF', 'p') : ''}${px.prints ? up('print', '+ Anexar prints', 'p') : ''}${px.docs ? '<a class="btn primary" href="#arquivo">Atualizar documentos</a>' : ''}
-            <button id="dl-zip" class="${px.cls === 'enviado' && pi.status !== 'enviada' ? 'primary' : ''}">Baixar ZIP</button>${mail}
+          <div class="btns wrap">${px.nf ? '<a class="btn primary" href="#" data-abrir="nf-card">Dados da NF</a>' + up('nf', '+ Anexar NF') : ''}${px.prints ? up('print', '+ Anexar prints', 'p') : ''}${px.docs ? '<a class="btn primary" href="#arquivo">Atualizar documentos</a>' : ''}
+            ${px.cls === 'enviado' && pi.status !== 'enviada' ? '<a class="btn primary" href="#" data-abrir="envio-card">Enviar o processo</a>' : ''}<button id="dl-zip">Baixar ZIP</button>${mail}
             ${real() && pi.status !== 'enviada' ? '<button id="pi-enviada">Marcar como enviada</button>' : ''}${real() && pi.status === 'enviada' ? '<button id="pi-desmarcar">Desmarcar envio</button>' : ''}</div>
           ${pi.status === 'enviada' && pi.enviada ? `<p class="muted">Enviada em ${dt(pi.enviada)}; o processo está guardado no Arquivo, gaveta Processos enviados.</p>` : ''}
           ${real() && !dst.email ? '<p class="muted">A agência ainda não tem e-mail cadastrado; o e-mail abre sem destinatário.</p>' : ''}</div>
@@ -333,9 +463,8 @@ Abrir: economistarenato.com.br/fato67`;
           <ul class="alerts">${docs.map(n => linha(n, true)).join('')}</ul>
           ${outros.length ? `<details><summary>Incluir outro documento da biblioteca (${outros.length})</summary><ul class="alerts">${outros.map(n => linha(n, false)).join('')}</ul></details>` : ''}
           <label class="btn up">+ Anexar arquivo só nesta PI<input type="file" class="pi-up" data-tipo="avulso" accept="application/pdf,image/*" hidden></label></details>
-        <details class="card" style="margin-bottom:12px"><summary><strong>Ver o e-mail</strong></summary>
-          <p class="muted">Para: ${esc(dst.txt)}</p><pre class="mail">Para: ${esc(dst.email || '—')}\nAssunto: ${esc(assunto(pi))}\n\n${esc(corpo(pi))}\n\nAnexos: ${docs.map(esc).join('; ')}</pre>
-          <p class="muted">Baixe o ZIP e anexe no e-mail. O envio pela própria plataforma vem depois.</p></details>
+        ${cartaoNf(pi)}
+        ${cartaoEnvio(pi)}
         <div class="card" style="margin-bottom:12px"><strong>Nota fiscal e prints</strong><ul class="alerts">
           <li>Nota fiscal: ${pi.pasta.nf ? esc(pi.pasta.nf) : '<span class="tag pendente">ainda não anexada</span>'}</li>
           <li>Prints de veiculação: ${pi.pasta.prints.map(esc).join(', ') || '<span class="tag pendente">nenhum</span>'}</li></ul>
@@ -361,6 +490,8 @@ Abrir: economistarenato.com.br/fato67`;
       <div class="card form"><label>Número da PI<input id="f-num" inputmode="numeric" placeholder="ex.: 10250"></label>
         <label>Cliente final (órgão)<select id="f-org">${D.orgaos.map(o => `<option>${esc(o.nome)}</option>`).join('')}</select></label>
         <label>Agência<select id="f-cli">${D.agencias.map(a => `<option>${esc(a.nome)}</option>`).join('')}</select></label>
+        <details open><summary>Outros números (vão todos na NF)</summary><div class="grid2"><label>Proposta<input id="f-proposta"></label><label>Projeto<input id="f-projeto"></label>
+          <label>Nº do negócio<input id="f-negocio"></label><label>Campanha<input id="f-campanha" placeholder="ex.: Mídia Sites Cursos Técnicos"></label></div></details>
         <label class="check"><input id="f-tudo" type="checkbox"> Enviar todos os documentos, mesmo os que o órgão não exige</label></div>
       <div id="f-out"></div>`;
     },
@@ -412,6 +543,7 @@ Abrir: economistarenato.com.br/fato67`;
       return `<h1>Arquivo da empresa</h1><p class="sub">Um fichário: cada gaveta guarda um tipo de papel, separado por mês-competência. Escolha o mês para abrir as pastas de meses anteriores.</p>
       <div class="card form" style="margin-bottom:12px"><label>Competência<select id="arq-mes">${meses.map(m => `<option value="${m}" ${m === M ? 'selected' : ''}>${nomeMes(m)}${m === atual ? ' (mês atual)' : ''}</option>`).join('')}</select></label>
         <div class="fichario">${gavetas.map(([id, n, q], i) => `<button type="button" data-gaveta="${id}"><span class="muted">${i + 1}</span><strong>${n}</strong><span>${q}</span></button>`).join('')}</div></div>
+      <div class="btns wrap" style="margin:0 0 12px"><a class="btn" href="#certidoes">Renovar certidões</a><a class="btn" href="#modelos">Documentos com timbrado</a></div>
       <div id="up-form"></div>
       ${gaveta('g-cert', 1, 'Certidões e registros', `<table>${agora ? linhasAgora : linhasMes}</table>
         ${agora ? `<p class="muted">O certificado de registro (CERCA, CRC) tem validade própria, mas cada certidão listada nele vence antes. Certidão interna vencida precisa ir anexada atualizada junto com o certificado.</p>
@@ -425,8 +557,19 @@ Abrir: economistarenato.com.br/fato67`;
       // Todos os documentos do Arquivo numa lista só; o certificado de registro (CERCA, CRC) é um deles, marcado como tal
       const docsLib = [...D.certidoes.map(c => c.nome)].sort((x, y) => (ehRegistro(y) - ehRegistro(x)) || x.localeCompare(y));
       const dis = real() ? '' : 'disabled';
-      const formOrg = o => { const k = o ? o.id || o.nome : 'novo', sel = o ? o.extras.concat(registrosDe(o)) : D.padrao;
-        return `<label>Nome<input id="og-nome-${esc(k)}" value="${esc(o ? o.nome : '')}" placeholder="ex.: Prefeitura de Dourados"></label>
+      const campoTexto = (pre, k, x) => `<details><summary class="muted">Texto próprio do e-mail (opcional)</summary>
+          <label>Assunto<input id="${pre}-ass-${esc(k)}" value="${esc((x && x.assunto_email) || '')}" placeholder="${esc(NFx.ASSUNTO)}"></label>
+          <label>Texto<textarea id="${pre}-txt-${esc(k)}" rows="6" placeholder="${esc(NFx.CORPO)}">${esc((x && x.texto_email) || '')}</textarea></label>
+          <p class="muted">Vazio = usa o texto ${pre === 'og' ? 'da agência ou o padrão' : 'padrão da empresa'}. Campos: {pi} {orgao} {agencia} {proposta} {projeto} {negocio} {numeros} {campanha} {periodo} {valor} {nf} {empresa} {responsavel}.</p></details>`;
+      const formOrg = o => { const k = o ? o.id || o.nome : 'novo', sel = o ? o.extras.concat(registrosDe(o)) : D.padrao, v = c => esc((o && o[c]) || '');
+        return `<label>Nome curto<input id="og-nome-${esc(k)}" value="${esc(o ? o.nome : '')}" placeholder="ex.: Prefeitura de Dourados"></label>
+        <details${o && !o.cnpj ? ' open' : ''}><summary class="muted">Dados do tomador da NF${o && o.cnpj ? '' : ' (faltam)'}</summary>
+          <label>Nome empresarial<input id="og-razao-${esc(k)}" value="${v('razao_social')}" placeholder="como sai na NF"></label>
+          <label>CNPJ<input id="og-cnpj-${esc(k)}" value="${v('cnpj')}" inputmode="numeric"></label>
+          <label>Endereço<input id="og-end-${esc(k)}" value="${v('endereco')}"></label>
+          <div class="grid2"><label>Município / UF<input id="og-mun-${esc(k)}" value="${v('municipio')}" placeholder="CAMPO GRANDE / MS"></label><label>CEP<input id="og-cep-${esc(k)}" value="${v('cep')}"></label></div>
+          <label>E-mail do órgão (quando o processo vai direto)<input type="email" id="og-email-${esc(k)}" value="${v('email')}"></label></details>
+        ${campoTexto('og', k, o)}
         <label class="check"><input type="radio" name="og-modo-${esc(k)}" value="lista" ${!o || o.mapeado ? 'checked' : ''}> Enviar só os documentos marcados</label>
         <label class="check"><input type="radio" name="og-modo-${esc(k)}" value="tudo" ${o && !o.mapeado ? 'checked' : ''}> Ainda não sei: enviar todas as certidões, mais o certificado de registro marcado</label>
         <p style="margin:12px 0 4px"><strong>Documentos exigidos</strong></p>
@@ -434,12 +577,40 @@ Abrir: economistarenato.com.br/fato67`;
         <div class="btns"><button class="primary" data-og-save="${esc(k)}" ${o && o.id ? `data-id="${o.id}"` : ''} ${dis}>Guardar</button>${o && o.id ? `<button class="link perigo" data-og-del="${o.id}" ${dis}>excluir</button>` : ''}</div>`; };
       const formAg = a => { const k = a ? a.id || a.nome : 'nova';
         return `<label>Nome<input id="ag-nome-${esc(k)}" value="${esc(a ? a.nome : '')}" placeholder="ex.: Agência X"></label>
+        <label>CNPJ (sai na NF como "serviço intermediado por")<input id="ag-cnpj-${esc(k)}" value="${esc((a && a.cnpj) || '')}" inputmode="numeric"></label>
         <label>E-mail padrão (vale para todos os clientes sem contato próprio)<input type="email" id="ag-email-${esc(k)}" value="${esc(a ? a.padrao : '')}" placeholder="ex.: midia@agencia.com.br"></label>
+        ${campoTexto('ag', k, a)}
         <div class="btns"><button class="primary" data-ag-save="${esc(k)}" ${a && a.id ? `data-id="${a.id}"` : ''} ${dis}>Guardar</button>${a && a.id ? `<button class="link perigo" data-ag-del="${a.id}" ${dis}>excluir</button>` : ''}</div>
         ${a ? `<p style="margin:16px 0 4px"><strong>Contato por cliente</strong></p><p class="muted" style="margin:0 0 8px">Quando a agência tem um atendente para um cliente, o e-mail da PI vai para ele.</p>
           <ul class="alerts">${a.atendentes.map(t => `<li class="todo"><div>${esc(t.cliente)}<div class="muted">${esc(t.nome || '')} ${esc(t.email)}</div></div>${real() && t.id ? `<button class="link perigo" data-at-del="${t.id}">remover</button>` : ''}</li>`).join('') || '<li class="muted">Nenhum: tudo vai para o e-mail padrão.</li>'}</ul>
           ${real() && a.id ? `<div class="form"><label>Cliente<select id="at-org-${a.id}">${D.orgaos.map(o => `<option value="${o.id}">${esc(o.nome)}</option>`).join('')}</select></label><label>Nome do atendente<input id="at-nome-${a.id}"></label><label>E-mail<input type="email" id="at-email-${a.id}"></label><div class="btns"><button data-at-add="${a.id}">+ Adicionar contato</button></div></div>` : ''}` : ''}`; };
+      const e = empDados(), ve = c => esc(e[c] || '');
+      const ce = (c, rot, ph, area) => area ? `<label>${rot}<textarea id="em-${c}" rows="4" placeholder="${esc(ph || '')}">${ve(c)}</textarea></label>` : `<label>${rot}<input id="em-${c}" value="${ve(c)}" placeholder="${esc(ph || '')}"></label>`;
+      const formRem = r => { const k = r ? r.id : 'novo';
+        return `<label>Nome que aparece<input id="rm-nome-${k}" value="${esc((r && r.nome) || '')}" placeholder="ex.: Roger · FATO67"></label>
+          <label>E-mail<input type="email" id="rm-email-${k}" value="${esc((r && r.email) || '')}"></label>
+          <div class="grid2"><label>Servidor<input id="rm-host-${k}" value="${esc((r && r.smtp_host) || 'smtp.gmail.com')}"></label><label>Porta<input id="rm-porta-${k}" inputmode="numeric" value="${esc((r && r.smtp_porta) || 465)}"></label></div>
+          <label>Usuário (se for diferente do e-mail)<input id="rm-user-${k}" value="${esc((r && r.smtp_usuario) || '')}"></label>
+          <label>Senha de app ${r && r.tem_senha ? '<span class="good">(guardada; digite só para trocar)</span>' : ''}<input type="password" id="rm-senha-${k}" autocomplete="new-password"></label>
+          <div class="btns"><button class="primary" data-rm-save="${k}" ${r ? `data-id="${r.id}"` : ''} ${dis}>Guardar</button>${r && r.tem_senha ? `<button data-rm-teste="${r.id}">Testar</button>` : ''}${r ? `<button class="link perigo" data-rm-del="${r.id}">excluir</button>` : ''}</div>`; };
       return `<h1>Cadastros</h1><p class="sub">A base de tudo: quem são os clientes, o que cada um exige e para qual e-mail vai cada processo.</p>
+      <h2 class="etapa">Empresa</h2>
+      <details class="card form" style="margin-bottom:8px"${e.cnpj && e.dados_bancarios ? '' : ' open'}><summary><strong>Dados da empresa</strong> <span class="muted">NF, timbrado e e-mail</span></summary>
+        ${ce('razao_social', 'Nome empresarial')}<div class="grid2">${ce('cnpj', 'CNPJ')}${ce('site', 'Site (vai na NF)', 'https://...')}</div>
+        ${ce('endereco', 'Endereço')}<div class="grid2">${ce('municipio', 'Município / UF', 'Campo Grande/MS')}${ce('cep', 'CEP')}</div>
+        <div class="grid2">${ce('telefone', 'Telefone')}${ce('email_contato', 'E-mail de contato')}</div>
+        <div class="grid2">${ce('responsavel', 'Quem assina')}${ce('responsavel_cargo', 'Cargo', 'Sócio-administrador')}</div>
+        ${ce('dados_bancarios', 'Dados bancários (fim da descrição da NF)', 'BANCO ..., AG ..., CONTA CORRENTE ..., CHAVE PIX ...', true)}
+        ${ce('nf_codigo_nacional', 'Código de Tributação Nacional', '01.03.01 - ...')}${ce('nf_codigo_municipal', 'Código Complementar Municipal', '01.03.01.002 - ...')}
+        ${ce('email_escritorio', 'E-mail para pedir a emissão da NF (escritório)')}
+        <details><summary class="muted">Texto padrão do e-mail do processo</summary>${ce('assunto_email', 'Assunto', NFx.ASSUNTO)}${ce('texto_email', 'Texto', NFx.CORPO, true)}
+          <p class="muted">Vale para todo cliente e agência sem texto próprio.</p></details>
+        <div class="btns"><button class="primary" id="em-ok" ${dis}>Guardar</button></div></details>
+      <details class="card form" style="margin-bottom:8px"><summary><strong>E-mails de envio</strong> <span class="muted">${(D.remetentes || []).map(r => esc(r.email)).join(', ') || 'nenhum'}</span></summary>
+        <p class="muted" style="margin-top:0">De onde o processo sai quando você toca em "Enviar agora". Gmail: ative a verificação em duas etapas e crie uma <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">senha de app</a>; cole aqui (a senha não aparece de novo para ninguém). E-mail do domínio (cPanel): servidor e porta 465 do provedor.</p>
+        ${(D.remetentes || []).map(r => `<details class="card form" style="margin-bottom:8px"><summary><strong>${esc(r.email)}</strong> <span class="tag ${r.tem_senha ? 'enviado' : 'pendente'}">${r.tem_senha ? 'pronto' : 'falta a senha'}</span></summary>${formRem(r)}</details>`).join('')}
+        <details><summary><strong>+ Novo e-mail de envio</strong></summary>${formRem(null)}</details></details>
+      <div class="btns wrap" style="margin:0 0 8px"><a class="btn" href="#modelos">Documentos com timbrado</a><a class="btn" href="#certidoes">Onde emitir as certidões</a></div>
       <h2 class="etapa">Clientes (órgãos)</h2>
       <p class="muted" style="margin-top:0">CERCA e CRC são um documento só: o certificado de registro cadastral que o órgão emite depois de conferir um conjunto de certidões. Por isso aparece aqui como um dos documentos exigidos; as certidões que ele lista, com vencimentos próprios, ficam no Arquivo, dentro dele.</p>
       ${D.orgaos.map(o => `<details class="card form" style="margin-bottom:8px"><summary><strong>${esc(o.nome)}</strong> <span class="tag ${o.mapeado ? 'enviado' : 'pendente'}">${o.mapeado ? `${exigidos(o.nome).length} docs exigidos` : 'envia tudo'}</span></summary>${formOrg(o)}</details>`).join('')}
@@ -479,6 +650,59 @@ Abrir: economistarenato.com.br/fato67`;
       <div class="card form" style="margin-bottom:12px"><strong>Subir documento</strong><p class="muted">Certidão, boleto, DAS, nota fiscal, print… pode escolher vários de uma vez.</p>
         <label class="btn up primary">Escolher arquivos<input type="file" id="ent-up" accept="application/pdf,image/*" multiple hidden></label><div id="ent-out"></div></div>
       ${lista || '<p class="muted">Nada esperando triagem.</p>'}`;
+    },
+    certidoes() {
+      const T = D.tiposDoc || [], tipo = n => T.find(t => t.tipo === n) || {}, e = empDados(), dis = real() ? '' : 'disabled';
+      const lista = [...certidoesRenovaveis()].sort((a, b) => (a.semArquivo || !a.validade ? '0' : a.validade).localeCompare(b.semArquivo || !b.validade ? '0' : b.validade));
+      const pend = paraRenovar();
+      const linha = c => { const t = tipo(c.nome), st = situacao(c.nome);
+        return `<div class="card" style="margin-bottom:8px"><div class="head" style="margin:0"><div><strong>${esc(c.nome)}</strong><div class="muted">${esc(t.como || '')}${t.validade_dias ? ` Costuma valer ${t.validade_dias} dias.` : ''}</div></div><span class="tag ${st.cls}">${st.txt}</span></div>
+          <div class="btns wrap">${t.link ? `<a class="btn${pend.includes(c) ? ' primary' : ''}" href="${esc(t.link)}" target="_blank" rel="noopener">Emitir no site oficial</a>` : '<span class="muted">Sem link cadastrado ainda.</span>'}
+            ${e.cnpj ? `<button data-copiar-txt="${esc(NFx.cnpjFmt(e.cnpj).replace(/\D/g, ''))}">Copiar CNPJ</button>` : ''}<button data-up="${esc(c.nome)}">Guardar a nova</button></div>
+          <details class="form"><summary class="muted">Link e validade de costume</summary>
+            <label>Link do site oficial<input id="td-link-${esc(c.nome)}" value="${esc(t.link || '')}" placeholder="https://..."></label>
+            <label>Validade de costume (dias)<input id="td-dias-${esc(c.nome)}" inputmode="numeric" value="${esc(t.validade_dias || '')}"></label>
+            <label>Como emitir (lembrete)<input id="td-como-${esc(c.nome)}" value="${esc(t.como || '')}"></label>
+            <div class="btns"><button data-td-save="${esc(c.nome)}" ${dis}>Guardar</button></div></details></div>`; };
+      return `<p><a href="#arquivo">← Arquivo</a></p><h1>Renovação de certidões</h1>
+      <p class="sub">Todo dia 1 esta lista vai para as Rotinas com as certidões que vencem nos próximos 30 dias, para nenhuma vencer no meio de um processo.</p>
+      <div class="card destaque" style="margin-bottom:12px"><strong>${pend.length ? `${pend.length} para renovar agora` : 'Tudo válido pelos próximos 30 dias'}</strong>
+        <p class="muted" style="margin:6px 0 0">Para cada uma: toque em "Emitir no site oficial", cole o CNPJ, resolva o "não sou robô" e baixe o PDF. Depois "Guardar a nova" (ou encaminhe o PDF para a caixa de entrada): a plataforma lê a validade sozinha e a nova versão passa a ir nos processos.</p></div>
+      <div id="up-form"></div>
+      ${lista.map(linha).join('') || '<p class="muted">Nenhuma certidão cadastrada.</p>'}
+      <details class="card" style="margin-top:12px"><summary><strong>Por que não é 100% automático?</strong></summary>
+        <p>Os sites da Receita, do TST, da Caixa, da SEFAZ e do Tribunal de Justiça exigem o "não sou robô" (captcha) a cada emissão, justamente para impedir robôs. Contornar isso de graça não é confiável nem permitido. Existem serviços pagos por consulta que fazem a emissão automática; quando a plataforma atender mais empresas, dá para ligar um deles aqui sem mudar nada no resto.</p>
+        <p>Os certificados de registro (CERCA, CRC) são renovados no próprio órgão e ficam no Arquivo, com as certidões internas de cada um.</p></details>`;
+    },
+    modelos(sel) {
+      const todos = modelosTodos(), dis = real() ? '' : 'disabled title="Demonstração"';
+      const m = sel && todos.find(x => x.nome === sel);
+      if (m) {
+        const vars = NFx.varsEmpresa(empDados(), iso(today)), livres = NFx.faltando(m.corpo, vars), c = cert(m.nome);
+        return `<p><a href="#modelos">← Documentos com timbrado</a></p><h1>${esc(m.nome)}</h1><p class="sub">Data e dados da empresa entram sozinhos. Preencha o que for deste documento, gere o PDF e assine com o certificado digital.</p>
+        <div class="card form" style="margin-bottom:12px"><label>Data do documento<input type="date" id="tb-data" value="${iso(today)}"></label>
+          ${livres.map(k => `<label>${esc(k.replace(/_/g, ' '))}<textarea class="tb-campo" data-k="${esc(k)}" rows="${/profission|tabela|lista/.test(k) ? 4 : 1}"></textarea></label>`).join('')}
+          ${c ? `<p class="muted">Versão guardada no Arquivo: <span class="tag ${situacao(m.nome).cls}">${situacao(m.nome).txt}</span></p>` : ''}</div>
+        <div class="tb-prev" id="tb-prev">${timbrado(NFx.preencher(m.corpo, vars))}</div>
+        <div class="btns wrap"><button class="primary" id="tb-pdf">Gerar PDF</button><button id="tb-copiar">Copiar texto</button></div>
+        <div class="card form" style="margin-top:12px"><strong>Assinar e guardar</strong>
+          <ol class="muted" style="padding-left:18px"><li>"Gerar PDF" e salve o arquivo (no celular: Compartilhar › Salvar em Arquivos).</li>
+            <li>Assine sem custo: com o certificado da empresa (A1 ou A3) no <a href="https://www.serpro.gov.br/links-fixos-superiores/assinador-digital/assinador-serpro" target="_blank" rel="noopener">Assinador Serpro</a> ou no Adobe Acrobat Reader, no computador; ou pela conta gov.br do Roger em <a href="https://assinador.iti.br" target="_blank" rel="noopener">assinador.iti.br</a>, no celular.</li>
+            <li>Guarde aqui o PDF assinado: ele vira a versão atual no Arquivo e passa a ir nos processos.</li></ol>
+          <label class="btn up primary">Guardar o PDF assinado<input type="file" id="tb-up" accept="application/pdf" hidden ${dis}></label></div>`;
+      }
+      const form = x => { const k = x.id || 'base-' + x.nome;
+        return `<label>Nome (é o nome do documento no Arquivo)<input id="md-nome-${esc(k)}" value="${esc(x.nome)}"></label>
+          <label>Texto-base<textarea id="md-corpo-${esc(k)}" rows="12">${esc(x.corpo)}</textarea></label>
+          <label>Validade (dias, se o órgão exigir data recente)<input id="md-dias-${esc(k)}" inputmode="numeric" value="${esc(x.validade_dias || '')}"></label>
+          <div class="btns"><button class="primary" data-md-save="${esc(k)}" ${x.id ? `data-id="${x.id}"` : ''} ${dis}>${x.base ? 'Usar este texto' : 'Guardar'}</button>${x.id ? `<button class="link perigo" data-md-del="${x.id}" ${dis}>excluir</button>` : ''}</div>`; };
+      return `<p><a href="#arquivo">← Arquivo</a></p><div class="head"><div><h1>Documentos com timbrado</h1><p class="sub">Declarações e tabela de preços que os clientes exigem: o texto-base fica guardado e cada emissão sai com data e dados atualizados.</p></div></div>
+      ${todos.map(x => `<div class="card" style="margin-bottom:8px"><div class="head" style="margin:0"><div><strong>${esc(x.nome)}</strong><div class="muted">${x.base ? `texto-base sugerido: revise antes de usar${/\|/.test(x.corpo) ? ' (edite as linhas da tabela uma vez; valem para as próximas)' : ''}` : `campos: ${NFx.campos(x.corpo).map(esc).join(', ') || '—'}`}</div></div>
+          ${cert(x.nome) ? `<span class="tag ${situacao(x.nome).cls}">${situacao(x.nome).txt}</span>` : ''}</div>
+        <div class="btns wrap"><a class="btn primary" href="#modelos/${encodeURIComponent(x.nome)}">Gerar com timbrado</a></div>
+        <details class="form"><summary class="muted">Editar o texto-base</summary>${form(x)}</details></div>`).join('')}
+      <details class="card form"><summary><strong>+ Novo documento</strong></summary>${form({ nome: '', corpo: 'TÍTULO DO DOCUMENTO\n\n{empresa}, inscrita no CNPJ sob o nº {cnpj}, declara...\n\n{cidade}, {data}.', base: false, id: '' })}</details>
+      <p class="muted">Campos que a plataforma preenche: {empresa} {cnpj} {endereco} {municipio} {cidade} {cep} {telefone} {email} {site} {responsavel} {cargo} {data} {data_curta}. Qualquer outro campo entre chaves (ex.: {orgao}, {profissionais}) vira uma caixa para digitar na hora de gerar. Linhas com "|" viram tabela.</p>`;
     },
     resumo() {
       const msg = textoResumo();
@@ -551,6 +775,10 @@ Abrir: economistarenato.com.br/fato67`;
         <p class="muted">${real() ? 'O arquivo vai para o armazenamento privado da empresa. A versão anterior fica guardada.' : 'Demonstração: o arquivo fica só neste aparelho. Na versão final, vai para o armazenamento da plataforma, com login.'}</p></div>`;
       window.scrollTo(0, 0);
       document.getElementById('up-x').onclick = () => { document.getElementById('up-form').innerHTML = ''; };
+      // Escolheu o PDF: a plataforma tenta ler a validade; senão usa a validade de costume da certidão
+      document.getElementById('up-f').onchange = async () => { const f = document.getElementById('up-f').files[0], d = document.getElementById('up-d'); if (!f || d.value) return;
+        const a = R.analisar({ nome: f.name, texto: await lerTexto(f, f.name) }, [], [i || c]), t = (D.tiposDoc || []).find(x => x.tipo === (i || c));
+        if (a.validade) { d.value = a.validade; avisar('Validade lida do PDF: ' + fmtData(a.validade) + '. Confira.'); } else if (t && t.validade_dias) d.value = addDays(t.validade_dias); };
       document.getElementById('up-ok').onclick = () => {
         const v = document.getElementById('up-d').value, f = document.getElementById('up-f').files[0];
         if (!v && !f) { document.getElementById('up-d').focus(); return; }
@@ -617,7 +845,10 @@ Abrir: economistarenato.com.br/fato67`;
       const k = b.dataset.ogSave, nome = val('og-nome-' + k); if (!nome) { avisar('Informe o nome do cliente.', 'bad'); return; }
       const modo = (document.querySelector(`input[name="og-modo-${CSS.escape(k)}"]:checked`) || {}).value;
       const extras = [...document.querySelectorAll(`input[data-og="${CSS.escape(k)}"]:checked`)].map(i => i.value);
-      acao(() => N.acoes.salvarOrgao({ id: b.dataset.id, nome, registro: extras.find(ehRegistro) || null, extras, mapeado: modo === 'lista' }), 'Cliente guardado.');
+      const cnpj = val('og-cnpj-' + k); if (cnpj && !NFx.cnpjValido(cnpj)) { avisar('O CNPJ não confere. Confira os números.', 'bad'); return; }
+      acao(() => N.acoes.salvarOrgao({ id: b.dataset.id, nome, registro: extras.find(ehRegistro) || null, extras, mapeado: modo === 'lista',
+        razao_social: val('og-razao-' + k), cnpj: cnpj ? NFx.cnpjFmt(cnpj) : '', endereco: val('og-end-' + k), municipio: val('og-mun-' + k), cep: val('og-cep-' + k),
+        email: val('og-email-' + k), assunto_email: val('og-ass-' + k), texto_email: val('og-txt-' + k) }), 'Cliente guardado.');
     }));
     document.querySelectorAll('button[data-og-del]').forEach(b => b.addEventListener('click', () => {
       if (!b.dataset.conf) { b.dataset.conf = 1; b.textContent = 'toque de novo para excluir'; return; }
@@ -625,7 +856,8 @@ Abrir: economistarenato.com.br/fato67`;
     }));
     document.querySelectorAll('button[data-ag-save]').forEach(b => b.addEventListener('click', () => {
       const k = b.dataset.agSave, nome = val('ag-nome-' + k); if (!nome) { avisar('Informe o nome da agência.', 'bad'); return; }
-      acao(() => N.acoes.salvarAgencia({ id: b.dataset.id, nome, email: val('ag-email-' + k) }), 'Agência guardada.');
+      const cnpj = val('ag-cnpj-' + k); if (cnpj && !NFx.cnpjValido(cnpj)) { avisar('O CNPJ não confere. Confira os números.', 'bad'); return; }
+      acao(() => N.acoes.salvarAgencia({ id: b.dataset.id, nome, email: val('ag-email-' + k), cnpj: cnpj ? NFx.cnpjFmt(cnpj) : '', assunto_email: val('ag-ass-' + k), texto_email: val('ag-txt-' + k) }), 'Agência guardada.');
     }));
     document.querySelectorAll('button[data-ag-del]').forEach(b => b.addEventListener('click', () => {
       if (!b.dataset.conf) { b.dataset.conf = 1; b.textContent = 'toque de novo para excluir'; return; }
@@ -636,6 +868,91 @@ Abrir: economistarenato.com.br/fato67`;
       acao(() => N.acoes.salvarAtendente({ agencia: a, orgao: val('at-org-' + a), nome: val('at-nome-' + a), email }), 'Contato adicionado.');
     }));
     document.querySelectorAll('button[data-at-del]').forEach(b => b.addEventListener('click', () => acao(() => N.acoes.excluirAtendente(b.dataset.atDel), 'Contato removido.')));
+    // ---- NF, envio, certidões, documentos com timbrado, empresa e e-mails de envio ----
+    const copiar = txt => (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject(new Error('sem área de transferência')));
+    document.querySelectorAll('[data-abrir]').forEach(b => b.addEventListener('click', ev => { ev.preventDefault(); const d = document.getElementById(b.dataset.abrir); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }));
+    document.querySelectorAll('button[data-copiar]').forEach(b => b.addEventListener('click', () => copiar(document.getElementById(b.dataset.copiar).textContent).then(() => avisar('Copiado.'), e => avisar(e.message, 'bad'))));
+    document.querySelectorAll('button[data-copiar-txt]').forEach(b => b.addEventListener('click', () => copiar(b.dataset.copiarTxt).then(() => avisar('Copiado: ' + b.dataset.copiarTxt), e => avisar(e.message, 'bad'))));
+    const maisPer = document.getElementById('nf-mais-per');
+    if (maisPer) maisPer.addEventListener('click', () => { const l = document.getElementById('nf-pers'), n = l.lastElementChild.cloneNode(true); n.querySelectorAll('input').forEach(i => { i.value = ''; }); l.appendChild(n); });
+    const nfSalvar = document.getElementById('nf-salvar');
+    if (nfSalvar) nfSalvar.addEventListener('click', () => {
+      const pi = piAtual(), outros = [...document.querySelectorAll('.nf-outro')].map(d => ({ rotulo: d.querySelector('.nf-or').value.trim(), valor: d.querySelector('.nf-ov').value.trim() })).filter(o => o.valor);
+      const periodos = [...document.querySelectorAll('.nf-per')].map(d => ({ inicio: d.querySelector('.nf-ini').value, fim: d.querySelector('.nf-fim').value || d.querySelector('.nf-ini').value })).filter(x => x.inicio);
+      const vt = val('nf-valor'), valor = vt ? valorBR(vt) : null; if (vt && !(valor > 0)) { avisar('Valor inválido (ex.: 2.250,00).', 'bad'); return; }
+      acao(() => N.acoes.dadosNf(pi.id, { proposta: val('nf-proposta'), projeto: val('nf-projeto'), negocio: val('nf-negocio'), campanha: val('nf-campanha'), outros, periodos, valor }), 'Dados da NF guardados.')
+        .then(() => { const d = document.getElementById('nf-card'); if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); } });
+    });
+    document.querySelectorAll('a[data-pedir]').forEach(a => a.addEventListener('click', () => { const pi = piAtual(); if (real() && pi && pi.nf_status === 'pendente' && !pi.pasta.nf) N.acoes.nfStatus(pi.id, 'solicitada').then(recarregar).then(render).catch(() => {}); }));
+    const nfNum = document.getElementById('nf-num-ok');
+    if (nfNum) nfNum.addEventListener('click', () => { const pi = piAtual(); acao(() => N.acoes.nfStatus(pi.id, pi.pasta.nf ? 'emitida' : pi.nf_status === 'pendente' ? 'solicitada' : pi.nf_status, val('nf-num')), 'Número da NF guardado.'); });
+    // Envio do processo
+    const lerEnvio = () => { const sep = t => t.split(/[,;\s]+/).map(x => x.trim()).filter(Boolean);
+      return { para: [...document.querySelectorAll('.ev-para:checked')].map(i => i.value).concat(sep(val('ev-outros'))), cc: sep(val('ev-cc')), assunto: val('ev-assunto'), corpo: document.getElementById('ev-corpo').value }; };
+    const evEnviar = document.getElementById('ev-enviar');
+    if (evEnviar) evEnviar.addEventListener('click', () => {
+      const pi = piAtual(), x = lerEnvio(), rem = (D.remetentes || []).find(r => r.id === val('ev-de'));
+      if (!x.para.length) { avisar('Escolha pelo menos um destinatário.', 'bad'); return; }
+      if (!rem || !rem.tem_senha) { avisar('Este e-mail de envio ainda não tem a senha de app (Cadastros).', 'bad'); return; }
+      if (!evEnviar.dataset.conf) { evEnviar.dataset.conf = 1; evEnviar.textContent = `Toque de novo para enviar a ${x.para.join(', ')}`; setTimeout(() => { if (evEnviar.isConnected) { delete evEnviar.dataset.conf; evEnviar.textContent = 'Enviar agora'; } }, 6000); return; }
+      acao(() => N.acoes.enviarProcesso({ pi_id: pi.id, remetente_id: rem.id, ...x, anexos: anexosEnvio(pi).lista }), `E-mail enviado de ${rem.email}. A PI foi arquivada como enviada.`);
+    });
+    const evShare = document.getElementById('ev-share');
+    if (evShare) evShare.addEventListener('click', async () => {
+      const pi = piAtual(), x = lerEnvio(); evShare.disabled = true;
+      try {
+        if (x.para.length) await copiar(x.para.join(', ')).catch(() => {});
+        const files = real() ? await Promise.all(anexosEnvio(pi).lista.map(async a => { const b = await N.baixar(a.caminho); return new File([b], a.nome, { type: b.type || 'application/pdf' }); })) : [];
+        const dados = { title: x.assunto, text: `${x.assunto}\n\n${x.corpo}`, files };
+        if (!navigator.share || (files.length && !(navigator.canShare && navigator.canShare(dados)))) { avisar('Este aparelho não compartilha arquivos. Use "Abrir no meu e-mail" e o ZIP.', 'bad'); return; }
+        await navigator.share(dados);
+        if (real()) await N.acoes.registrarEnvio(pi.id, { de: 'compartilhado do aparelho', para: x.para, cc: x.cc, assunto: x.assunto, anexos: files.map(f => f.name), em: new Date().toISOString(), por: D.usuario && D.usuario.email });
+        avisar('Compartilhado. Quando o e-mail sair, toque em "Marcar como enviada".'); await recarregar(); render();
+      } catch (e) { if (e.name !== 'AbortError') avisar('Não deu para compartilhar: ' + e.message, 'bad'); }
+      finally { evShare.disabled = false; }
+    });
+    const evMail = document.getElementById('ev-mailto');
+    if (evMail) evMail.addEventListener('click', () => { const x = lerEnvio();
+      location.href = `mailto:${x.para.map(encodeURIComponent).join(',')}?${x.cc.length ? 'cc=' + x.cc.map(encodeURIComponent).join(',') + '&' : ''}subject=${encodeURIComponent(x.assunto)}&body=${encodeURIComponent(x.corpo)}`; });
+    // Certidões: link e validade de costume
+    document.querySelectorAll('button[data-td-save]').forEach(b => b.addEventListener('click', () => { const t = b.dataset.tdSave, g = id => document.getElementById(id + t).value.trim();
+      acao(() => N.acoes.salvarTipoDoc({ tipo: t, link: g('td-link-'), validade_dias: parseInt(g('td-dias-'), 10) || null, como: g('td-como-') }), 'Guardado.'); }));
+    // Documentos com timbrado
+    document.querySelectorAll('button[data-md-save]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.mdSave, nome = val('md-nome-' + k), corpoTxt = document.getElementById('md-corpo-' + k).value;
+      if (!nome || !corpoTxt.trim()) { avisar('Informe o nome e o texto.', 'bad'); return; }
+      acao(() => N.acoes.salvarModelo({ id: b.dataset.id, nome, corpo: corpoTxt, validade_dias: parseInt(val('md-dias-' + k), 10) || null }), 'Texto-base guardado.'); }));
+    document.querySelectorAll('button[data-md-del]').forEach(b => b.addEventListener('click', () => {
+      if (!b.dataset.conf) { b.dataset.conf = 1; b.textContent = 'toque de novo para excluir'; return; }
+      acao(() => N.acoes.excluirModelo(b.dataset.mdDel), 'Texto-base excluído.'); }));
+    const tbPrev = document.getElementById('tb-prev');
+    if (tbPrev) {
+      const m = modelosTodos().find(x => x.nome === decodeURIComponent(location.hash).split('/')[1]);
+      const texto = () => { const data = val('tb-data') || iso(today), v = NFx.varsEmpresa(empDados(), data);
+        document.querySelectorAll('.tb-campo').forEach(c => { if (c.value.trim()) v[c.dataset.k] = c.value.trim(); }); return NFx.preencher(m.corpo, v); };
+      const atualiza = () => { tbPrev.innerHTML = timbrado(texto()); };
+      document.querySelectorAll('.tb-campo, #tb-data').forEach(i => i.addEventListener('input', atualiza));
+      document.getElementById('tb-copiar').onclick = () => copiar(texto()).then(() => avisar('Texto copiado.'));
+      document.getElementById('tb-pdf').onclick = () => { const falta = NFx.campos(texto()); if (falta.length) { avisar('Preencha: ' + falta.join(', '), 'bad'); return; }
+        document.getElementById('print').innerHTML = `<section class="pg tb-pg">${timbrado(texto())}</section>`; window.print(); };
+      const tu = document.getElementById('tb-up');
+      if (tu) tu.addEventListener('change', () => { const f = tu.files[0]; if (!f) return; if (!real()) { avisar('Demonstração: entre com sua conta.', 'bad'); return; }
+        const dias = m.validade_dias, validade = dias ? addDays(dias) : null, alvo = cert(m.nome) || { nome: m.nome };
+        acao(() => N.acoes.atualizarDocumento(alvo, null, f, validade, iso(today).slice(0, 8) + '01'), 'PDF assinado guardado no Arquivo: é a versão que vai nos processos.'); });
+    }
+    // Empresa e e-mails de envio
+    const emOk = document.getElementById('em-ok');
+    if (emOk) emOk.addEventListener('click', () => { const x = {}; document.querySelectorAll('[id^="em-"]').forEach(i => { if (i.id !== 'em-ok') x[i.id.slice(3)] = i.value.trim() || null; });
+      if (x.cnpj && !NFx.cnpjValido(x.cnpj)) { avisar('O CNPJ não confere.', 'bad'); return; } if (x.cnpj) x.cnpj = NFx.cnpjFmt(x.cnpj);
+      acao(() => N.acoes.salvarEmpresa(x), 'Dados da empresa guardados.'); });
+    document.querySelectorAll('button[data-rm-save]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.rmSave, email = val('rm-email-' + k);
+      if (!email) { avisar('Informe o e-mail.', 'bad'); return; }
+      const senha = document.getElementById('rm-senha-' + k).value.replace(/\s+/g, '');
+      acao(() => N.acoes.salvarRemetente({ id: b.dataset.id, nome: val('rm-nome-' + k), email, host: val('rm-host-' + k), porta: val('rm-porta-' + k), usuario: val('rm-user-' + k), senha }), senha ? 'E-mail de envio guardado. Toque em "Testar".' : 'E-mail de envio guardado.'); }));
+    document.querySelectorAll('button[data-rm-del]').forEach(b => b.addEventListener('click', () => {
+      if (!b.dataset.conf) { b.dataset.conf = 1; b.textContent = 'toque de novo para excluir'; return; }
+      acao(() => N.acoes.excluirRemetente(b.dataset.rmDel), 'E-mail de envio excluído.'); }));
+    document.querySelectorAll('button[data-rm-teste]').forEach(b => b.addEventListener('click', async () => { b.disabled = true;
+      try { await N.acoes.enviarProcesso({ remetente_id: b.dataset.rmTeste, teste: true }); avisar('Funcionou: o servidor de e-mail aceitou o login.'); } catch (e) { avisar(e.message, 'bad'); } finally { b.disabled = false; } }));
     const am = document.getElementById('arq-mes');
     if (am) am.addEventListener('change', () => { mesArq = am.value; render(); });
     const td = document.getElementById('td-ok');
@@ -691,7 +1008,8 @@ Abrir: economistarenato.com.br/fato67`;
         if (fo && real()) fo.onclick = () => {
           const numero = num.value.trim(); if (!numero) { num.focus(); return; }
           if (D.pis.some(p => p.numero === numero)) { avisar('Já existe uma PI com esse número.', 'bad'); return; }
-          acao(() => N.acoes.criarPi({ numero, orgao: (o || {}).id || null, agencia: (agenciaDe(pi.cliente) || {}).id || null, anexos: docs }), 'PI criada.')
+          acao(() => N.acoes.criarPi({ numero, orgao: (o || {}).id || null, agencia: (agenciaDe(pi.cliente) || {}).id || null, anexos: docs,
+            proposta: val('f-proposta') || null, projeto: val('f-projeto') || null, negocio: val('f-negocio') || null, campanha: val('f-campanha') || null }), 'PI criada.')
             .then(() => { location.hash = 'pis/' + encodeURIComponent(numero); });
         };
       };
@@ -703,7 +1021,7 @@ Abrir: economistarenato.com.br/fato67`;
     route = { bancos: 'contas', financeiro: 'contas', documentos: 'arquivo', envios: 'pis', inicio: 'rotinas', hoje: 'rotinas' }[route] || route;
     const r = views[route] && route !== 'novaPi' ? route : 'rotinas';
     document.getElementById('app').innerHTML = views[r](sel);
-    const aba = { entrada: 'rotinas', resumo: 'painel' }[r] || r;
+    const aba = { entrada: 'rotinas', resumo: 'painel', certidoes: 'arquivo', modelos: 'arquivo' }[r] || r;
     document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + aba));
     bind(r); window.scrollTo(0, 0);
   }
