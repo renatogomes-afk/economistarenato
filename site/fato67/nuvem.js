@@ -22,19 +22,20 @@
   const entrarEmail = email => sb.auth.signInWithOtp({ email, options: { emailRedirectTo: destino() } }).then(ok);
   const sair = () => sb.auth.signOut();
 
-  async function empresas() { return ok(await sb.from('empresas').select('id,nome,token_entrada,docs_padrao,passos_padrao').order('nome')); }
+  async function empresas() { return ok(await sb.from('empresas').select('*').order('nome')); }
 
   async function carregar(empresaId) {
     const lista = await empresas();
     if (!lista.length) return null;
     emp = lista.find(e => e.id === empresaId) || lista[0];
     const q = t => sb.from(t).select('*').eq('empresa_id', emp.id);
-    let [contas, saldos, docs, orgaos, agencias, pis, pagar, receber, entrada, extrato, regras] = (await Promise.all([
+    let [contas, saldos, docs, orgaos, agencias, pis, pagar, receber, entrada, extrato, regras, tiposDoc, modelos, remetentes] = (await Promise.all([
       q('contas_bancarias').order('ordem'), q('saldos').order('data', { ascending: false }).limit(400),
       q('documentos').order('criado_em', { ascending: false }), q('orgaos').order('nome'), q('agencias').order('nome'),
       q('pis').order('data', { ascending: false }), q('contas_pagar'), q('contas_receber').is('recebido_em', null),
       q('entrada').eq('resolvido', false).order('recebido_em', { ascending: false }),
-      q('extrato').order('data', { ascending: false }).limit(200), q('regras').order('criado_em')
+      q('extrato').order('data', { ascending: false }).limit(200), q('regras').order('criado_em'),
+      q('tipos_doc'), q('modelos_doc').order('nome'), q('remetentes_email').order('email')
     ])).map(ok);
     const agIds = agencias.map(a => a.id), piIds = pis.map(p => p.id);
     const [atend, manuais, piArq] = (await Promise.all([
@@ -54,22 +55,25 @@
         .map(c => (c.internas.length ? c : { ...c, internas: undefined })),
       padrao: emp.docs_padrao || [],
       passosPadrao: emp.passos_padrao && emp.passos_padrao.length ? emp.passos_padrao : ['Conferir a PI', 'Emitir a NF', 'Juntar os prints', 'Enviar o processo'],
-      orgaos: orgaos.map(o => ({ id: o.id, nome: o.nome, registro: o.registro, extras: o.extras || [], mapeado: o.mapeado })),
-      agencias: agencias.map(a => ({ id: a.id, nome: a.nome, padrao: a.email_padrao || '', atendentes: atend.filter(t => t.agencia_id === a.id).map(t => ({ id: t.id, cliente: orgNome(t.orgao_id), nome: t.nome, email: t.email })) })),
+      orgaos: orgaos.map(o => ({ id: o.id, nome: o.nome, registro: o.registro, extras: o.extras || [], mapeado: o.mapeado,
+        razao_social: o.razao_social, cnpj: o.cnpj, endereco: o.endereco, municipio: o.municipio, cep: o.cep, email: o.email, assunto_email: o.assunto_email, texto_email: o.texto_email })),
+      agencias: agencias.map(a => ({ id: a.id, nome: a.nome, padrao: a.email_padrao || '', cnpj: a.cnpj, assunto_email: a.assunto_email, texto_email: a.texto_email, atendentes: atend.filter(t => t.agencia_id === a.id).map(t => ({ id: t.id, cliente: orgNome(t.orgao_id), nome: t.nome, email: t.email })) })),
       manuais: manuais.map(m => ({ agencia: agNome(m.agencia_id), cliente: orgNome(m.orgao_id), passos: m.passos })),
       pis: pis.map(p => {
         const arq = piArq.filter(a => a.pi_id === p.id), nf = arq.find(a => a.tipo === 'nf');
         return { id: p.id, numero: p.numero, orgao: orgNome(p.orgao_id), cliente: agNome(p.agencia_id), data: p.data,
           pasta: { nf: nf ? nf.nome : null, prints: arq.filter(a => a.tipo === 'print').map(a => a.nome), arquivos: arq },
           avulsos: arq.filter(a => a.tipo === 'avulso').map(a => a.nome),
-          status: p.status === 'aberta' ? 'pendente' : 'enviada', enviada: p.enviada_em, sel: p.anexos || undefined, feitos: p.passos_feitos };
+          status: p.status === 'aberta' ? 'pendente' : 'enviada', enviada: p.enviada_em, sel: p.anexos || undefined, feitos: p.passos_feitos,
+          proposta: p.proposta, projeto: p.projeto, negocio: p.negocio, campanha: p.campanha, outros: p.outros_numeros || [], periodos: p.periodos || [],
+          valor: p.valor == null ? null : +p.valor, nf_status: nf ? 'emitida' : p.nf_status, nf_solicitada: p.nf_solicitada_em, nf_numero: p.nf_numero, envio: p.envio };
       }),
       pagar: pagar.map(p => ({ id: p.id, desc: p.descricao, fornecedor: p.fornecedor || '—', categoria: p.categoria || 'A classificar', venc: p.vencimento, valor: +p.valor, origem: p.origem || 'Manual', status: p.pago_em ? 'pago' : 'pendente' })),
       receber: receber.map(r => ({ id: r.id, cliente: r.cliente, ref: r.referencia || '', venc: r.vencimento, valor: +r.valor })),
       entrada: entrada.map(e => ({ id: e.id, caminho: e.arquivo, nome: e.nome || (e.arquivo ? e.arquivo.split('/').pop().replace(/^[0-9a-f-]{36}-/, '') : (e.assunto || '(sem anexo)')),
         de: e.de || '', assunto: e.assunto || '', texto: e.texto, origem: e.origem, recebido: e.recebido_em,
         lido: { tipo: e.tipo, validade: e.validade, valor: e.valor == null ? null : +e.valor, vencimento: e.vencimento, linha: e.linha_digitavel, descricao: e.descricao, categoria: e.categoria } })),
-      regras,
+      regras, tiposDoc, modelos, remetentes,
       extrato: extrato.map(x => ({ id: x.id, conta_id: x.conta_id, data: x.data, valor: +x.valor, descricao: x.descricao, conciliado: x.conciliado, pagar: x.conta_pagar_id, receber: x.conta_receber_id })),
       whatsappExemplo: ''
     };
@@ -94,9 +98,44 @@
       ok(await sb.from('contas_receber').insert({ empresa_id: emp.id, cliente, referencia: ref, vencimento: venc, valor }));
     },
     async marcarRecebido(id) { ok(await sb.from('contas_receber').update({ recebido_em: hoje() }).eq('id', id)); },
-    async criarPi({ numero, orgao, agencia, anexos }) {
-      return ok(await sb.from('pis').insert({ empresa_id: emp.id, numero, orgao_id: orgao, agencia_id: agencia, anexos }).select('id').single());
+    async criarPi({ numero, orgao, agencia, anexos, proposta, projeto, negocio, campanha }) {
+      return ok(await sb.from('pis').insert({ empresa_id: emp.id, numero, orgao_id: orgao, agencia_id: agencia, anexos, proposta, projeto, negocio, campanha }).select('id').single());
     },
+    // ---- nota fiscal da PI ----
+    async dadosNf(id, x) {
+      ok(await sb.from('pis').update({ proposta: x.proposta || null, projeto: x.projeto || null, negocio: x.negocio || null, campanha: x.campanha || null,
+        outros_numeros: x.outros || [], periodos: x.periodos || [], valor: x.valor || null }).eq('id', id));
+    },
+    async nfStatus(id, status, numero) {
+      const linha = { nf_status: status };
+      if (status === 'solicitada') linha.nf_solicitada_em = new Date().toISOString();
+      if (numero !== undefined) linha.nf_numero = numero || null;
+      ok(await sb.from('pis').update(linha).eq('id', id));
+    },
+    // ---- envio do processo pela plataforma (função enviar-processo, SMTP do e-mail escolhido) ----
+    async enviarProcesso(corpo) {
+      const { data, error } = await sb.functions.invoke('enviar-processo', { body: corpo });
+      if (error) { let m = error.message; try { const j = await error.context.json(); m = j.erro || m; } catch (e) { /* sem corpo */ } throw new Error(m); }
+      return data;
+    },
+    async registrarEnvio(id, envio) { ok(await sb.from('pis').update({ envio }).eq('id', id)); },
+    async salvarRemetente(r) {
+      const linha = { empresa_id: emp.id, nome: r.nome || null, email: r.email, smtp_host: r.host || 'smtp.gmail.com', smtp_porta: +r.porta || 465, smtp_usuario: r.usuario || null };
+      const salvo = ok(r.id ? await sb.from('remetentes_email').update(linha).eq('id', r.id).select('id').single() : await sb.from('remetentes_email').insert(linha).select('id').single());
+      if (r.senha) ok(await sb.rpc('guardar_senha_email', { rid: salvo.id, s: r.senha }));
+      return salvo.id;
+    },
+    async excluirRemetente(id) { ok(await sb.from('remetentes_email').delete().eq('id', id)); },
+    // ---- empresa, certidões e documentos próprios ----
+    async salvarEmpresa(x) { ok(await sb.from('empresas').update(x).eq('id', emp.id)); },
+    async salvarTipoDoc(t) { ok(await sb.from('tipos_doc').upsert({ empresa_id: emp.id, tipo: t.tipo, link: t.link || null, validade_dias: t.validade_dias || null, como: t.como || null })); },
+    async salvarModelo(m) {
+      const linha = { empresa_id: emp.id, nome: m.nome, corpo: m.corpo, validade_dias: m.validade_dias || null, atualizado_em: new Date().toISOString() };
+      ok(m.id ? await sb.from('modelos_doc').update(linha).eq('id', m.id) : await sb.from('modelos_doc').upsert(linha, { onConflict: 'empresa_id,nome' }));
+      if (!(await sb.from('documentos').select('id').eq('empresa_id', emp.id).eq('tipo', m.nome).limit(1)).data.length)
+        ok(await sb.from('documentos').insert({ empresa_id: emp.id, tipo: m.nome, origem: 'cadastro' }));
+    },
+    async excluirModelo(id) { ok(await sb.from('modelos_doc').delete().eq('id', id)); },
     async anexosPi(id, anexos) { ok(await sb.from('pis').update({ anexos }).eq('id', id)); },
     async passosPi(id, n) { ok(await sb.from('pis').update({ passos_feitos: n }).eq('id', id)); },
     // Exclui a PI, seus registros de arquivo e os arquivos guardados no Storage
@@ -164,12 +203,14 @@
     },
     // ---- cadastros ----
     async salvarOrgao(o) {
-      const linha = { empresa_id: emp.id, nome: o.nome, registro: o.registro || null, extras: o.extras || [], mapeado: !!o.mapeado };
+      const linha = { empresa_id: emp.id, nome: o.nome, registro: o.registro || null, extras: o.extras || [], mapeado: !!o.mapeado,
+        razao_social: o.razao_social || null, cnpj: o.cnpj || null, endereco: o.endereco || null, municipio: o.municipio || null, cep: o.cep || null,
+        email: o.email || null, assunto_email: o.assunto_email || null, texto_email: o.texto_email || null };
       ok(o.id ? await sb.from('orgaos').update(linha).eq('id', o.id) : await sb.from('orgaos').insert(linha));
     },
     async excluirOrgao(id) { const r = await sb.from('orgaos').delete().eq('id', id); if (r.error) throw new Error(/foreign key/i.test(r.error.message) ? 'este cliente tem PIs; não dá para excluir' : r.error.message); },
     async salvarAgencia(a) {
-      const linha = { empresa_id: emp.id, nome: a.nome, email_padrao: a.email || null };
+      const linha = { empresa_id: emp.id, nome: a.nome, email_padrao: a.email || null, cnpj: a.cnpj || null, assunto_email: a.assunto_email || null, texto_email: a.texto_email || null };
       ok(a.id ? await sb.from('agencias').update(linha).eq('id', a.id) : await sb.from('agencias').insert(linha));
     },
     async excluirAgencia(id) { const r = await sb.from('agencias').delete().eq('id', id); if (r.error) throw new Error(/foreign key/i.test(r.error.message) ? 'esta agência tem PIs; não dá para excluir' : r.error.message); },
