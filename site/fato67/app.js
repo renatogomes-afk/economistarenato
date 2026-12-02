@@ -606,7 +606,7 @@ Valores vigentes em {data_curta}.
       const chegaram = D.entrada.map((e, i) => ({ e, k: e.id || 'i' + i })).filter(({ e }) => !e.feito && LP && LP.ehPi([e.assunto, e.nome, e.texto, e.corpo].join(' ')));
       const todas = D.pis.map(p => ({ p, et: etapasPi(p) })), andamento = todas.filter(x => x.et.ativo >= 0).sort((a, b) => a.et.ativo - b.et.ativo || String(a.p.data).localeCompare(String(b.p.data)));
       const concluidas = todas.filter(x => x.et.ativo < 0);
-      const cartaoPi = ({ p, et }) => `<a class="card pilinha" href="#pis/${encodeURIComponent(p.numero)}"><div class="head" style="margin:0"><div><strong>PI ${esc(p.numero)}</strong> · ${esc(p.orgao)}<div class="muted">${esc(p.cliente)}${p.valor ? ' · ' + brl(p.valor) : ''}</div></div>${et.ativo >= 0 ? `<span class="btn${et.ativo === 1 ? ' primary' : ''}">${BOTAO_ETAPA[et.ativo]}</span>` : ''}</div>${stepper(et, true)}</a>`;
+      const cartaoPi = ({ p, et }) => `<div class="card pilinha"><a class="pilink" href="#pis/${encodeURIComponent(p.numero)}"><div class="head" style="margin:0"><div><strong>PI ${esc(p.numero)}</strong> · ${esc(p.orgao)}<div class="muted">${esc(p.cliente)}${p.valor ? ' · ' + brl(p.valor) : ''}</div></div>${et.ativo >= 0 ? `<span class="btn${et.ativo === 1 ? ' primary' : ''}">${BOTAO_ETAPA[et.ativo]}</span>` : ''}</div>${stepper(et, true)}</a>${et.ativo >= 0 ? `<div class="pi-x"><button type="button" class="link perigo" data-pi-x="${esc(p.id || '')}" data-num="${esc(p.numero)}">Excluir</button></div>` : ''}</div>`;
       return `<h1>Envios</h1><p class="sub">Suba a PI que a agência mandou. A plataforma lê, você completa o que faltar e segue os passos.</p>
       <div class="card form passo ativo" style="margin:12px 0"><h2 class="etapa"><span>1</span> Incluir uma PI nova</h2>
         <ol class="stepper fluxo-topo">${ETAPAS.map((n, k) => `<li class="${k === 0 ? 'ativo' : ''}"><b>${k + 1}</b><span>${n}</span></li>`).join('')}</ol>
@@ -1063,6 +1063,12 @@ Valores vigentes em {data_curta}.
     if (des) des.addEventListener('click', () => acao(() => N.acoes.statusPi(piAtual().id, 'aberta'), 'Envio desmarcado: a PI voltou para a linha de produção.'));
     document.querySelectorAll('button[data-gaveta]').forEach(b => b.addEventListener('click', () => { const g = document.getElementById(b.dataset.gaveta); g.open = true; g.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
     document.querySelectorAll('button[data-zip]').forEach(b => b.addEventListener('click', () => { b.disabled = true; baixarZip(D.pis.find(p => p.numero === b.dataset.zip)).catch(e => avisar('Erro ao montar o ZIP: ' + e.message, 'bad')).finally(() => { b.disabled = false; }); }));
+    // Excluir PI em andamento direto da lista de Envios (dois toques)
+    document.querySelectorAll('button[data-pi-x]').forEach(b => b.addEventListener('click', () => {
+      if (!real()) { avisar('Demonstração: entre com sua conta para excluir.', 'bad'); return; }
+      if (!b.dataset.conf) { b.dataset.conf = '1'; b.textContent = `Toque de novo para excluir a PI ${b.dataset.num} e os arquivos dela`; setTimeout(() => { if (b.isConnected) { delete b.dataset.conf; b.textContent = 'Excluir'; } }, 5000); return; }
+      acao(() => N.acoes.excluirPi(b.dataset.piX), `PI ${b.dataset.num} excluída.`);
+    }));
     const ex = document.getElementById('pi-excluir');
     if (ex) ex.addEventListener('click', () => {
       // Dois toques: o primeiro pede confirmação, sem janela do navegador
