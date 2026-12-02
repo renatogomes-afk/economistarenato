@@ -306,6 +306,19 @@ Abrir: economistarenato.com.br/fato67`;
       </details>`;
   }
 
+  // ---- Painel: as três datas de cada PI do mês (PI recebida + agência, serviço, pagamento) ----
+  function quadroPis(M) {
+    const noMes = d => d && String(d).slice(0, 7) === M, hoje = iso(today);
+    const per = p => (p.periodos || []).filter(x => x.inicio), ini = p => per(p).map(x => x.inicio).sort()[0], fim = p => per(p).map(x => x.fim || x.inicio).sort().pop();
+    const lista = D.pis.filter(p => { const pg = pagamentoPi(p); return noMes(p.data) || noMes(pg.recebido) || (ini(p) && ini(p).slice(0, 7) <= M && fim(p).slice(0, 7) >= M); })
+      .sort((a, b) => String(a.data).localeCompare(String(b.data)));
+    const dd = s => s ? `${dt(s)}/${String(s).slice(2, 4)}` : '—';
+    const linha = p => { const pg = pagamentoPi(p), v = +p.valor || pg.valor || 0, i = ini(p), f = fim(p);
+      const pag = pg.recebido ? `<strong class="good">${dd(pg.recebido)}</strong>` : `<span class="${pg.previsto && pg.previsto < hoje ? 'bad' : 'muted'}">${pg.previsto ? 'prev. ' + dd(pg.previsto) : 'a receber'}</span>${real() ? `<button class="link" data-rp3="${esc(p.numero)}">recebi hoje</button>` : ''}`;
+      return `<tr><td><a href="#pis/${encodeURIComponent(p.numero)}"><strong>PI ${esc(p.numero)}</strong></a><small>${esc(p.cliente)} · ${esc(p.orgao)}${v ? ' · ' + brl(v) : ''}</small></td>
+        <td>${dd(String(p.data || '').slice(0, 10))}</td><td>${i ? (i === f ? dd(i) : `${dd(i)}<br>a ${dd(f)}`) : '<span class="muted">—</span>'}</td><td>${pag}</td></tr>`; };
+    return `<div class="card quadro"><h2 class="etapa">PIs do mês: as três datas</h2>${lista.length ? `<div class="tab-rol"><table class="t3"><thead><tr><th>PI · agência</th><th>1 · PI recebida</th><th>2 · Serviço</th><th>3 · Pagamento</th></tr></thead><tbody>${lista.map(linha).join('')}</tbody></table></div>` : '<p class="muted">Nenhuma PI neste mês.</p>'}</div>`;
+  }
   // ---- pedido da NF à contabilidade: e-mail sem nenhum anexo, só a ficha e a observação ----
   const textoPedidoNf = (pi, obs) => `Por favor, emitir a NF abaixo.\n\n${NFx.ficha(pi, orgaoDe(pi.orgao), agenciaDe(pi.cliente), empDados())}${obs ? `\n\nOBSERVAÇÃO: ${obs}` : ''}`;
   const assuntoPedidoNf = pi => `Emissão de NF - PI ${pi.numero} ${pi.orgao}`;
@@ -532,6 +545,7 @@ Valores vigentes em {data_curta}.
         <label>Vencimento<input id="nc-venc" type="date"></label>
         <label>Valor<input id="nc-valor" inputmode="decimal" placeholder="ex.: 1.450,00"></label>
         <div class="btns"><button class="primary" id="nc-ok" ${real() ? '' : 'disabled'}>Guardar</button></div></details>
+      ${quadroPis(M)}
       <div class="card quadro"><h2 class="etapa">Contas a receber</h2><div class="q-grid">
         ${col('Lançadas', lst(rL, r => linha(r.venc, r.cliente, r.ref, r.valor, tagR(r), !r.recebido && real() && r.id ? `<button class="link" data-recebi="${r.id}">recebi</button>` : '')), 'Nada lançado para o mês.', '')}
         ${col('Recebidas', lst(rR, r => linha(r.recebido, r.cliente, r.ref, r.valor)), 'Nada recebido no mês.', 'good')}</div></div>
@@ -539,7 +553,7 @@ Valores vigentes em {data_curta}.
         ${col('Lançadas', lst(pL, p => linha(p.venc, p.desc, p.fornecedor !== '—' ? p.fornecedor : '', p.valor, tagP(p), p.status !== 'pago' && real() && p.id ? `<button class="link" data-paga="${p.id}">paguei</button>` : '')), 'Nada lançado para o mês.', '')}
         ${col('Pagas', lst(pP, p => linha(p.pago, p.desc, p.fornecedor !== '—' ? p.fornecedor : '', p.valor)), 'Nada pago no mês.', 'bad')}</div></div>
       <p class="muted" style="text-align:center">Em ${nomeMes(M)}: recebido ${brl(entrou)} − pago ${brl(saiu)} = <strong class="${entrou - saiu < 0 ? 'bad' : 'good'}">${brl(entrou - saiu)}</strong></p>
-      <div class="btns wrap" style="justify-content:center"><a class="btn" href="#recebiveis">A receber por PI (as três datas)</a><a class="btn" href="#programacao">Programação futura</a></div>`;
+      <div class="btns wrap" style="justify-content:center"><a class="btn" href="#programacao">Programação futura</a></div>`;
     },
     pis(sel) {
       if (sel === 'nova') return views.novaPi();
@@ -1355,6 +1369,8 @@ Valores vigentes em {data_curta}.
         });
       });
     }
+    document.querySelectorAll('button[data-rp3]').forEach(b => b.addEventListener('click', () => { const p = D.pis.find(x => x.numero === b.dataset.rp3), pg = pagamentoPi(p);
+      acao(() => N.acoes.receberPi(p, { id: pg.id, data: iso(today), previsto: pg.previsto || '', valor: pg.valor || +p.valor || 0, cliente: p.cliente }), `Pagamento da PI ${p.numero} recebido hoje.`); }));
     const pmMes = document.getElementById('pm-mes');
     if (pmMes) pmMes.addEventListener('change', () => { location.hash = 'painel/' + pmMes.value; });
     document.querySelectorAll('button[data-pm]').forEach(b => b.addEventListener('click', () => { if (b.dataset.pm) location.hash = 'painel/' + b.dataset.pm; }));
