@@ -120,6 +120,13 @@
   const corpo = pi => limpaCampos(NFx.preencher(modeloEmail(pi).corpo, NFx.varsPi(pi, empDados())));
   const fmtData = s => s ? NFx.br(String(s).slice(0, 10)) : '';
   const piAtual = () => D.pis.find(p => p.numero === decodeURIComponent(location.hash).split('/')[1]);
+  // Recebível de uma PI: ligado pela PI ou, nos lançamentos antigos, pela referência "PI <nº>"
+  const pagamentoPi = p => { const l = D.recebiveis || D.receber || [];
+    const r = l.find(x => x.pi_id && x.pi_id === p.id) || l.find(x => !x.pi_id && new RegExp(`\\bPI\\s*${String(p.numero).replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}\\b`, 'i').test(x.ref || ''));
+    return r ? { id: r.id, recebido: r.recebido || null, previsto: r.venc, valor: +r.valor || 0 } : {}; };
+  // Documento da PI recebida da agência: o PDF lido, senão o primeiro anexo avulso
+  const docPi = p => { const a = (p.pasta.arquivos || []).filter(x => x.tipo === 'avulso'); const n = (p.avulsos || []).find(x => /pedido de inser|^pi\b/i.test(x));
+    return a.find(x => /pedido de inser/i.test(x.nome)) || a[0] || (n ? { nome: n } : null); };
   // PI da agência sendo lida (tela "Ler PI"): origem, texto e resultado da leitura
   let leituraPi = null;
   // NFs que saem das PIs: o pedido consolidado para a contabilidade, uma ficha por PI
@@ -399,7 +406,7 @@ Valores vigentes em {data_curta}.
 
   // ---- navegação: nome de cada tela, botão voltar e busca ----
   const ABAS = { rotinas: 'Rotinas', painel: 'Painel', pis: 'Envios', contas: 'Contas', arquivo: 'Arquivo', cadastros: 'Cadastros',
-    entrada: 'Caixa de entrada', lerpi: 'Ler PI', nfs: 'Notas a emitir', certidoes: 'Renovação de certidões', modelos: 'Documentos com timbrado', resumo: 'Resumo do dia', busca: 'Busca' };
+    entrada: 'Caixa de entrada', recebiveis: 'A receber por PI', lerpi: 'Ler PI', nfs: 'Notas a emitir', certidoes: 'Renovação de certidões', modelos: 'Documentos com timbrado', resumo: 'Resumo do dia', busca: 'Busca' };
   const rota = h => { const [r, x] = h.split('/'); return [{ bancos: 'contas', financeiro: 'contas', documentos: 'arquivo', envios: 'pis', inicio: 'rotinas', hoje: 'rotinas', '': 'rotinas' }[r] || r, x]; };
   const nomeTela = h => { const [r, x] = rota(h); if (r === 'pis' && x) return x === 'nova' ? 'Nova PI' : 'PI ' + x; if (r === 'modelos' && x) return x; return ABAS[r] || 'Voltar'; };
   const pilha = [], posicoes = {};
@@ -414,7 +421,7 @@ Valores vigentes em {data_curta}.
     ['Ler PI da agência', 'ler o pedido de inserção recebido e montar a NF', '#lerpi/novo'], ['Notas a emitir', 'pedir as NFs à contabilidade, consolidadas por PI', '#nfs'],
     ['Subir documento', 'caixa de entrada: certidão, boleto, guia, NF', '#entrada'], ['Lançar conta', 'nova conta a pagar ou a receber', '#contas/nova'],
     ['Informar saldo', 'saldo do banco hoje', '#contas/saldo'], ['Importar extrato', 'OFX ou CSV do banco', '#contas/extrato'],
-    ['Contas', 'a pagar, a receber, conciliar extrato', '#contas'], ['Arquivo', 'documentos por mês, gavetas', '#arquivo'],
+    ['Contas', 'a pagar, a receber, conciliar extrato', '#contas'], ['A receber por PI', 'datas: PI recebida, veiculação e pagamento, por mês', '#recebiveis'], ['Arquivo', 'documentos por mês, gavetas', '#arquivo'],
     ['Renovação de certidões', 'onde emitir, o que vence', '#certidoes'], ['Documentos com timbrado', 'declarações, tabela de preços', '#modelos'],
     ['Resumo do dia', 'mensagem para o WhatsApp', '#resumo'], ['Cadastros', 'clientes, agências, e-mails, empresa', '#cadastros']];
   function resultados(q) {
@@ -532,7 +539,7 @@ Valores vigentes em {data_curta}.
         : `<p class="${ext.length ? 'good' : 'muted'}" style="margin:0">${ext.length ? 'Tudo conciliado.' : 'Importe um extrato na etapa 2 para conciliar.'}</p>`}</div>
       <h2 class="etapa">Em aberto</h2>
       <div class="card" style="margin-bottom:12px"><strong>A pagar</strong>${rows ? `<table><thead><tr><th>Venc.</th><th>Conta</th><th class="num">Valor</th></tr></thead><tbody>${rows}</tbody></table>` : '<p class="muted">Nenhuma conta em aberto.</p>'}</div>
-      <div class="card" style="margin-bottom:12px"><strong>A receber</strong>${recRows ? `<table><tbody>${recRows}</tbody></table>` : '<p class="muted">Nada previsto.</p>'}</div>
+      <div class="card" style="margin-bottom:12px"><div class="head" style="margin:0"><strong>A receber</strong><a class="btn" href="#recebiveis">Datas por PI</a></div>${recRows ? `<table><tbody>${recRows}</tbody></table>` : '<p class="muted">Nada previsto.</p>'}</div>
       ${ext.length ? `<details class="card"><summary><strong>Últimos lançamentos do extrato</strong></summary><table>${ext.slice(0, 40).map(x => `<tr><td>${dt(x.data)}</td><td>${esc(x.descricao)}<div class="muted">${esc((contas.find(c => c.id === x.conta_id) || {}).conta)}${x.conciliado ? ' · conciliado' : ''}</div></td><td class="num ${x.valor < 0 ? 'bad' : 'good'}">${brl(x.valor)}</td></tr>`).join('')}</table></details>` : ''}`;
     },
     pis(sel) {
@@ -668,6 +675,42 @@ Valores vigentes em {data_curta}.
       ${bloco(1, 'Prontas para pedir', prontas, () => '<span class="tag enviado">pronta</span>', 'Nada aqui.')}
       ${bloco(2, 'Faltam dados', faltam, p => `<span class="tag classificar">${conf(p).length} pendência(s)</span>`, 'Nenhuma PI com dado faltando.')}
       ${bloco(3, 'Pedidas, esperando a NF', pedidas, p => `<span class="tag pendente">pedida ${p.nf_solicitada ? 'em ' + fmtData(p.nf_solicitada) : ''}</span>`, 'Nenhuma.')}`;
+    },
+    // ---- A receber por PI: as três datas (PI recebida, veiculação, pagamento), guardadas por mês ----
+    recebiveis(sel) {
+      const atual = iso(today).slice(0, 7), lista = D.pis.filter(p => p.data);
+      const meses = []; const ini = lista.map(p => String(p.data).slice(0, 7)).filter(m => m <= atual).reduce((x, y) => (y < x ? y : x), atual);
+      for (let m = ini; m <= atual;) { meses.unshift(m); const [y, mm] = m.split('-').map(Number); m = mm === 12 ? `${y + 1}-01` : `${y}-${String(mm + 1).padStart(2, '0')}`; }
+      const abertas = sel === 'abertas', M = !abertas && sel && meses.includes(sel) ? sel : abertas ? null : atual;
+      const doMes = abertas ? lista.filter(p => !pagamentoPi(p).recebido).sort((a, b) => String(a.data).localeCompare(String(b.data)))
+        : lista.filter(p => String(p.data).slice(0, 7) === M).sort((a, b) => String(a.data).localeCompare(String(b.data)));
+      const fim = p => (p.periodos || []).filter(x => x.inicio).map(x => x.fim || x.inicio).sort().pop(), comeco = p => (p.periodos || []).filter(x => x.inicio).map(x => x.inicio).sort()[0];
+      const hoje = iso(today), dd = s => s ? `${dt(s)}/${String(s).slice(2, 4)}` : '';
+      const soma = l => l.reduce((a, p) => a + (+p.valor || pagamentoPi(p).valor || 0), 0);
+      const pagas = doMes.filter(p => pagamentoPi(p).recebido), veic = doMes.filter(p => fim(p) && fim(p) < hoje);
+      const cartao = p => { const pg = pagamentoPi(p), doc = docPi(p), c0 = comeco(p), c1 = fim(p), v = +p.valor || pg.valor || 0;
+        const stVeic = !c0 ? ['classificar', 'sem período'] : c1 < hoje ? ['enviado', 'veiculada'] : c0 > hoje ? ['pendente', 'a veicular'] : ['pendente', 'veiculando'];
+        const stPag = pg.recebido ? ['enviado', 'recebido'] : pg.previsto && pg.previsto < hoje ? ['classificar', 'atrasado'] : ['pendente', pg.previsto ? 'previsto' : 'a receber'];
+        const dias = pg.recebido && c1 ? Math.round((new Date(pg.recebido + 'T12:00:00') - new Date(c1 + 'T12:00:00')) / 864e5) : null;
+        return `<div class="card rp" style="margin-bottom:10px"><div class="head" style="margin:0"><div><strong><a href="#pis/${encodeURIComponent(p.numero)}">PI ${esc(p.numero)}</a></strong> · ${esc(p.orgao)}<div class="muted">${esc(p.cliente)}${v ? ' · ' + brl(v) : ''}</div></div></div>
+          <div class="rp-datas">
+            <div><span class="muted mini">1 · PI recebida</span><strong>${dd(p.data)}</strong>${doc ? `<div class="mini">${real() && doc.arquivo ? `<button class="link" data-ver="${esc(doc.arquivo)}">${esc(doc.nome)}</button>` : esc(doc.nome)}</div>` : `<div class="mini nao-lido">documento da PI não anexado</div>`}</div>
+            <div><span class="muted mini">2 · Veiculação</span><strong>${c0 ? (c0 === c1 ? dd(c0) : `${dd(c0)} a ${dd(c1)}`) : '—'}</strong>${(p.periodos || []).filter(x => x.inicio).length > 1 ? `<div class="mini muted">${p.periodos.length} períodos</div>` : ''}<span class="tag ${stVeic[0]}">${stVeic[1]}</span></div>
+            <div><span class="muted mini">3 · Pagamento</span><strong>${pg.recebido ? dd(pg.recebido) : pg.previsto ? 'prev. ' + dd(pg.previsto) : '—'}</strong>${dias != null ? `<div class="mini muted">${dias} dia(s) depois da veiculação</div>` : ''}<span class="tag ${stPag[0]}">${stPag[1]}</span></div></div>
+          ${real() ? `<details class="form"><summary class="muted">Ajustar datas</summary><div class="grid2">
+            <label>PI recebida em<input type="date" class="rp-data" value="${esc(String(p.data).slice(0, 10))}"></label>
+            <label>Pagamento previsto<input type="date" class="rp-prev" value="${esc(pg.previsto || '')}"></label>
+            <label>Pagamento recebido em<input type="date" class="rp-rec" value="${esc(pg.recebido || '')}"></label>
+            <label>Valor recebido<input class="rp-val" inputmode="decimal" value="${v ? fmt(pg.valor || v) : ''}"></label></div>
+            <p class="muted">O período de veiculação vem da ficha da NF, na <a href="#pis/${encodeURIComponent(p.numero)}">tela da PI</a>.</p>
+            <div class="btns"><button class="primary" data-rp="${esc(p.numero)}">Guardar</button>${pg.recebido ? '' : `<button data-rp-hoje="${esc(p.numero)}">Recebi hoje</button>`}</div></details>` : ''}</div>`; };
+      return `${voltar('contas')}<h1>A receber por PI</h1><p class="sub">As três datas de cada PI: quando a agência mandou a PI, quando o serviço foi prestado (veiculação) e quando o pagamento entrou. Cada mês guarda as PIs recebidas nele, como no Arquivo.</p>
+      <div class="card form" style="margin-bottom:12px"><label>Mês (em que a PI chegou)<select id="rp-mes"><option value="abertas" ${abertas ? 'selected' : ''}>Todas sem pagamento, de qualquer mês</option>${meses.map(m => `<option value="${m}" ${m === M ? 'selected' : ''}>${nomeMes(m)}${m === atual ? ' (mês atual)' : ''}</option>`).join('')}</select></label></div>
+      <div class="grid"><div class="card kpi"><div class="label">PIs ${abertas ? 'sem pagamento' : 'recebidas em ' + nomeMes(M)}</div><div class="value">${doMes.length}</div><div class="label">${brl(soma(doMes))}</div></div>
+        <div class="card kpi"><div class="label">Já veiculadas</div><div class="value">${veic.length}</div></div>
+        <div class="card kpi"><div class="label">Pagas</div><div class="value good">${pagas.length}</div><div class="label">${brl(soma(pagas))}</div></div>
+        <div class="card kpi"><div class="label">Falta receber</div><div class="value ${doMes.length - pagas.length ? 'bad' : ''}">${brl(soma(doMes) - soma(pagas))}</div></div></div>
+      <div style="margin-top:12px">${doMes.length ? doMes.map(cartao).join('') : `<p class="muted">${abertas ? 'Nenhuma PI esperando pagamento.' : `Nenhuma PI recebida em ${nomeMes(M)}.`}</p>`}</div>`;
     },
     novaPi() {
       return `${voltar('pis')}<h1>Nova PI</h1><p class="sub">Escolha o órgão e a plataforma junta os documentos certos e monta o e-mail.</p>
@@ -1257,7 +1300,8 @@ Valores vigentes em {data_curta}.
             if (temArq) await N.acoes.anexosPi(ex.id, docsPi(ex).concat([nomeArq]));
           } else {
             id = (await N.acoes.criarPi({ numero: f.numero, orgao: (o || {}).id || null, agencia: (a || {}).id || null, anexos: exigidos(f.orgao).concat(temArq ? [nomeArq] : []),
-              proposta: f.proposta || null, projeto: f.projeto || null, negocio: f.negocio || null, campanha: f.campanha || null, outros: f.outros, periodos: f.periodos, valor: f.valor, entrada: lp.entrada && lp.entrada.id })).id;
+              proposta: f.proposta || null, projeto: f.projeto || null, negocio: f.negocio || null, campanha: f.campanha || null, outros: f.outros, periodos: f.periodos, valor: f.valor, entrada: lp.entrada && lp.entrada.id,
+              data: lp.entrada && lp.entrada.recebido ? String(lp.entrada.recebido).slice(0, 10) : null })).id;
           }
           if (lp.entrada && lp.entrada.id) await N.acoes.entradaParaPi(lp.entrada, id, nomeArq);
           else if (lp.arquivo) await N.acoes.arquivoPi(id, 'avulso', lp.arquivo, nomeArq);
@@ -1269,6 +1313,17 @@ Valores vigentes em {data_curta}.
         });
       });
     }
+    // A receber por PI: mês e datas
+    const rpMes = document.getElementById('rp-mes');
+    if (rpMes) rpMes.addEventListener('change', () => { location.hash = 'recebiveis/' + rpMes.value; });
+    const guardaRp = (numero, hojeJa) => { const p = D.pis.find(x => x.numero === numero), c = document.querySelector(`button[data-rp="${CSS.escape(numero)}"]`).closest('.rp'), g = k => c.querySelector(k).value.trim();
+      const pg = pagamentoPi(p), data = hojeJa ? iso(today) : g('.rp-rec'), valor = valorBR(g('.rp-val')) || +p.valor || 0;
+      acao(async () => {
+        if (g('.rp-data') && g('.rp-data') !== String(p.data).slice(0, 10)) await N.acoes.dataPi(p.id, g('.rp-data'));
+        if (data || g('.rp-prev') || pg.id) await N.acoes.receberPi(p, { id: pg.id, data, previsto: g('.rp-prev'), valor, cliente: p.cliente });
+      }, data && !pg.recebido ? `Pagamento da PI ${numero} recebido em ${fmtData(data)}.` : 'Datas guardadas.'); };
+    document.querySelectorAll('button[data-rp]').forEach(b => b.addEventListener('click', () => guardaRp(b.dataset.rp)));
+    document.querySelectorAll('button[data-rp-hoje]').forEach(b => b.addEventListener('click', () => guardaRp(b.dataset.rpHoje, true)));
     // Notas a emitir: ao pedir, as PIs passam para "NF pedida"
     document.querySelectorAll('a[data-nfs-pedir]').forEach(a => a.addEventListener('click', () => { const ids = a.dataset.nfsPedir.split(',').filter(Boolean); if (!real() || !ids.length) return;
       setTimeout(() => acao(() => Promise.all(ids.map(id => N.acoes.nfStatus(id, 'solicitada'))), `${ids.length} NF(s) marcada(s) como pedida(s).`), 300); }));
@@ -1307,7 +1362,7 @@ Valores vigentes em {data_curta}.
     else { pilha.push(hash); try { history.replaceState({ ant: topo }, ''); } catch (e) { /* ok */ } }
     const r = views[route] && route !== 'novaPi' ? route : 'rotinas';
     document.getElementById('app').innerHTML = views[r](sel);
-    const aba = { entrada: 'rotinas', resumo: 'painel', certidoes: 'arquivo', modelos: 'arquivo', lerpi: 'pis', nfs: 'pis' }[r] || r;
+    const aba = { entrada: 'rotinas', resumo: 'painel', certidoes: 'arquivo', modelos: 'arquivo', lerpi: 'pis', nfs: 'pis', recebiveis: 'contas' }[r] || r;
     document.querySelectorAll('nav a').forEach(a => { const on = a.getAttribute('href') === '#' + aba; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.getElementById('buscar').classList.toggle('on', r === 'busca');
     contadores();

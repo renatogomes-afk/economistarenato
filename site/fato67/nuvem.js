@@ -37,7 +37,7 @@
     let [contas, saldos, docs, orgaos, agencias, pis, pagar, receber, entrada, extrato, regras, tiposDoc, modelos, remetentes] = (await Promise.all([
       q('contas_bancarias').order('ordem'), q('saldos').order('data', { ascending: false }).limit(400),
       q('documentos').order('criado_em', { ascending: false }), q('orgaos').order('nome'), q('agencias').order('nome'),
-      q('pis').order('data', { ascending: false }), q('contas_pagar'), q('contas_receber').is('recebido_em', null),
+      q('pis').order('data', { ascending: false }), q('contas_pagar'), q('contas_receber').order('vencimento').limit(2000),
       q('entrada').eq('resolvido', false).order('recebido_em', { ascending: false }),
       q('extrato').order('data', { ascending: false }).limit(200), q('regras').order('criado_em'),
       q('tipos_doc'), q('modelos_doc').order('nome'), q('remetentes_email').order('email')
@@ -74,7 +74,9 @@
           valor: p.valor == null ? null : +p.valor, nf_status: nf ? 'emitida' : p.nf_status, nf_solicitada: p.nf_solicitada_em, nf_numero: p.nf_numero, envio: p.envio };
       }),
       pagar: pagar.map(p => ({ id: p.id, desc: p.descricao, fornecedor: p.fornecedor || '—', categoria: p.categoria || 'A classificar', venc: p.vencimento, valor: +p.valor, origem: p.origem || 'Manual', status: p.pago_em ? 'pago' : 'pendente' })),
-      receber: receber.map(r => ({ id: r.id, cliente: r.cliente, ref: r.referencia || '', venc: r.vencimento, valor: +r.valor })),
+      receber: receber.filter(r => !r.recebido_em).map(r => ({ id: r.id, cliente: r.cliente, ref: r.referencia || '', venc: r.vencimento, valor: +r.valor, pi_id: r.pi_id })),
+      // Todos os recebíveis (abertos e recebidos), para as datas por PI
+      recebiveis: receber.map(r => ({ id: r.id, cliente: r.cliente, ref: r.referencia || '', venc: r.vencimento, valor: +r.valor, pi_id: r.pi_id, recebido: r.recebido_em })),
       entrada: entrada.map(e => ({ id: e.id, caminho: e.arquivo, nome: e.nome || (e.arquivo ? e.arquivo.split('/').pop().replace(/^[0-9a-f-]{36}-/, '') : (e.assunto || '(sem anexo)')),
         de: e.de || '', assunto: e.assunto || '', texto: e.texto, corpo: e.corpo || '', origem: e.origem, recebido: e.recebido_em,
         lido: { tipo: e.tipo, validade: e.validade, valor: e.valor == null ? null : +e.valor, vencimento: e.vencimento, linha: e.linha_digitavel, descricao: e.descricao, categoria: e.categoria } })),
@@ -102,9 +104,20 @@
     async novoReceber({ cliente, ref, venc, valor }) {
       ok(await sb.from('contas_receber').insert({ empresa_id: emp.id, cliente, referencia: ref, vencimento: venc, valor }));
     },
+    // Datas por PI: quando a PI chegou e quando o pagamento dela entrou
+    async dataPi(id, data) { ok(await sb.from('pis').update({ data }).eq('id', id)); },
+    async receberPi(pi, x) {
+      // x: { id (recebível já existente), data (recebido em; vazio desfaz), previsto, valor, cliente }
+      const linha = { recebido_em: x.data || null };
+      if (x.previsto) linha.vencimento = x.previsto; if (x.valor) linha.valor = x.valor;
+      if (x.id) { ok(await sb.from('contas_receber').update({ ...linha, pi_id: pi.id }).eq('id', x.id)); return; }
+      ok(await sb.from('contas_receber').insert({ empresa_id: emp.id, cliente: x.cliente || 'Agência', referencia: `PI ${pi.numero}`, pi_id: pi.id,
+        vencimento: x.previsto || x.data || hoje(), valor: x.valor || 0, recebido_em: x.data || null }));
+    },
     async marcarRecebido(id) { ok(await sb.from('contas_receber').update({ recebido_em: hoje() }).eq('id', id)); },
-    async criarPi({ numero, orgao, agencia, anexos, proposta, projeto, negocio, campanha, outros, periodos, valor, entrada }) {
+    async criarPi({ numero, orgao, agencia, anexos, proposta, projeto, negocio, campanha, outros, periodos, valor, entrada, data }) {
       const linha = { empresa_id: emp.id, numero, orgao_id: orgao, agencia_id: agencia, anexos, proposta, projeto, negocio, campanha };
+      if (data) linha.data = data;
       if (outros) linha.outros_numeros = outros; if (periodos) linha.periodos = periodos; if (valor) linha.valor = valor; if (entrada) linha.entrada_id = entrada;
       return comOuSem(() => sb.from('pis').insert(linha).select('id').single(), () => sb.from('pis').insert(tira(linha, 'entrada_id')).select('id').single());
     },
