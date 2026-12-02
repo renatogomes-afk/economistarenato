@@ -119,7 +119,8 @@
   const assunto = pi => limpaCampos(NFx.preencher(modeloEmail(pi).assunto, NFx.varsPi(pi, empDados()))).trim();
   const corpo = pi => limpaCampos(NFx.preencher(modeloEmail(pi).corpo, NFx.varsPi(pi, empDados())));
   const fmtData = s => s ? NFx.br(String(s).slice(0, 10)) : '';
-  const piAtual = () => D.pis.find(p => p.numero === decodeURIComponent(location.hash).split('/')[1]);
+  const depoisDaBarra = () => { const h = decodeURIComponent(location.hash.slice(1)), k = h.indexOf('/'); return k < 0 ? '' : h.slice(k + 1); };
+  const piAtual = () => D.pis.find(p => p.numero === depoisDaBarra());
   // Recebível de uma PI: ligado pela PI ou, nos lançamentos antigos, pela referência "PI <nº>"
   const pagamentoPi = p => { const l = D.recebiveis || D.receber || [];
     const r = l.find(x => x.pi_id && x.pi_id === p.id) || l.find(x => !x.pi_id && new RegExp(`\\bPI\\s*${String(p.numero).replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}\\b`, 'i').test(x.ref || ''));
@@ -431,7 +432,8 @@ Valores vigentes em {data_curta}.
   // ---- navegação: nome de cada tela, botão voltar e busca ----
   const ABAS = { rotinas: 'Rotinas', painel: 'Painel', pis: 'Envios', arquivo: 'Arquivo', cadastros: 'Cadastros',
     entrada: 'Caixa de entrada', programacao: 'Programação financeira', recebiveis: 'A receber por PI', lerpi: 'Ler PI', nfs: 'Notas a emitir', certidoes: 'Renovação de certidões', modelos: 'Documentos com timbrado', resumo: 'Resumo do dia', busca: 'Busca' };
-  const rota = h => { const [r, x] = h.split('/'); return [{ bancos: 'painel', financeiro: 'painel', contas: 'painel', documentos: 'arquivo', envios: 'pis', inicio: 'rotinas', hoje: 'rotinas', '': 'rotinas' }[r] || r, x]; };
+  const rota = h => { const k = h.indexOf('/'), r = k < 0 ? h : h.slice(0, k), x = k < 0 ? undefined : h.slice(k + 1); // número de PI pode ter "/" (ex.: ABC123/2026 - 001)
+    return [{ bancos: 'painel', financeiro: 'painel', contas: 'painel', documentos: 'arquivo', envios: 'pis', inicio: 'rotinas', hoje: 'rotinas', '': 'rotinas' }[r] || r, x]; };
   const nomeTela = h => { const [r, x] = rota(h); if (r === 'pis' && x) return x === 'nova' ? 'Nova PI' : 'PI ' + x; if (r === 'modelos' && x) return x; return ABAS[r] || 'Voltar'; };
   const pilha = [], posicoes = {};
   // Volta para a tela de onde veio (com a mesma posição na lista); se abriu direto, para a tela-mãe
@@ -638,9 +640,9 @@ Valores vigentes em {data_curta}.
         <p class="muted" style="margin-top:4px">${esc(lp.nome || 'texto colado')}${lp.de ? ' · de ' + esc(lp.de) : ''}${r.aprendidas ? ` · ${r.aprendidas} regra(s) que esta agência já ensinou` : ''}</p>
         ${r.ehPi ? '' : '<p class="bad">Não parece um pedido de inserção. Confira se é o arquivo certo.</p>'}
         <label>Número da PI<input id="lp-num" value="${esc(r.numero || '')}">${fonte('numero')}</label>
-        <p class="muted" id="lp-existe" ${ex ? '' : 'hidden'}>Esta PI já existe: confirmar soma os números e períodos novos a ela, sem apagar nada.</p>
-        <div class="grid2"><label>Agência<select id="lp-ag">${opc(D.agencias, r.agencia)}</select>${fonte('agencia', 'não reconheci a agência: escolha')}</label>
-          <label>Cliente (órgão, tomador da NF)<select id="lp-org">${opc(D.orgaos, r.orgao)}</select>${r.orgao ? fonte('orgao') : `<small class="nao-lido">${r.orgao_lido ? `na PI está «${esc(r.orgao_lido)}»: escolha o cadastro (a plataforma aprende)` : 'não achei o cliente: escolha'}</small>`}</label></div>
+        <p class="muted" id="lp-existe" ${ex ? '' : 'hidden'}>Esta PI já está cadastrada: ao confirmar, ela é atualizada com esta ficha.</p>
+        <div class="grid2"><label>Agência<input id="lp-ag" list="dl-ag" value="${esc(r.agencia || '')}" placeholder="digite ou escolha" autocomplete="off"><datalist id="dl-ag">${D.agencias.map(x => `<option value="${esc(x.nome)}">`).join('')}</datalist>${fonte('agencia', 'não reconheci: digite o nome (se for nova, é cadastrada ao confirmar)')}</label>
+          <label>Cliente (órgão, tomador da NF)<input id="lp-org" list="dl-org" value="${esc(r.orgao || '')}" placeholder="digite ou escolha" autocomplete="off"><datalist id="dl-org">${D.orgaos.map(x => `<option value="${esc(x.nome)}">`).join('')}</datalist>${r.orgao ? fonte('orgao') : `<small class="nao-lido">${r.orgao_lido ? `na PI está «${esc(r.orgao_lido)}»: escolha o cadastro (a plataforma aprende)` : 'não achei o cliente: escolha'}</small>`}</label></div>
         <div class="grid2"><label>Proposta<input id="lp-proposta" value="${esc(r.proposta || '')}">${r.proposta ? fonte('proposta') : ''}</label>
           <label>Projeto<input id="lp-projeto" value="${esc(r.projeto || '')}">${r.projeto ? fonte('projeto') : ''}</label>
           <label>Nº do negócio<input id="lp-negocio" value="${esc(r.negocio || '')}">${r.negocio ? fonte('negocio') : ''}</label></div>
@@ -655,7 +657,7 @@ Valores vigentes em {data_curta}.
         <label><input id="lp-valor" inputmode="decimal" value="${r.valor ? fmt(r.valor) : ''}" placeholder="ex.: 2.250,00" aria-label="Valor da NF">${r.valor_base ? fonte('valor_' + r.valor_base) : fonte('valor_bruto')}</label>
         ${r.desconto ? `<p class="muted">Desconto/comissão da agência na PI: ${brl(r.desconto)}.</p>` : ''}${r.avisoValor ? `<p class="bad">${esc(r.avisoValor)}</p>` : ''}
         <div id="lp-prev"></div>
-        <div class="btns"><button class="primary" id="lp-ok" ${dis}>${ex ? 'Somar à PI ' + esc(r.numero) : 'Criar a PI e montar a NF'}</button></div>
+        <div class="btns"><button class="primary" id="lp-ok" ${dis}>Confirmar e seguir para Pedir a NF</button></div>
         <p class="muted">O arquivo da PI fica na pasta da PI e volta para a agência no processo, junto com a NF, as certidões e os prints.</p></div>
       ${r.pares.length ? `<details class="card"><summary><strong>Tudo que foi lido no documento</strong> <span class="muted">(${r.pares.length})</span></summary><p class="muted">Algum número ficou de fora da ficha? Toque em "+ na NF".</p>
         <table>${r.pares.map(p => `<tr><td>${esc(p.rotulo)}</td><td>${esc(p.valor)}</td><td class="num">${/\d/.test(p.valor) ? `<button class="link" data-lp-add="${esc(p.rotulo)}|${esc(LP.refDe(p.valor) || p.valor)}">+ na NF</button>` : ''}</td></tr>`).join('')}</table></details>` : ''}`;
@@ -1243,7 +1245,7 @@ Valores vigentes em {data_curta}.
       acao(() => N.acoes.excluirModelo(b.dataset.mdDel), 'Texto-base excluído.'); }));
     const tbPrev = document.getElementById('tb-prev');
     if (tbPrev) {
-      const m = modelosTodos().find(x => x.nome === decodeURIComponent(location.hash).split('/')[1]);
+      const m = modelosTodos().find(x => x.nome === depoisDaBarra());
       const texto = () => { const data = val('tb-data') || iso(today), v = NFx.varsEmpresa(empDados(), data);
         document.querySelectorAll('.tb-campo').forEach(c => { if (c.value.trim()) v[c.dataset.k] = c.value.trim(); }); return NFx.preencher(m.corpo, v); };
       const atualiza = () => { tbPrev.innerHTML = timbrado(texto()); };
@@ -1300,11 +1302,11 @@ Valores vigentes em {data_curta}.
         periodos: [...document.querySelectorAll('.lp-per')].map(d => ({ inicio: d.querySelector('.lp-ini').value, fim: d.querySelector('.lp-fim').value || d.querySelector('.lp-ini').value })).filter(x => x.inicio),
         valor: valorBR(val('lp-valor')) || null });
       const prev = () => { const f = lerFicha(), o = orgaoDe(f.orgao) || {}, av = NFx.conferir(f, o, empDados());
-        if (!f.orgao) av.unshift('Escolha o cliente (órgão): é o tomador da NF.');
+        if (!f.orgao) av.unshift('Informe o cliente (órgão): é o tomador da NF.');
+        const novos = [f.agencia && !agenciaDe(f.agencia) ? `agência «${f.agencia}»` : '', f.orgao && !orgaoDe(f.orgao) ? `cliente «${f.orgao}»` : ''].filter(Boolean);
         document.getElementById('lp-existe').hidden = !D.pis.some(p => p.numero === f.numero);
-        document.getElementById('lp-ok').textContent = D.pis.some(p => p.numero === f.numero) ? 'Somar à PI ' + f.numero : 'Criar a PI e montar a NF';
-        document.getElementById('lp-prev').innerHTML = `<p class="mini" style="margin-top:12px"><strong>Descrição que vai na NF</strong></p><pre class="mail">${esc(NFx.descricao(f, empDados()))}</pre>
-          ${av.length ? `<ul class="alerts">${av.map(x => `<li class="bad">${esc(x)}</li>`).join('')}</ul>` : '<p class="good">Conferido: nada faltando para a NF.</p>'}`; };
+        document.getElementById('lp-prev').innerHTML = `${novos.length ? `<p class="pi-aviso">Novo no cadastro: ${esc(novos.join(' e '))}. É cadastrado ao confirmar; depois complete CNPJ e endereço em Cadastros.</p>` : ''}<p class="mini" style="margin-top:12px"><strong>Descrição que vai na NF</strong></p><pre class="mail">${esc(NFx.descricao(f, empDados()))}</pre>
+          ${av.length ? `<ul class="alerts">${av.map(x => ehCadastro(x) ? `<li class="pi-aviso">${esc(x)} <small>(não impede de seguir)</small></li>` : `<li class="bad">${esc(x)}</li>`).join('')}</ul>` : '<p class="good">Conferido: nada faltando para a NF.</p>'}`; };
       ficha.addEventListener('input', prev); ficha.addEventListener('change', prev); prev();
       const clona = (lista, cls) => { const l = document.getElementById(lista), n = l.querySelector(cls).cloneNode(true); n.querySelectorAll('input').forEach(i => { i.value = ''; }); n.querySelectorAll('small').forEach(x => x.remove()); l.appendChild(n); return n; };
       document.getElementById('lp-mais-per').onclick = () => clona('lp-pers', '.lp-per');
@@ -1316,32 +1318,38 @@ Valores vigentes em {data_curta}.
         vazio.querySelector('.lp-or').value = rot; vazio.querySelector('.lp-ov').value = v; prev(); vazio.scrollIntoView({ block: 'center' }); avisar(`${rot} ${v} vai na NF.`); }));
       document.getElementById('lp-ok').addEventListener('click', () => {
         const f = lerFicha(), lp = leituraPi; if (!f.numero) { avisar('Informe o número da PI.', 'bad'); document.getElementById('lp-num').focus(); return; }
-        if (!f.orgao) { avisar('Escolha o cliente (órgão): é o tomador da NF.', 'bad'); document.getElementById('lp-org').focus(); return; }
+        if (!f.orgao) { avisar('Informe o cliente (órgão): é o tomador da NF.', 'bad'); document.getElementById('lp-org').focus(); return; }
         if (!real()) { avisar('Demonstração: entre com sua conta para criar a PI.', 'bad'); return; }
-        const ex = D.pis.find(p => p.numero === f.numero), o = orgaoDe(f.orgao), a = agenciaDe(f.agencia);
+        const ex = D.pis.find(p => p.numero === f.numero); let o = orgaoDe(f.orgao), a = agenciaDe(f.agencia);
         const nomeArq = `PI ${f.numero.replace(/[\\/:*?"<>|]+/g, '-')} - pedido de insercao.pdf`, temArq = !!((lp.entrada && lp.entrada.caminho) || lp.arquivo);
         let feito = false, novas = 0;
         acao(async () => {
           let id;
+          // Agência ou cliente digitados que ainda não existem: cadastra na hora (o e-mail escrito na PI vai junto)
+          if ((f.agencia && !a) || !o) {
+            const mail = ((lp.texto || '') + ' ' + (lp.de || '')).match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/);
+            if (f.agencia && !a) await N.acoes.salvarAgencia({ nome: f.agencia, email: mail ? mail[0] : null });
+            if (!o) await N.acoes.salvarOrgao({ nome: f.orgao });
+            await recarregar(); a = agenciaDe(f.agencia); o = orgaoDe(f.orgao);
+          }
           if (ex) {
-            // Somar sem apagar: campo vazio recebe o lido; número diferente vira "outro número"
-            const outros = (ex.outros || []).slice(), junta = (rot, v) => { if (v && !outros.some(x => x.valor === v)) outros.push({ rotulo: rot, valor: v }); };
-            const m = { proposta: ex.proposta, projeto: ex.projeto, negocio: ex.negocio, campanha: ex.campanha || f.campanha, valor: ex.valor || f.valor };
-            [['proposta', 'Proposta'], ['projeto', 'Projeto'], ['negocio', 'Nº do negócio']].forEach(([k, rot]) => { if (!m[k]) m[k] = f[k]; else if (f[k] && f[k] !== m[k]) junta(rot, f[k]); });
-            f.outros.forEach(x => junta(x.rotulo, x.valor));
-            const pers = (ex.periodos || []).concat(f.periodos.filter(x => !(ex.periodos || []).some(y => y.inicio === x.inicio && y.fim === x.fim)));
-            await N.acoes.dadosNf(ex.id, { ...m, outros, periodos: pers }); id = ex.id;
-            if (temArq) await N.acoes.anexosPi(ex.id, docsPi(ex).concat([nomeArq]));
+            // PI já cadastrada: atualiza com a ficha conferida (sem somar nada)
+            await N.acoes.dadosNf(ex.id, { proposta: f.proposta, projeto: f.projeto, negocio: f.negocio, campanha: f.campanha, outros: f.outros, periodos: f.periodos, valor: f.valor }); id = ex.id;
           } else {
             id = (await N.acoes.criarPi({ numero: f.numero, orgao: (o || {}).id || null, agencia: (a || {}).id || null, anexos: exigidos(f.orgao).concat(temArq ? [nomeArq] : []),
               proposta: f.proposta || null, projeto: f.projeto || null, negocio: f.negocio || null, campanha: f.campanha || null, outros: f.outros, periodos: f.periodos, valor: f.valor, entrada: lp.entrada && lp.entrada.id,
               data: lp.entrada && lp.entrada.recebido ? String(lp.entrada.recebido).slice(0, 10) : null })).id;
           }
-          if (lp.entrada && lp.entrada.id) await N.acoes.entradaParaPi(lp.entrada, id, nomeArq);
-          else if (lp.arquivo) await N.acoes.arquivoPi(id, 'avulso', lp.arquivo, nomeArq);
-          if (a && lp.r) { const ap = window.LeitorPI.aprender(lp.r, f, a.leitura); if (await N.acoes.salvarLeitura(a.id, ap.aprendido)) novas = ap.novas; }
           leituraPi = null; feito = true;
-        }, ex ? `Dados somados à PI ${f.numero}.` : `PI ${f.numero} criada com os dados da NF.`).then(() => {
+          // Daqui para baixo é complemento: se falhar, a PI já está salva e o fluxo segue
+          try {
+            const jaTem = ex && ((ex.pasta.arquivos || []).some(x => x.nome === nomeArq));
+            if (lp.entrada && lp.entrada.id) await N.acoes.entradaParaPi(lp.entrada, id, nomeArq);
+            else if (lp.arquivo && !jaTem) await N.acoes.arquivoPi(id, 'avulso', lp.arquivo, nomeArq);
+            if (ex && temArq && !docsPi(ex).includes(nomeArq)) await N.acoes.anexosPi(ex.id, docsPi(ex).concat([nomeArq]));
+          } catch (e) { setTimeout(() => avisar('PI salva, mas o PDF não foi guardado na pasta dela: ' + e.message, 'bad'), 4800); }
+          try { if (a && lp.r) { const ap = window.LeitorPI.aprender(lp.r, f, a.leitura); if (await N.acoes.salvarLeitura(a.id, ap.aprendido)) novas = ap.novas; } } catch (e) { /* aprender é opcional */ }
+        }, ex ? `PI ${f.numero} atualizada.` : `PI ${f.numero} criada.`).then(() => {
           if (!feito) return; location.hash = 'pis/' + encodeURIComponent(f.numero);
           if (novas) setTimeout(() => avisar(`Aprendi ${novas} regra(s) com a ${f.agencia}: a próxima PI dela sai mais completa.`), 4700); else avisoMigracao();
         });
