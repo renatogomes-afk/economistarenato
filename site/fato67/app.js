@@ -641,7 +641,7 @@ Valores vigentes em {data_curta}.
           <label>E-mail de quem mandou <span class="muted">(ajuda a achar a agência)</span><input id="lp-de" inputmode="email"></label><div class="btns"><button id="lp-ler">Ler</button></div></details></details>`;
       if (!lp) return topo + origem;
       const r = lp.r = LP.ler({ de: lp.de, assunto: lp.assunto, texto: lp.texto, corpo: lp.corpo },
-        { agencias: D.agencias, orgaos: D.orgaos, aprendido: Object.fromEntries(D.agencias.map(a => [a.nome, a.leitura || {}])), hoje: iso(today) });
+        { empresa: empDados(), agencias: D.agencias, orgaos: D.orgaos, aprendido: Object.fromEntries(D.agencias.map(a => [a.nome, a.leitura || {}])), hoje: iso(today) });
       const fonte = (k, txt) => { const f = r.fontes[k]; return f ? `<small class="lido">lido: «${esc(f.length > 90 ? f.slice(0, 90) + '…' : f)}»</small>` : `<small class="nao-lido">${txt || 'não achei na PI: confira'}</small>`; };
       const ex = r.numero && D.pis.find(p => p.numero === r.numero);
       const outros = r.outros.concat([{}]), pers = r.periodos.length ? r.periodos : [{}];
@@ -655,8 +655,8 @@ Valores vigentes em {data_curta}.
         ${r.ehPi ? '' : '<p class="bad">Não parece um pedido de inserção. Confira se é o arquivo certo.</p>'}
         <label>Número da PI<input id="lp-num" value="${esc(r.numero || '')}">${fonte('numero')}</label>
         <p class="muted" id="lp-existe" ${ex ? '' : 'hidden'}>Esta PI já está cadastrada: ao confirmar, ela é atualizada com esta ficha.</p>
-        <div class="grid2"><label>Agência<input id="lp-ag" list="dl-ag" value="${esc(r.agencia || '')}" placeholder="digite ou escolha" autocomplete="off"><datalist id="dl-ag">${D.agencias.map(x => `<option value="${esc(x.nome)}">`).join('')}</datalist>${fonte('agencia', 'não reconheci: digite o nome (se for nova, é cadastrada ao confirmar)')}</label>
-          <label>Cliente (órgão, tomador da NF)<input id="lp-org" list="dl-org" value="${esc(r.orgao || '')}" placeholder="digite ou escolha" autocomplete="off"><datalist id="dl-org">${D.orgaos.map(x => `<option value="${esc(x.nome)}">`).join('')}</datalist>${r.orgao ? fonte('orgao') : `<small class="nao-lido">${r.orgao_lido ? `na PI está «${esc(r.orgao_lido)}»: escolha o cadastro (a plataforma aprende)` : 'não achei o cliente: escolha'}</small>`}</label></div>
+        <div class="grid2"><label>Agência<input id="lp-ag" list="dl-ag" value="${esc(r.agencia || '')}" placeholder="digite ou escolha" autocomplete="off"><datalist id="dl-ag">${D.agencias.filter(x => !LP.ehPropria(x, empDados())).map(x => `<option value="${esc(x.nome)}">`).join('')}</datalist>${fonte('agencia', 'não reconheci: digite o nome (se for nova, é cadastrada ao confirmar)')}</label>
+          <label>Cliente (órgão, tomador da NF)<input id="lp-org" list="dl-org" value="${esc(r.orgao || '')}" placeholder="digite ou escolha" autocomplete="off"><datalist id="dl-org">${D.orgaos.filter(x => !LP.ehPropria(x, empDados())).map(x => `<option value="${esc(x.nome)}">`).join('')}</datalist>${r.orgao ? fonte('orgao') : `<small class="nao-lido">${r.orgao_lido ? `na PI está «${esc(r.orgao_lido)}»: escolha o cadastro (a plataforma aprende)` : 'não achei o cliente: escolha'}</small>`}</label></div>
         <div class="grid2"><label>Proposta<input id="lp-proposta" value="${esc(r.proposta || '')}">${r.proposta ? fonte('proposta') : ''}</label>
           <label>Projeto<input id="lp-projeto" value="${esc(r.projeto || '')}">${r.projeto ? fonte('projeto') : ''}</label>
           <label>Nº do negócio<input id="lp-negocio" value="${esc(r.negocio || '')}">${r.negocio ? fonte('negocio') : ''}</label></div>
@@ -1332,6 +1332,8 @@ Valores vigentes em {data_curta}.
         vazio.querySelector('.lp-or').value = rot; vazio.querySelector('.lp-ov').value = v; prev(); vazio.scrollIntoView({ block: 'center' }); avisar(`${rot} ${v} vai na NF.`); }));
       document.getElementById('lp-ok').addEventListener('click', () => {
         const f = lerFicha(), lp = leituraPi; if (!f.numero) { avisar('Informe o número da PI.', 'bad'); document.getElementById('lp-num').focus(); return; }
+        const propria = n => n && window.LeitorPI.ehPropria({ nome: n, ...(orgaoDe(n) || agenciaDe(n) || {}) }, empDados());
+        if (propria(f.orgao) || propria(f.agencia)) { avisar(`${empDados().nome || 'A empresa'} é quem emite a NF: não pode ser o cliente (tomador) nem a agência.`, 'bad'); return; }
         if (!f.orgao) { avisar('Informe o cliente (órgão): é o tomador da NF.', 'bad'); document.getElementById('lp-org').focus(); return; }
         if (!real()) { avisar('Demonstração: entre com sua conta para criar a PI.', 'bad'); return; }
         const ex = D.pis.find(p => p.numero === f.numero); let o = orgaoDe(f.orgao), a = agenciaDe(f.agencia);

@@ -175,8 +175,19 @@
 
   // ---- leitura ----
   // e: { de, assunto, texto, corpo }   ctx: { agencias, orgaos, aprendido (por agência), hoje }
+  // A empresa dona da plataforma (o veículo) é sempre a EMISSORA da NF: nunca é tomador nem agência
+  function ehPropria(x, emp) {
+    if (!x || !emp) return false;
+    const nomes = [emp.nome, emp.razao_social, emp.fantasia].filter(Boolean).map(compacto).filter(n => n.length >= 4);
+    const cx = [x.nome, x.razao_social].filter(Boolean).map(compacto);
+    if (emp.cnpj && x.cnpj && digitos(emp.cnpj) === digitos(x.cnpj)) return true;
+    if (cx.some(c => nomes.some(n => c === n || c.includes(n) || n.includes(c) && c.length >= 5))) return true;
+    const dom = String(emp.email || emp.site || '').toLowerCase().replace(/^.*@|^https?:\/\/(www\.)?/g, '').split('/')[0];
+    return !!(dom && [x.email, x.padrao].filter(Boolean).some(m => String(m).toLowerCase().endsWith('@' + dom)));
+  }
   function ler(e, ctx) {
-    ctx = ctx || {};
+    ctx = { ...(ctx || {}) };
+    if (ctx.empresa) { ctx.orgaos = (ctx.orgaos || []).filter(o => !ehPropria(o, ctx.empresa)); ctx.agencias = (ctx.agencias || []).filter(a => !ehPropria(a, ctx.empresa)); }
     const texto = [e.assunto || '', e.corpo || '', e.texto || ''].filter(Boolean).join('\n');
     const anoPadrao = String(ctx.hoje || new Date().toISOString()).slice(0, 4);
     const r = { ehPi: ehPi(texto), numero: null, agencia: null, orgao: null, proposta: null, projeto: null, negocio: null, campanha: null,
@@ -331,6 +342,6 @@
   const linhaGrade = per => per && per.length ? 'Período de veiculação (grade da PI): ' + per.map(p => p.inicio === p.fim ? br(p.inicio) : `${br(p.inicio)} a ${br(p.fim)}`).join(' e ') : '';
   const br = d => d.split('-').reverse().join('/');
 
-  const api = { gradeVeiculacao, linhaGrade, ler, aprender, pares, periodosDe, ehPi, campoDoRotulo, valorBR, refDe };
+  const api = { ehPropria, gradeVeiculacao, linhaGrade, ler, aprender, pares, periodosDe, ehPi, campoDoRotulo, valorBR, refDe };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else raiz.LeitorPI = api;
 })(typeof window !== 'undefined' ? window : globalThis);
