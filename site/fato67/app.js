@@ -406,7 +406,7 @@ Valores vigentes em {data_curta}.
 
   // ---- navegação: nome de cada tela, botão voltar e busca ----
   const ABAS = { rotinas: 'Rotinas', painel: 'Painel', pis: 'Envios', contas: 'Contas', arquivo: 'Arquivo', cadastros: 'Cadastros',
-    entrada: 'Caixa de entrada', recebiveis: 'A receber por PI', lerpi: 'Ler PI', nfs: 'Notas a emitir', certidoes: 'Renovação de certidões', modelos: 'Documentos com timbrado', resumo: 'Resumo do dia', busca: 'Busca' };
+    entrada: 'Caixa de entrada', programacao: 'Programação financeira', recebiveis: 'A receber por PI', lerpi: 'Ler PI', nfs: 'Notas a emitir', certidoes: 'Renovação de certidões', modelos: 'Documentos com timbrado', resumo: 'Resumo do dia', busca: 'Busca' };
   const rota = h => { const [r, x] = h.split('/'); return [{ bancos: 'contas', financeiro: 'contas', documentos: 'arquivo', envios: 'pis', inicio: 'rotinas', hoje: 'rotinas', '': 'rotinas' }[r] || r, x]; };
   const nomeTela = h => { const [r, x] = rota(h); if (r === 'pis' && x) return x === 'nova' ? 'Nova PI' : 'PI ' + x; if (r === 'modelos' && x) return x; return ABAS[r] || 'Voltar'; };
   const pilha = [], posicoes = {};
@@ -421,7 +421,7 @@ Valores vigentes em {data_curta}.
     ['Ler PI da agência', 'ler o pedido de inserção recebido e montar a NF', '#lerpi/novo'], ['Notas a emitir', 'pedir as NFs à contabilidade, consolidadas por PI', '#nfs'],
     ['Subir documento', 'caixa de entrada: certidão, boleto, guia, NF', '#entrada'], ['Lançar conta', 'nova conta a pagar ou a receber', '#contas/nova'],
     ['Informar saldo', 'saldo do banco hoje', '#contas/saldo'], ['Importar extrato', 'OFX ou CSV do banco', '#contas/extrato'],
-    ['Contas', 'a pagar, a receber, conciliar extrato', '#contas'], ['A receber por PI', 'datas: PI recebida, veiculação e pagamento, por mês', '#recebiveis'], ['Arquivo', 'documentos por mês, gavetas', '#arquivo'],
+    ['Contas', 'a pagar, a receber, conciliar extrato', '#contas'], ['A receber por PI', 'datas: PI recebida, veiculação e pagamento, por mês', '#recebiveis'], ['Programação financeira', 'recebimentos e pagamentos futuros, mês a mês', '#programacao'], ['Arquivo', 'documentos por mês, gavetas', '#arquivo'],
     ['Renovação de certidões', 'onde emitir, o que vence', '#certidoes'], ['Documentos com timbrado', 'declarações, tabela de preços', '#modelos'],
     ['Resumo do dia', 'mensagem para o WhatsApp', '#resumo'], ['Cadastros', 'clientes, agências, e-mails, empresa', '#cadastros']];
   function resultados(q) {
@@ -495,6 +495,7 @@ Valores vigentes em {data_curta}.
         <div class="card kpi"><div class="label">A receber em 7 dias</div><div class="value good">${brl(r7)}</div></div>
         <div class="card kpi"><div class="label">Menor saldo em 30 dias</div><div class="value ${min.s < 0 ? 'bad' : ''}">${brl(min.s)}</div><div class="label">em ${dt(min.day)}</div></div>
       </div>
+      <div class="btns wrap" style="margin:12px 0"><a class="btn primary" href="#programacao">Programação de recebimentos e pagamentos</a><a class="btn" href="#recebiveis">A receber por PI</a></div>
       <div class="card chart"><strong>Fluxo de caixa PJ, 30 dias</strong><p class="muted" style="margin:4px 0 8px">Saldo de hoje menos contas a pagar, mais recebimentos previstos.</p>${chart(pts)}</div>
       <div class="card" style="margin-top:12px"><strong>Próximos 7 dias</strong>${prox.length ? `<table>${prox.map(x => `<tr><td>${dt(x.d)}${x.d < hoje ? '<div class="bad">atrasado</div>' : ''}</td><td>${esc(x.txt)}</td><td class="num ${x.v < 0 ? 'bad' : 'good'}">${brl(x.v)}</td></tr>`).join('')}</table>` : '<p class="muted">Nada previsto.</p>'}</div>
       <div class="card" style="margin-top:12px"><strong>Saldos por conta</strong><table>${D.saldos.map(s => `<tr><td>${esc(s.conta)}${s.data ? `<div class="muted">em ${dt(s.data)}</div>` : real() ? '<div class="muted">saldo ainda não informado</div>' : ''}</td><td class="num">${brl(s.saldo)}</td></tr>`).join('')}<tr><td><strong>Total PF</strong></td><td class="num"><strong>${brl(pfF())}</strong></td></tr></table></div>
@@ -711,6 +712,36 @@ Valores vigentes em {data_curta}.
         <div class="card kpi"><div class="label">Pagas</div><div class="value good">${pagas.length}</div><div class="label">${brl(soma(pagas))}</div></div>
         <div class="card kpi"><div class="label">Falta receber</div><div class="value ${doMes.length - pagas.length ? 'bad' : ''}">${brl(soma(doMes) - soma(pagas))}</div></div></div>
       <div style="margin-top:12px">${doMes.length ? doMes.map(cartao).join('') : `<p class="muted">${abertas ? 'Nenhuma PI esperando pagamento.' : `Nenhuma PI recebida em ${nomeMes(M)}.`}</p>`}</div>`;
+    },
+    // ---- Programação: recebimentos e pagamentos futuros, mês a mês, com o saldo projetado ----
+    programacao() {
+      const hoje = iso(today), mesAtual = hoje.slice(0, 7), dd = s => `${dt(s)}/${String(s).slice(2, 4)}`;
+      // Entradas: recebíveis em aberto (com a PI, quando houver) e PIs com valor ainda sem recebível lançado
+      const recs = (D.recebiveis || D.receber).filter(r => !r.recebido).map(r => { const p = D.pis.find(x => (r.pi_id && x.id === r.pi_id) || (!r.pi_id && new RegExp(`\\bPI\\s*${String(x.numero).replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}\\b`, 'i').test(r.ref || '')));
+        return { d: r.venc, v: +r.valor, txt: p ? `PI ${p.numero} · ${p.orgao}` : `${r.cliente}${r.ref ? ' · ' + r.ref : ''}`, sub: p ? p.cliente : '', h: p ? '#pis/' + encodeURIComponent(p.numero) : '#contas' }; });
+      const semData = D.pis.filter(p => { const g = pagamentoPi(p); return p.valor && !g.previsto && !g.recebido; });
+      const pags = abertas().map(p => ({ d: p.venc, v: +p.valor, txt: p.desc, sub: p.categoria || '', h: '#contas' }));
+      const meses = [...new Set(recs.concat(pags).map(x => (x.d < hoje ? mesAtual : x.d.slice(0, 7))))].sort();
+      if (!meses.includes(mesAtual)) meses.unshift(mesAtual);
+      let saldo = pjF();
+      const linha = (x, sinal) => `<li class="todo"><div><strong>${dd(x.d)}</strong>${x.d < hoje ? ' <span class="tag classificar">atrasado</span>' : ''} · <a href="${x.h}">${esc(x.txt)}</a>${x.sub ? `<div class="muted">${esc(x.sub)}</div>` : ''}</div><span class="${sinal > 0 ? 'good' : 'bad'}">${sinal > 0 ? '+' : '−'} ${brl(x.v)}</span></li>`;
+      const blocos = meses.map(m => { const no = x => (x.d < hoje ? mesAtual : x.d.slice(0, 7)) === m;
+        const e = recs.filter(no).sort((a, b) => a.d.localeCompare(b.d)), s = pags.filter(no).sort((a, b) => a.d.localeCompare(b.d));
+        const te = e.reduce((a, x) => a + x.v, 0), ts = s.reduce((a, x) => a + x.v, 0), ini = saldo; saldo += te - ts;
+        return `<details class="card" style="margin-bottom:10px"${m === mesAtual ? ' open' : ''}><summary><strong>${nomeMes(m)}</strong> <span class="good">+${brl(te)}</span> <span class="bad">−${brl(ts)}</span> <span class="muted">· saldo no fim: </span><strong class="${saldo < 0 ? 'bad' : ''}">${brl(saldo)}</strong></summary>
+          <p class="muted" style="margin:6px 0">Começa com ${brl(ini)}${m === mesAtual ? ' (saldo PJ informado hoje)' : ''}.</p>
+          <p class="mini"><strong>Recebimentos (${e.length})</strong></p>${e.length ? `<ul class="alerts">${e.map(x => linha(x, 1)).join('')}</ul>` : '<p class="muted">Nenhum previsto.</p>'}
+          <p class="mini"><strong>Pagamentos (${s.length})</strong></p>${s.length ? `<ul class="alerts">${s.map(x => linha(x, -1)).join('')}</ul>` : '<p class="muted">Nenhum previsto.</p>'}</details>`; }).join('');
+      const totE = recs.reduce((a, x) => a + x.v, 0), totS = pags.reduce((a, x) => a + x.v, 0);
+      return `${voltar('painel')}<h1>Programação financeira</h1><p class="sub">O que vai entrar e o que vai sair, mês a mês, e o saldo que sobra no fim de cada mês. Atrasados entram no mês atual.</p>
+      <div class="grid"><div class="card kpi"><div class="label">Saldo PJ hoje</div><div class="value">${brl(pjF())}</div></div>
+        <div class="card kpi"><div class="label">A receber (todos os meses)</div><div class="value good">${brl(totE)}</div></div>
+        <div class="card kpi"><div class="label">A pagar (todos os meses)</div><div class="value bad">${brl(totS)}</div></div>
+        <div class="card kpi"><div class="label">Saldo no fim de ${nomeMes(meses[meses.length - 1])}</div><div class="value ${saldo < 0 ? 'bad' : ''}">${brl(saldo)}</div></div></div>
+      <div style="margin-top:12px">${blocos}</div>
+      ${semData.length ? `<div class="card"><strong>PIs sem previsão de recebimento (${semData.length})</strong><p class="muted">Têm valor, mas ainda não têm data prevista de pagamento: não entram na conta acima. Informe a data em <a href="#recebiveis/abertas">A receber por PI</a>.</p>
+        <ul class="alerts">${semData.map(p => `<li class="todo"><div><a href="#pis/${encodeURIComponent(p.numero)}">PI ${esc(p.numero)} · ${esc(p.orgao)}</a><div class="muted">${esc(p.cliente)}</div></div><span>${brl(+p.valor)}</span></li>`).join('')}</ul></div>` : ''}
+      <div class="btns wrap" style="margin-top:12px"><a class="btn" href="#recebiveis">A receber por PI</a><a class="btn" href="#contas/nova">Lançar conta</a></div>`;
     },
     novaPi() {
       return `${voltar('pis')}<h1>Nova PI</h1><p class="sub">Escolha o órgão e a plataforma junta os documentos certos e monta o e-mail.</p>
@@ -1362,7 +1393,7 @@ Valores vigentes em {data_curta}.
     else { pilha.push(hash); try { history.replaceState({ ant: topo }, ''); } catch (e) { /* ok */ } }
     const r = views[route] && route !== 'novaPi' ? route : 'rotinas';
     document.getElementById('app').innerHTML = views[r](sel);
-    const aba = { entrada: 'rotinas', resumo: 'painel', certidoes: 'arquivo', modelos: 'arquivo', lerpi: 'pis', nfs: 'pis', recebiveis: 'contas' }[r] || r;
+    const aba = { entrada: 'rotinas', resumo: 'painel', certidoes: 'arquivo', modelos: 'arquivo', lerpi: 'pis', nfs: 'pis', recebiveis: 'contas', programacao: 'painel' }[r] || r;
     document.querySelectorAll('nav a').forEach(a => { const on = a.getAttribute('href') === '#' + aba; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.getElementById('buscar').classList.toggle('on', r === 'busca');
     contadores();
