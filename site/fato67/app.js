@@ -445,7 +445,7 @@ Valores vigentes em {data_curta}.
   }
 
   // ---- navegação: nome de cada tela, botão voltar e busca ----
-  const ABAS = { rotinas: 'Rotinas', painel: 'Painel', pis: 'Envios', arquivo: 'Arquivo', cadastros: 'Cadastros',
+  const ABAS = { rotinas: 'Rotinas', painel: 'Financeiro', pis: 'Envios', arquivo: 'Arquivo', cadastros: 'Cadastros',
     entrada: 'Caixa de entrada', programacao: 'Programação financeira', recebiveis: 'A receber por PI', lerpi: 'Ler PI', nfs: 'Notas a emitir', certidoes: 'Renovação de certidões', modelos: 'Documentos com timbrado', resumo: 'Resumo do dia', busca: 'Busca' };
   const rota = h => { const k = h.indexOf('/'), r = k < 0 ? h : h.slice(0, k), x = k < 0 ? undefined : h.slice(k + 1); // número de PI pode ter "/" (ex.: ABC123/2026 - 001)
     return [{ bancos: 'painel', financeiro: 'painel', contas: 'painel', documentos: 'arquivo', envios: 'pis', inicio: 'rotinas', hoje: 'rotinas', '': 'rotinas' }[r] || r, x]; };
@@ -457,7 +457,7 @@ Valores vigentes em {data_curta}.
   const semAcento = t => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   let buscaQ = '';
   const TELAS = [
-    ['Rotinas (início)', 'o que fazer hoje', '#rotinas'], ['Painel financeiro', 'a receber e a pagar, mês a mês', '#painel'],
+    ['Rotinas (início)', 'o que fazer hoje', '#rotinas'], ['Financeiro', 'a receber e a pagar, mês a mês', '#painel'],
     ['Envios', 'PIs e processos', '#pis'], ['Nova PI', 'cadastrar pedido de inserção', '#pis/nova'],
     ['Ler PI da agência', 'ler o pedido de inserção recebido e montar a NF', '#lerpi/novo'], ['Notas a emitir', 'pedir as NFs à contabilidade, consolidadas por PI', '#nfs'],
     ['Subir documento', 'caixa de entrada: certidão, boleto, guia, NF', '#entrada'], ['Lançar conta', 'nova conta a pagar ou a receber', '#painel/nova'],
@@ -504,7 +504,7 @@ Valores vigentes em {data_curta}.
       const emAndamento = D.pis.filter(p => etapasPi(p).ativo >= 0).length, renovar = paraRenovar().length, vencidas = abertas().filter(p => p.venc <= hoje).length;
       const rot = [
         ['Sempre que chegar', 'Triar documentos e cobranças (caixa de entrada)', ents.length ? ['pendente', `${ents.length} esperando`] : ['enviado', 'vazia'], '#entrada'],
-        ['Todo dia', 'Lançar as contas a pagar e a receber (Painel)', vencidas ? ['classificar', `${vencidas} vencida(s)`] : ['enviado', 'em dia'], '#painel'],
+        ['Todo dia', 'Lançar as contas a pagar e a receber (Financeiro)', vencidas ? ['classificar', `${vencidas} vencida(s)`] : ['enviado', 'em dia'], '#painel'],
         ['Todo mês, dia 1', 'Renovar as certidões que vencem nos próximos 30 dias', renovar ? ['pendente', `${renovar} para renovar`] : ['enviado', 'em dia'], '#certidoes'],
         ['Todo mês', `Arquivo de ${nomeMes(iso(today).slice(0, 7))}: manter certidões e registros em dia`, certRuins ? ['classificar', `${certRuins} para atualizar`] : ['enviado', 'em dia'], '#arquivo'],
         ['A cada PI', 'Pedir as NFs à contabilidade (fichas consolidadas)', nfsParaPedir().length ? ['pendente', `${nfsParaPedir().length} para pedir`] : ['enviado', 'nada para pedir'], '#nfs'],
@@ -536,7 +536,7 @@ Valores vigentes em {data_curta}.
       const tagR = r => r.recebido ? '<span class="tag enviado">recebida</span>' : r.venc < hoje ? '<span class="tag classificar">atrasada</span>' : '';
       const tagP = p => p.status === 'pago' ? '<span class="tag enviado">paga</span>' : p.venc < hoje ? '<span class="tag classificar">vencida</span>' : '';
       const entrou = soma(rR, r => r.valor), saiu = soma(pP, p => p.valor);
-      return `<h1>Painel financeiro</h1><p class="sub">Uma folha por mês: o que foi lançado e o que de fato entrou ou saiu.</p>
+      return `<h1>Financeiro</h1><p class="sub">Uma folha por mês: o que foi lançado e o que de fato entrou ou saiu.</p>
       <div class="card form mes-nav"><button type="button" class="btn" data-pm="${meses[k + 1] || ''}" ${meses[k + 1] ? '' : 'disabled'} aria-label="Mês anterior">‹</button>
         <select id="pm-mes" aria-label="Mês">${meses.map(m => `<option value="${m}" ${m === M ? 'selected' : ''}>${nomeMes(m)}${m === atual ? ' (atual)' : ''}</option>`).join('')}</select>
         <button type="button" class="btn" data-pm="${meses[k - 1] || ''}" ${meses[k - 1] ? '' : 'disabled'} aria-label="Próximo mês">›</button></div>
