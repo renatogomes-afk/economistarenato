@@ -182,3 +182,20 @@ td.vence .muted{display:block;font-size:12px}
 .rp-datas strong{font-size:15px;font-variant-numeric:tabular-nums}
 .rp .mini.nao-lido{color:#a15c00}
 @media (max-width:600px){.rp-datas{grid-template-columns:1fr}}
+/* Linha do tempo da PI (02/12/2026): um passo ativo por vez */
+.stepper{display:flex;list-style:none;padding:0;margin:8px 0 14px;gap:0}
+.stepper li{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;line-height:1.2;color:var(--muted);text-align:center;position:relative;min-width:0}
+.stepper li b{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--line);background:var(--card);font-size:12px;color:var(--muted);position:relative;z-index:1}
+.stepper li:not(:first-child)::before{content:'';position:absolute;top:13px;right:50%;width:100%;height:2px;background:var(--line)}
+.stepper li.feito b{background:var(--good);border-color:var(--good);color:#fff}
+.stepper li.feito::before,.stepper li.ativo::before{background:var(--good)}
+.stepper li.ativo b{border-color:var(--accent);background:var(--tint);color:var(--ink);font-weight:700;box-shadow:0 0 0 3px var(--tint)}
+.stepper li.ativo{color:var(--ink);font-weight:600}
+.stepper.mini{margin:10px 0 0}.stepper.mini li b{width:20px;height:20px;font-size:10px;border-width:2px}.stepper.mini li:not(:first-child)::before{top:9px}.stepper.mini li span{font-size:10.5px}
+.fluxo-topo .stepper{margin:0}
+.pilinha{display:block;text-decoration:none;color:inherit;margin-bottom:10px}.pilinha .btn{pointer-events:none;white-space:nowrap}
+.passo{margin-bottom:12px}.passo.ativo{border:2px solid var(--accent)}.passo.ativo h2.etapa{margin-top:0}
+.passo.feito summary{cursor:pointer}.passo.feito summary .ok{color:var(--good);font-weight:700}
+ul.vai li{display:flex;justify-content:space-between;gap:8px}ul.vai li.ok>span:first-child{color:var(--good)}
+@media (max-width:640px){.stepper.mini li span{display:none}.pilinha .head{flex-wrap:wrap;gap:8px}}
+.fluxo-topo .stepper li::before{background:var(--line)!important}
