@@ -6,6 +6,11 @@
   const sb = window.supabase.createClient(C.url, C.chave, { auth: { flowType: 'pkce', persistSession: true, detectSessionInUrl: true } });
   const hoje = () => { const x = new Date(); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 10); };
   const ok = ({ data, error }) => { if (error) throw new Error(error.message); return data; };
+  // Coluna nova que o banco ainda não tem (migração pendente): grava sem ela, em vez de falhar
+  const semColuna = r => r && r.error && /column .*does not exist|schema cache|could not find the/i.test(r.error.message);
+  let faltaMigracao = false;
+  const comOuSem = async (com, sem) => { const r = await com(); if (!semColuna(r)) return ok(r); faltaMigracao = true; return ok(await sem()); };
+  const tira = (o, ...ks) => { const x = { ...o }; ks.forEach(k => delete x[k]); return x; };
   const limpa = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w.-]+/g, '_').slice(-80);
   let emp = null, user = null;
 
@@ -46,10 +51,10 @@
     const orgNome = id => (orgaos.find(o => o.id === id) || {}).nome || '—';
     const agNome = id => (agencias.find(a => a.id === id) || {}).nome || '—';
     const ultimo = id => saldos.find(s => s.conta_id === id);
-    const doc = d => ({ id: d.id, nome: d.tipo, numero: d.numero, validade: d.validade, arquivo: d.arquivo, semArquivo: !d.arquivo, criado: d.criado_em, competencia: d.competencia || (d.criado_em || '').slice(0, 7) + '-01' });
+    const doc = d => ({ id: d.id, nome: d.tipo, numero: d.numero, validade: d.validade, arquivo: d.arquivo, semArquivo: !d.arquivo, criado: d.criado_em, competencia: d.competencia || (d.criado_em || '').slice(0, 7) + '-01', descricao: d.descricao || '' });
     const todosDocs = docs; docs = docs.filter(d => d.atual);
     return {
-      real: true, empresa: emp, empresas: lista, usuario: user,
+      real: true, empresa: emp, empresas: lista, usuario: user, faltaMigracao: () => faltaMigracao || !('leitura_pi' in (agencias[0] || { leitura_pi: 1 })),
       saldos: contas.map(c => { const s = ultimo(c.id); return { id: c.id, conta: c.nome, tipo: c.tipo, saldo: s ? +s.saldo : 0, data: s ? s.data : null, origem: s ? s.origem : null }; }),
       certidoes: docs.filter(d => !d.pai_id).map(d => ({ ...doc(d), historico: todosDocs.filter(v => !v.atual && v.tipo === d.tipo && !v.pai_id).map(doc), internas: docs.filter(i => i.pai_id === d.id).map(doc) }))
         .map(c => (c.internas.length ? c : { ...c, internas: undefined })),
@@ -57,7 +62,7 @@
       passosPadrao: emp.passos_padrao && emp.passos_padrao.length ? emp.passos_padrao : ['Conferir a PI', 'Emitir a NF', 'Juntar os prints', 'Enviar o processo'],
       orgaos: orgaos.map(o => ({ id: o.id, nome: o.nome, registro: o.registro, extras: o.extras || [], mapeado: o.mapeado,
         razao_social: o.razao_social, cnpj: o.cnpj, endereco: o.endereco, municipio: o.municipio, cep: o.cep, email: o.email, assunto_email: o.assunto_email, texto_email: o.texto_email })),
-      agencias: agencias.map(a => ({ id: a.id, nome: a.nome, padrao: a.email_padrao || '', cnpj: a.cnpj, assunto_email: a.assunto_email, texto_email: a.texto_email, atendentes: atend.filter(t => t.agencia_id === a.id).map(t => ({ id: t.id, cliente: orgNome(t.orgao_id), nome: t.nome, email: t.email })) })),
+      agencias: agencias.map(a => ({ id: a.id, nome: a.nome, padrao: a.email_padrao || '', cnpj: a.cnpj, leitura: a.leitura_pi || {}, assunto_email: a.assunto_email, texto_email: a.texto_email, atendentes: atend.filter(t => t.agencia_id === a.id).map(t => ({ id: t.id, cliente: orgNome(t.orgao_id), nome: t.nome, email: t.email })) })),
       manuais: manuais.map(m => ({ agencia: agNome(m.agencia_id), cliente: orgNome(m.orgao_id), passos: m.passos })),
       pis: pis.map(p => {
         const arq = piArq.filter(a => a.pi_id === p.id), nf = arq.find(a => a.tipo === 'nf');
@@ -71,7 +76,7 @@
       pagar: pagar.map(p => ({ id: p.id, desc: p.descricao, fornecedor: p.fornecedor || '—', categoria: p.categoria || 'A classificar', venc: p.vencimento, valor: +p.valor, origem: p.origem || 'Manual', status: p.pago_em ? 'pago' : 'pendente' })),
       receber: receber.map(r => ({ id: r.id, cliente: r.cliente, ref: r.referencia || '', venc: r.vencimento, valor: +r.valor })),
       entrada: entrada.map(e => ({ id: e.id, caminho: e.arquivo, nome: e.nome || (e.arquivo ? e.arquivo.split('/').pop().replace(/^[0-9a-f-]{36}-/, '') : (e.assunto || '(sem anexo)')),
-        de: e.de || '', assunto: e.assunto || '', texto: e.texto, origem: e.origem, recebido: e.recebido_em,
+        de: e.de || '', assunto: e.assunto || '', texto: e.texto, corpo: e.corpo || '', origem: e.origem, recebido: e.recebido_em,
         lido: { tipo: e.tipo, validade: e.validade, valor: e.valor == null ? null : +e.valor, vencimento: e.vencimento, linha: e.linha_digitavel, descricao: e.descricao, categoria: e.categoria } })),
       regras, tiposDoc, modelos, remetentes,
       extrato: extrato.map(x => ({ id: x.id, conta_id: x.conta_id, data: x.data, valor: +x.valor, descricao: x.descricao, conciliado: x.conciliado, pagar: x.conta_pagar_id, receber: x.conta_receber_id })),
@@ -98,8 +103,20 @@
       ok(await sb.from('contas_receber').insert({ empresa_id: emp.id, cliente, referencia: ref, vencimento: venc, valor }));
     },
     async marcarRecebido(id) { ok(await sb.from('contas_receber').update({ recebido_em: hoje() }).eq('id', id)); },
-    async criarPi({ numero, orgao, agencia, anexos, proposta, projeto, negocio, campanha }) {
-      return ok(await sb.from('pis').insert({ empresa_id: emp.id, numero, orgao_id: orgao, agencia_id: agencia, anexos, proposta, projeto, negocio, campanha }).select('id').single());
+    async criarPi({ numero, orgao, agencia, anexos, proposta, projeto, negocio, campanha, outros, periodos, valor, entrada }) {
+      const linha = { empresa_id: emp.id, numero, orgao_id: orgao, agencia_id: agencia, anexos, proposta, projeto, negocio, campanha };
+      if (outros) linha.outros_numeros = outros; if (periodos) linha.periodos = periodos; if (valor) linha.valor = valor; if (entrada) linha.entrada_id = entrada;
+      return comOuSem(() => sb.from('pis').insert(linha).select('id').single(), () => sb.from('pis').insert(tira(linha, 'entrada_id')).select('id').single());
+    },
+    // PI lida da caixa de entrada: o arquivo da agência entra na pasta da PI (volta para a agência no processo) e sai da triagem
+    async entradaParaPi(e, piId, nome) {
+      if (e.caminho) ok(await sb.from('pi_arquivos').insert({ pi_id: piId, tipo: 'avulso', nome, arquivo: e.caminho }));
+      ok(await sb.from('entrada').update({ resolvido: true, destino: 'pi' }).eq('id', e.id));
+    },
+    // Regras de leitura da PI que a agência ensinou (rótulos, apelidos de cliente, valor da NF)
+    async salvarLeitura(agenciaId, leitura) {
+      const r = await sb.from('agencias').update({ leitura_pi: leitura }).eq('id', agenciaId);
+      if (semColuna(r)) { faltaMigracao = true; return false; } ok(r); return true;
     },
     // ---- nota fiscal da PI ----
     async dadosNf(id, x) {
@@ -128,6 +145,10 @@
     async excluirRemetente(id) { ok(await sb.from('remetentes_email').delete().eq('id', id)); },
     // ---- empresa, certidões e documentos próprios ----
     async salvarEmpresa(x) { ok(await sb.from('empresas').update(x).eq('id', emp.id)); },
+    async salvarEmissor(tipo, emissor) {
+      const r = await sb.from('tipos_doc').upsert({ empresa_id: emp.id, tipo, emissor });
+      if (semColuna(r)) { faltaMigracao = true; return false; } ok(r); return true;
+    },
     async salvarTipoDoc(t) { ok(await sb.from('tipos_doc').upsert({ empresa_id: emp.id, tipo: t.tipo, link: t.link || null, validade_dias: t.validade_dias || null, como: t.como || null })); },
     async salvarModelo(m) {
       const linha = { empresa_id: emp.id, nome: m.nome, corpo: m.corpo, validade_dias: m.validade_dias || null, atualizado_em: new Date().toISOString() };
@@ -146,17 +167,19 @@
       ok(await sb.from('pis').delete().eq('id', id));
     },
     async statusPi(id, status) { ok(await sb.from('pis').update({ status, enviada_em: status === 'enviada' ? hoje() : null }).eq('id', id)); },
-    async arquivoPi(id, tipo, file) {
+    async arquivoPi(id, tipo, file, nome) {
       const arquivo = await subir('pis', file);
-      ok(await sb.from('pi_arquivos').insert({ pi_id: id, tipo, nome: file.name, arquivo }));
+      ok(await sb.from('pi_arquivos').insert({ pi_id: id, tipo, nome: nome || file.name, arquivo }));
     },
     // Nova versão de documento: guarda o arquivo, cria a versão e aposenta a anterior
-    async atualizarDocumento(c, interna, file, validade, competencia) {
+    async atualizarDocumento(c, interna, file, validade, competencia, descricao) {
       const velho = interna ? (c.internas || []).find(i => i.nome === interna) : c;
       // Cópia de um mês anterior ao da versão atual entra só no histórico
       const antigo = !!(competencia && velho && velho.id && velho.arquivo && velho.competencia && competencia < velho.competencia);
       const arquivo = typeof file === 'string' ? file : file ? await subir('documentos', file) : (velho && velho.arquivo) || null;
-      const novo = ok(await sb.from('documentos').insert({ empresa_id: emp.id, tipo: interna || c.nome, numero: velho && velho.numero, validade, arquivo, pai_id: interna ? c.id : null, origem: 'upload', competencia: competencia || undefined, atual: !antigo }).select('id').single());
+      const linha = { empresa_id: emp.id, tipo: interna || c.nome, numero: velho && velho.numero, validade, arquivo, pai_id: interna ? c.id : null, origem: 'upload', competencia: competencia || undefined, atual: !antigo };
+      if (descricao) linha.descricao = descricao;
+      const novo = await comOuSem(() => sb.from('documentos').insert(linha).select('id').single(), () => sb.from('documentos').insert(tira(linha, 'descricao')).select('id').single());
       if (velho && velho.id && !antigo) {
         ok(await sb.from('documentos').update({ atual: false }).eq('id', velho.id));
         if (!interna) ok(await sb.from('documentos').update({ pai_id: novo.id }).eq('pai_id', velho.id).eq('atual', true));
@@ -174,10 +197,11 @@
     },
     // Qualifica um item: Arquivo, conta a pagar, os dois, PI ou descartar; e aprende a regra do remetente
     async triar(e, x, cert, remetente) {
-      if (x.destino === 'documento' || x.destino === 'ambos') await acoes.atualizarDocumento(cert || { nome: x.tipo }, null, e.caminho, x.validade || null, x.competencia);
+      if (x.destino === 'documento' || x.destino === 'ambos') await acoes.atualizarDocumento(cert || { nome: x.tipo }, null, e.caminho, x.validade || null, x.competencia, x.descricaoDoc);
       if (x.destino === 'pagar' || x.destino === 'ambos') ok(await sb.from('contas_pagar').insert({ empresa_id: emp.id, descricao: x.descricao, vencimento: x.vencimento, valor: x.valor,
         categoria: x.categoria || 'A classificar', origem: e.origem === 'email' ? 'E-mail' : 'Upload', linha_digitavel: e.lido.linha || null, documento: e.caminho }));
-      if (x.destino === 'pi') ok(await sb.from('pi_arquivos').insert({ pi_id: x.pi, tipo: x.tipoPi || 'nf', nome: e.nome, arquivo: e.caminho }));
+      if (x.destino === 'pi') { const l = { pi_id: x.pi, tipo: x.tipoPi || 'nf', nome: e.nome, arquivo: e.caminho, descricao: x.descricaoDoc || null };
+        await comOuSem(() => sb.from('pi_arquivos').insert(l), () => sb.from('pi_arquivos').insert(tira(l, 'descricao'))); }
       if (x.destino === 'ignorar' && e.caminho) await sb.storage.from('arquivos').remove([e.caminho]);
       ok(await sb.from('entrada').update({ resolvido: true, destino: x.destino }).eq('id', e.id));
       const padrao = remetente; if (!padrao || x.destino === 'pi') return;
