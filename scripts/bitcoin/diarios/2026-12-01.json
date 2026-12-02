@@ -1,0 +1,232 @@
+{
+ "data": "2026-12-01",
+ "parcial": false,
+ "gerado_em": "2026-12-02 03:36 UTC",
+ "domingo": "2026-11-29",
+ "btc_usd": {
+  "fech": 59626.54,
+  "alta": 61435.11,
+  "baixa": 59188.94,
+  "ontem": 59539.5,
+  "domingo": 59938.8,
+  "alta_semana": 61435.11,
+  "baixa_semana": 57776.64
+ },
+ "votos_domingo": 3,
+ "votos_agora": 3,
+ "estrategias": [
+  {
+   "nome": "Média de 40 semanas",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": true,
+   "acionada_usd": null,
+   "ordem": {
+    "tipo": "compra",
+    "nivel_usd": 71733.86
+   }
+  },
+  {
+   "nome": "Cruzamento 10 x 40 semanas",
+   "domingo": true,
+   "agora": true,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "IFR semanal (30/70)",
+   "domingo": true,
+   "agora": true,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Rompimento 20 semanas",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": true,
+   "acionada_usd": null,
+   "ordem": {
+    "tipo": "compra",
+    "nivel_usd": 86507.11
+   }
+  },
+  {
+   "nome": "MACD semanal",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Topos e fundos (Dow)",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": true,
+   "acionada_usd": null,
+   "ordem": {
+    "tipo": "compra",
+    "nivel_usd": 86507.11
+   }
+  },
+  {
+   "nome": "Faixas de percentis 52 semanas",
+   "domingo": true,
+   "agora": true,
+   "mudou": false,
+   "book": true,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Consenso 7 x 0",
+   "domingo": true,
+   "agora": true,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Consenso 6 x 1",
+   "domingo": true,
+   "agora": true,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Consenso 5 x 2",
+   "domingo": true,
+   "agora": true,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Consenso 4 x 3",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  }
+ ],
+ "abertura": {
+  "hora_utc": "2026-12-01 16:06 UTC",
+  "hora_cuiaba": "12h06",
+  "btc_usd": 61041.91,
+  "alta": 61437.66,
+  "baixa": 59188.94,
+  "votos": 3,
+  "acionadas": []
+ },
+ "mercado": {
+  "variaveis": [
+   {
+    "rotulo": "S&P 500",
+    "simbolo": "^GSPC",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 7404.2001953125,
+    "anterior": 7344.72998046875
+   },
+   {
+    "rotulo": "Nasdaq",
+    "simbolo": "^IXIC",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 24800.046875,
+    "anterior": 24479.2109375
+   },
+   {
+    "rotulo": "Dólar (DXY)",
+    "simbolo": "DX-Y.NYB",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 104.76699829101562,
+    "anterior": 104.38999938964844
+   },
+   {
+    "rotulo": "Ouro",
+    "simbolo": "GC=F",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 3600.89990234375,
+    "anterior": 3665.800048828125
+   },
+   {
+    "rotulo": "Juro de 10 anos dos EUA",
+    "simbolo": "^TNX",
+    "unidade": "pb",
+    "aberto": true,
+    "valor": 5.053999900817871,
+    "anterior": 4.922999858856201
+   },
+   {
+    "rotulo": "VIX (medo na bolsa)",
+    "simbolo": "^VIX",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 19.260000228881836,
+    "anterior": 21.959999084472656
+   },
+   {
+    "rotulo": "Ether (ETH)",
+    "simbolo": "ETH-USD",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 1661.6,
+    "anterior": 1663.5
+   }
+  ],
+  "erros": [],
+  "medo_ganancia": {
+   "valor": 12,
+   "classe": "medo extremo"
+  },
+  "manchetes": [
+   {
+    "titulo": "U.S. Senate committee signs off on Trump's SEC picks on way to final confirmation",
+    "link": "https://www.coindesk.com/policy/2026/12/01/u-s-senate-committee-signs-off-on-trump-s-sec-picks-on-way-to-final-confirmation"
+   },
+   {
+    "titulo": "WLFI surges as Trump-backed World Liberty Financial cuts ties with Dolomite lending pool",
+    "link": "https://www.coindesk.com/business/2026/12/01/wlfi-surges-as-trump-backed-world-liberty-financial-cuts-ties-with-dolomite-lending-pool"
+   },
+   {
+    "titulo": "Binance executive handled funds linked to drug traffickers after $4.3 billion U.S. settlement: Report",
+    "link": "https://www.coindesk.com/policy/2026/12/01/binance-executive-handled-funds-linked-to-drug-traffickers-after-usd4-3-billion-u-s-settlement"
+   },
+   {
+    "titulo": "Nvidia’s Huang pushes back on China spy concerns ahead of closed-door Congress meeting",
+    "link": "https://www.coindesk.com/policy/2026/12/01/nvidia-s-huang-pushes-back-on-china-spy-concerns-ahead-of-closed-door-congress-meeting"
+   },
+   {
+    "titulo": "Ripple’s dollar stablecoin overtakes Trump-linked equivalent, builds a $280 million lead",
+    "link": "https://www.coindesk.com/markets/2026/12/01/ripple-s-dollar-stablecoin-overtakes-trump-linked-equivalent-builds-a-usd280-million-lead"
+   }
+  ]
+ },
+ "consideracoes": [
+  "Dia de pouca variação: o bitcoin fechou em alta de 0,1%.",
+  "Até o boletim de abertura (12h06 em Cuiabá) o bitcoin subia 2,5%; dali ao fechamento, caiu 2,3%, devolvendo parte do movimento da manhã.",
+  "O índice do dólar (DXY) subiu 0,4%.",
+  "O juro do título de 10 anos dos EUA subiu 13 pontos-base: juro mais alto encarece os ativos de risco.",
+  "O VIX, o termômetro de medo da bolsa americana, caiu 12,3%: menos aversão a risco.",
+  "O ouro caiu 1,8%.",
+  "O índice Fear & Greed do cripto marcava 12 de 100 (medo extremo)."
+ ]
+}
