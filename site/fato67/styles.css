@@ -199,3 +199,13 @@ td.vence .muted{display:block;font-size:12px}
 ul.vai li{display:flex;justify-content:space-between;gap:8px}ul.vai li.ok>span:first-child{color:var(--good)}
 @media (max-width:640px){.stepper.mini li span{display:none}.pilinha .head{flex-wrap:wrap;gap:8px}}
 .fluxo-topo .stepper li::before{background:var(--line)!important}
+/* Painel por mês (02/12/2026): lançadas × recebidas/pagas */
+.mes-nav{display:flex;gap:8px;align-items:center;margin-bottom:12px}.mes-nav select{flex:1;margin:0}.mes-nav .btn{min-width:44px;font-size:20px;padding:6px 10px}
+.quadro{margin-bottom:12px}.quadro h2.etapa{margin-top:0}
+.q-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.q-col{min-width:0}.q-h{display:flex;justify-content:space-between;gap:6px;border-bottom:2px solid var(--line);padding-bottom:6px;margin-bottom:4px;font-size:14px}
+.q-col+.q-col{border-left:1px solid var(--line);padding-left:12px}
+.q-l{list-style:none;margin:0;padding:0}.q-l li{display:grid;grid-template-columns:auto 1fr auto;gap:6px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px;align-items:start}
+.q-d{color:var(--muted);font-variant-numeric:tabular-nums}.q-t{min-width:0;overflow-wrap:anywhere}.q-t small{display:block;color:var(--muted);font-size:11.5px}.q-t .tag{font-size:10.5px;margin-left:0;display:inline-block}
+.q-v{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:640px){.q-grid{gap:8px}.q-col+.q-col{padding-left:8px}.q-l li{grid-template-columns:1fr auto;font-size:12.5px}.q-d{grid-column:1/-1;font-size:11.5px}}
