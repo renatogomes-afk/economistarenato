@@ -414,7 +414,7 @@ Valores vigentes em {data_curta}.
     return {
       rotinas: listaHoje().length,
       pis: D.pis.filter(p => p.status !== 'enviada').length,
-      contas: abertas().filter(p => p.venc <= hoje).length,
+      painel: abertas().filter(p => p.venc <= hoje).length,
       arquivo: D.certidoes.filter(c => situacao(c.nome).cls !== 'enviado').length };
   }
   function contadores() {
@@ -429,9 +429,9 @@ Valores vigentes em {data_curta}.
   }
 
   // ---- navegação: nome de cada tela, botão voltar e busca ----
-  const ABAS = { rotinas: 'Rotinas', painel: 'Painel', pis: 'Envios', contas: 'Contas', arquivo: 'Arquivo', cadastros: 'Cadastros',
+  const ABAS = { rotinas: 'Rotinas', painel: 'Painel', pis: 'Envios', arquivo: 'Arquivo', cadastros: 'Cadastros',
     entrada: 'Caixa de entrada', programacao: 'Programação financeira', recebiveis: 'A receber por PI', lerpi: 'Ler PI', nfs: 'Notas a emitir', certidoes: 'Renovação de certidões', modelos: 'Documentos com timbrado', resumo: 'Resumo do dia', busca: 'Busca' };
-  const rota = h => { const [r, x] = h.split('/'); return [{ bancos: 'contas', financeiro: 'contas', documentos: 'arquivo', envios: 'pis', inicio: 'rotinas', hoje: 'rotinas', '': 'rotinas' }[r] || r, x]; };
+  const rota = h => { const [r, x] = h.split('/'); return [{ bancos: 'painel', financeiro: 'painel', contas: 'painel', documentos: 'arquivo', envios: 'pis', inicio: 'rotinas', hoje: 'rotinas', '': 'rotinas' }[r] || r, x]; };
   const nomeTela = h => { const [r, x] = rota(h); if (r === 'pis' && x) return x === 'nova' ? 'Nova PI' : 'PI ' + x; if (r === 'modelos' && x) return x; return ABAS[r] || 'Voltar'; };
   const pilha = [], posicoes = {};
   // Volta para a tela de onde veio (com a mesma posição na lista); se abriu direto, para a tela-mãe
@@ -443,8 +443,8 @@ Valores vigentes em {data_curta}.
     ['Rotinas (início)', 'o que fazer hoje', '#rotinas'], ['Painel financeiro', 'a receber e a pagar, mês a mês', '#painel'],
     ['Envios', 'PIs e processos', '#pis'], ['Nova PI', 'cadastrar pedido de inserção', '#pis/nova'],
     ['Ler PI da agência', 'ler o pedido de inserção recebido e montar a NF', '#lerpi/novo'], ['Notas a emitir', 'pedir as NFs à contabilidade, consolidadas por PI', '#nfs'],
-    ['Subir documento', 'caixa de entrada: certidão, boleto, guia, NF', '#entrada'], ['Lançar conta', 'nova conta a pagar ou a receber', '#contas/nova'],
-    ['Contas', 'a pagar e a receber', '#contas'], ['A receber por PI', 'datas: PI recebida, veiculação e pagamento, por mês', '#recebiveis'], ['Programação financeira', 'recebimentos e pagamentos futuros, mês a mês', '#programacao'], ['Arquivo', 'documentos por mês, gavetas', '#arquivo'],
+    ['Subir documento', 'caixa de entrada: certidão, boleto, guia, NF', '#entrada'], ['Lançar conta', 'nova conta a pagar ou a receber', '#painel/nova'],
+    ['A receber por PI', 'datas: PI recebida, veiculação e pagamento, por mês', '#recebiveis'], ['Programação financeira', 'recebimentos e pagamentos futuros, mês a mês', '#programacao'], ['Arquivo', 'documentos por mês, gavetas', '#arquivo'],
     ['Renovação de certidões', 'onde emitir, o que vence', '#certidoes'], ['Documentos com timbrado', 'declarações, tabela de preços', '#modelos'],
     ['Resumo do dia', 'mensagem para o WhatsApp', '#resumo'], ['Cadastros', 'clientes, agências, e-mails, empresa', '#cadastros']];
   function resultados(q) {
@@ -459,9 +459,9 @@ Valores vigentes em {data_curta}.
     grupo('PIs', D.pis.filter(p => bate('pi', p.numero, p.orgao, p.cliente, p.proposta, p.projeto, p.negocio, p.campanha, valores(p.valor), p.status))
       .map(p => [`PI ${p.numero} · ${p.orgao}`, `${p.cliente} · ${p.status === 'enviada' ? 'enviada' : proximo(p).txt}`, '#pis/' + encodeURIComponent(p.numero)]));
     grupo('Contas a pagar', abertas().filter(p => bate(p.desc, p.fornecedor, p.categoria, p.origem, valores(p.valor), 'pagar'))
-      .map(p => [p.desc, `${brl(p.valor)} · vence ${dt(p.venc)}${p.fornecedor && p.fornecedor !== '—' ? ' · ' + p.fornecedor : ''}`, '#contas']));
+      .map(p => [p.desc, `${brl(p.valor)} · vence ${dt(p.venc)}${p.fornecedor && p.fornecedor !== '—' ? ' · ' + p.fornecedor : ''}`, '#painel']));
     grupo('A receber', D.receber.filter(r => bate(r.cliente, r.ref, valores(r.valor), 'receber'))
-      .map(r => [r.cliente, `${brl(r.valor)} · ${r.ref || ''} · previsto ${dt(r.venc)}`, '#contas']));
+      .map(r => [r.cliente, `${brl(r.valor)} · ${r.ref || ''} · previsto ${dt(r.venc)}`, '#painel']));
     grupo('Documentos', D.certidoes.filter(c => bate(c.nome, 'certidao documento')).map(c => [c.nome, situacao(c.nome).txt, ehRegistro(c.nome) || ehProprio(c.nome) ? '#arquivo' : '#certidoes'])
       .concat(modelosTodos().filter(m => !cert(m.nome) && bate(m.nome, 'timbrado modelo')).map(m => [m.nome, 'documento com timbrado', '#modelos/' + encodeURIComponent(m.nome)])));
     grupo('Caixa de entrada', D.entrada.filter(e => !e.feito && bate(e.nome, e.de, e.assunto)).map(e => [e.nome, e.de ? 'de ' + e.de : 'esperando triagem', '#entrada']));
@@ -487,7 +487,7 @@ Valores vigentes em {data_curta}.
       const emAndamento = D.pis.filter(p => p.status !== 'enviada').length, renovar = paraRenovar().length;
       const rot = [
         ['Sempre que chegar', 'Triar documentos e cobranças (caixa de entrada)', ents.length ? ['pendente', `${ents.length} esperando`] : ['enviado', 'vazia'], '#entrada'],
-        ['Todo dia', 'Lançar as contas a pagar e a receber', null, '#contas'],
+        ['Todo dia', 'Lançar as contas a pagar e a receber', null, '#painel'],
         ['Todo mês, dia 1', 'Renovar as certidões que vencem nos próximos 30 dias', renovar ? ['pendente', `${renovar} para renovar`] : ['enviado', 'em dia'], '#certidoes'],
         ['Todo mês', `Arquivo de ${nomeMes(iso(today).slice(0, 7))}: manter certidões e registros em dia`, certRuins ? ['classificar', `${certRuins} para atualizar`] : ['enviado', 'em dia'], '#arquivo'],
         ['A cada PI', 'Pedir as NFs à contabilidade (fichas consolidadas)', nfsParaPedir().length ? ['pendente', `${nfsParaPedir().length} para pedir`] : ['enviado', 'nada para pedir'], '#nfs'],
@@ -511,7 +511,7 @@ Valores vigentes em {data_curta}.
       const M = sel && meses.includes(sel) ? sel : atual, k = meses.indexOf(M), noMes = d => d && String(d).slice(0, 7) === M;
       const ord = (l, f) => l.slice().sort((a, b) => String(f(a)).localeCompare(String(f(b))));
       const soma = (l, f) => l.reduce((a, x) => a + (+f(x) || 0), 0), hoje = iso(today);
-      const linha = (d, txt, sub, v, tag) => `<li><span class="q-d">${dt(d)}</span><span class="q-t">${esc(txt)}${sub ? `<small>${esc(sub)}</small>` : ''}${tag || ''}</span><span class="q-v">${brl(v)}</span></li>`;
+      const linha = (d, txt, sub, v, tag, bt) => `<li><span class="q-d">${dt(d)}</span><span class="q-t">${esc(txt)}${sub ? `<small>${esc(sub)}</small>` : ''}${tag || ''}</span><span class="q-v">${brl(v)}${bt || ''}</span></li>`;
       const col = (titulo, l, vazio, cls) => `<div class="q-col"><div class="q-h"><strong>${titulo}</strong><span class="${cls}">${brl(soma(l.itens, x => x.v))}</span></div>${l.itens.length ? `<ul class="q-l">${l.html}</ul>` : `<p class="muted mini">${vazio}</p>`}</div>`;
       const rL = ord(rec.filter(r => noMes(r.venc)), r => r.venc), rR = ord(rec.filter(r => noMes(r.recebido)), r => r.recebido);
       const pL = ord(pag.filter(p => noMes(p.venc)), p => p.venc), pP = ord(pag.filter(p => p.status === 'pago' && noMes(p.pago)), p => p.pago);
@@ -523,39 +523,21 @@ Valores vigentes em {data_curta}.
       <div class="card form mes-nav"><button type="button" class="btn" data-pm="${meses[k + 1] || ''}" ${meses[k + 1] ? '' : 'disabled'} aria-label="Mês anterior">‹</button>
         <select id="pm-mes" aria-label="Mês">${meses.map(m => `<option value="${m}" ${m === M ? 'selected' : ''}>${nomeMes(m)}${m === atual ? ' (atual)' : ''}</option>`).join('')}</select>
         <button type="button" class="btn" data-pm="${meses[k - 1] || ''}" ${meses[k - 1] ? '' : 'disabled'} aria-label="Próximo mês">›</button></div>
-      <div class="card quadro"><h2 class="etapa">Contas a receber</h2><div class="q-grid">
-        ${col('Lançadas', lst(rL, r => linha(r.venc, r.cliente, r.ref, r.valor, tagR(r))), 'Nada lançado para o mês.', '')}
-        ${col('Recebidas', lst(rR, r => linha(r.recebido, r.cliente, r.ref, r.valor)), 'Nada recebido no mês.', 'good')}</div></div>
-      <div class="card quadro"><h2 class="etapa">Contas a pagar</h2><div class="q-grid">
-        ${col('Lançadas', lst(pL, p => linha(p.venc, p.desc, p.fornecedor !== '—' ? p.fornecedor : '', p.valor, tagP(p))), 'Nada lançado para o mês.', '')}
-        ${col('Pagas', lst(pP, p => linha(p.pago, p.desc, p.fornecedor !== '—' ? p.fornecedor : '', p.valor)), 'Nada pago no mês.', 'bad')}</div></div>
-      <p class="muted" style="text-align:center">Em ${nomeMes(M)}: recebido ${brl(entrou)} − pago ${brl(saiu)} = <strong class="${entrou - saiu < 0 ? 'bad' : 'good'}">${brl(entrou - saiu)}</strong></p>`;
-    },
-    contas() {
-      const contas = D.saldos, ext = D.extrato || [], hoje = iso(today);
-      const abertasP = pagarTodas().filter(p => p.status !== 'pago' && p.id), rec = D.receber.filter(r => r.id);
-      const pend = ext.filter(x => !x.conciliado && x.id);
-      const dist = (a, b) => Math.abs(new Date(a) - new Date(b)) / 864e5;
-      const par = x => (x.valor < 0 ? abertasP : rec).filter(c => Math.abs(c.valor - Math.abs(x.valor)) < 0.01 && dist(c.venc, x.data) <= 10).sort((c1, c2) => dist(c1.venc, x.data) - dist(c2.venc, x.data))[0];
-      const rows = [...pagarTodas()].filter(p => p.status !== 'pago').sort((a, b) => a.venc.localeCompare(b.venc)).map(p => `<tr>
-        <td>${dt(p.venc)}${p.venc < hoje ? '<div class="bad">vencida</div>' : ''}</td><td><strong>${esc(p.desc)}</strong><div class="muted">${esc(p.origem)}${p.importada ? ' · importada agora' : ''}</div></td>
-        <td class="num">${brl(p.valor)}${real() && p.id ? `<div><button class="link" data-paga="${p.id}">paguei</button></div>` : ''}</td></tr>`).join('');
-      const recRows = [...D.receber].sort((a, b) => a.venc.localeCompare(b.venc)).map(r => `<tr><td>${dt(r.venc)}</td><td><strong>${esc(r.cliente)}</strong><div class="muted">${esc(r.ref)}</div></td>
-        <td class="num">${brl(r.valor)}${real() && r.id ? `<div><button class="link" data-recebi="${r.id}">recebi</button></div>` : ''}</td></tr>`).join('');
-      return `<h1>Contas</h1><p class="sub">Contas a pagar e a receber: lance aqui e acompanhe o que está em aberto.</p>
-      <div class="btns wrap" style="margin:0 0 12px"><a class="btn" href="#programacao">Programação financeira</a><a class="btn" href="#recebiveis">A receber por PI</a></div>
-      <h2 class="etapa">Lançar contas a pagar e a receber</h2>
-      <details class="card form" id="nc-card" style="margin-bottom:12px"><summary><strong>+ Nova conta</strong></summary>
+      <details class="card form" id="nc-card" style="margin-bottom:12px"><summary><strong>+ Lançar conta a pagar ou a receber</strong></summary>
         <div class="seg" role="group"><button type="button" class="on" data-nc="pagar">A pagar</button><button type="button" data-nc="receber">A receber</button></div><input type="hidden" id="nc-tipo" value="pagar">
         <label><span id="nc-l1">Descrição</span><input id="nc-desc" placeholder="ex.: Aluguel"></label>
         <label><span id="nc-l2">Observação (opcional)</span><input id="nc-ref" placeholder="ex.: fornecedor, nº do boleto"></label>
         <label>Vencimento<input id="nc-venc" type="date"></label>
         <label>Valor<input id="nc-valor" inputmode="decimal" placeholder="ex.: 1.450,00"></label>
         <div class="btns"><button class="primary" id="nc-ok" ${real() ? '' : 'disabled'}>Guardar</button></div></details>
-      <h2 class="etapa">Em aberto</h2>
-      <div class="card" style="margin-bottom:12px"><strong>A pagar</strong>${rows ? `<table><thead><tr><th>Venc.</th><th>Conta</th><th class="num">Valor</th></tr></thead><tbody>${rows}</tbody></table>` : '<p class="muted">Nenhuma conta em aberto.</p>'}</div>
-      <div class="card" style="margin-bottom:12px"><div class="head" style="margin:0"><strong>A receber</strong><a class="btn" href="#recebiveis">Datas por PI</a></div>${recRows ? `<table><tbody>${recRows}</tbody></table>` : '<p class="muted">Nada previsto.</p>'}</div>
-      ${historicoContas()}`;
+      <div class="card quadro"><h2 class="etapa">Contas a receber</h2><div class="q-grid">
+        ${col('Lançadas', lst(rL, r => linha(r.venc, r.cliente, r.ref, r.valor, tagR(r), !r.recebido && real() && r.id ? `<button class="link" data-recebi="${r.id}">recebi</button>` : '')), 'Nada lançado para o mês.', '')}
+        ${col('Recebidas', lst(rR, r => linha(r.recebido, r.cliente, r.ref, r.valor)), 'Nada recebido no mês.', 'good')}</div></div>
+      <div class="card quadro"><h2 class="etapa">Contas a pagar</h2><div class="q-grid">
+        ${col('Lançadas', lst(pL, p => linha(p.venc, p.desc, p.fornecedor !== '—' ? p.fornecedor : '', p.valor, tagP(p), p.status !== 'pago' && real() && p.id ? `<button class="link" data-paga="${p.id}">paguei</button>` : '')), 'Nada lançado para o mês.', '')}
+        ${col('Pagas', lst(pP, p => linha(p.pago, p.desc, p.fornecedor !== '—' ? p.fornecedor : '', p.valor)), 'Nada pago no mês.', 'bad')}</div></div>
+      <p class="muted" style="text-align:center">Em ${nomeMes(M)}: recebido ${brl(entrou)} − pago ${brl(saiu)} = <strong class="${entrou - saiu < 0 ? 'bad' : 'good'}">${brl(entrou - saiu)}</strong></p>
+      <div class="btns wrap" style="justify-content:center"><a class="btn" href="#recebiveis">A receber por PI (as três datas)</a><a class="btn" href="#programacao">Programação futura</a></div>`;
     },
     pis(sel) {
       if (sel === 'nova') return views.novaPi();
@@ -734,7 +716,7 @@ Valores vigentes em {data_curta}.
             <label>Valor recebido<input class="rp-val" inputmode="decimal" value="${v ? fmt(pg.valor || v) : ''}"></label></div>
             <p class="muted">O período de veiculação vem da ficha da NF, na <a href="#pis/${encodeURIComponent(p.numero)}">tela da PI</a>.</p>
             <div class="btns"><button class="primary" data-rp="${esc(p.numero)}">Guardar</button>${pg.recebido ? '' : `<button data-rp-hoje="${esc(p.numero)}">Recebi hoje</button>`}</div></details>` : ''}</div>`; };
-      return `${voltar('contas')}<h1>A receber por PI</h1><p class="sub">As três datas de cada PI: quando a agência mandou a PI, quando o serviço foi prestado (veiculação) e quando o pagamento entrou. Cada mês guarda as PIs recebidas nele, como no Arquivo.</p>
+      return `${voltar('painel')}<h1>A receber por PI</h1><p class="sub">As três datas de cada PI: quando a agência mandou a PI, quando o serviço foi prestado (veiculação) e quando o pagamento entrou. Cada mês guarda as PIs recebidas nele, como no Arquivo.</p>
       <div class="card form" style="margin-bottom:12px"><label>Mês (em que a PI chegou)<select id="rp-mes"><option value="abertas" ${abertas ? 'selected' : ''}>Todas sem pagamento, de qualquer mês</option>${meses.map(m => `<option value="${m}" ${m === M ? 'selected' : ''}>${nomeMes(m)}${m === atual ? ' (mês atual)' : ''}</option>`).join('')}</select></label></div>
       <div class="grid"><div class="card kpi"><div class="label">PIs ${abertas ? 'sem pagamento' : 'recebidas em ' + nomeMes(M)}</div><div class="value">${doMes.length}</div><div class="label">${brl(soma(doMes))}</div></div>
         <div class="card kpi"><div class="label">Já veiculadas</div><div class="value">${veic.length}</div></div>
@@ -747,9 +729,9 @@ Valores vigentes em {data_curta}.
       const hoje = iso(today), mesAtual = hoje.slice(0, 7), dd = s => `${dt(s)}/${String(s).slice(2, 4)}`;
       // Entradas: recebíveis em aberto (com a PI, quando houver) e PIs com valor ainda sem recebível lançado
       const recs = (D.recebiveis || D.receber).filter(r => !r.recebido).map(r => { const p = D.pis.find(x => (r.pi_id && x.id === r.pi_id) || (!r.pi_id && new RegExp(`\\bPI\\s*${String(x.numero).replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}\\b`, 'i').test(r.ref || '')));
-        return { d: r.venc, v: +r.valor, txt: p ? `PI ${p.numero} · ${p.orgao}` : `${r.cliente}${r.ref ? ' · ' + r.ref : ''}`, sub: p ? p.cliente : '', h: p ? '#pis/' + encodeURIComponent(p.numero) : '#contas' }; });
+        return { d: r.venc, v: +r.valor, txt: p ? `PI ${p.numero} · ${p.orgao}` : `${r.cliente}${r.ref ? ' · ' + r.ref : ''}`, sub: p ? p.cliente : '', h: p ? '#pis/' + encodeURIComponent(p.numero) : '#painel' }; });
       const semData = D.pis.filter(p => { const g = pagamentoPi(p); return p.valor && !g.previsto && !g.recebido; });
-      const pags = abertas().map(p => ({ d: p.venc, v: +p.valor, txt: p.desc, sub: p.categoria || '', h: '#contas' }));
+      const pags = abertas().map(p => ({ d: p.venc, v: +p.valor, txt: p.desc, sub: p.categoria || '', h: '#painel' }));
       const meses = [...new Set(recs.concat(pags).map(x => (x.d < hoje ? mesAtual : x.d.slice(0, 7))))].sort();
       if (!meses.includes(mesAtual)) meses.unshift(mesAtual);
       let saldo = 0;
@@ -769,7 +751,7 @@ Valores vigentes em {data_curta}.
       <div style="margin-top:12px">${blocos}</div>
       ${semData.length ? `<div class="card"><strong>PIs sem previsão de recebimento (${semData.length})</strong><p class="muted">Têm valor, mas ainda não têm data prevista de pagamento: não entram na conta acima. Informe a data em <a href="#recebiveis/abertas">A receber por PI</a>.</p>
         <ul class="alerts">${semData.map(p => `<li class="todo"><div><a href="#pis/${encodeURIComponent(p.numero)}">PI ${esc(p.numero)} · ${esc(p.orgao)}</a><div class="muted">${esc(p.cliente)}</div></div><span>${brl(+p.valor)}</span></li>`).join('')}</ul></div>` : ''}
-      <div class="btns wrap" style="margin-top:12px"><a class="btn" href="#recebiveis">A receber por PI</a><a class="btn" href="#contas/nova">Lançar conta</a></div>`;
+      <div class="btns wrap" style="margin-top:12px"><a class="btn" href="#recebiveis">A receber por PI</a><a class="btn" href="#painel/nova">Lançar conta</a></div>`;
     },
     novaPi() {
       return `${voltar('pis')}<h1>Nova PI</h1><p class="sub">Escolha o órgão e a plataforma junta os documentos certos e monta o e-mail.</p>
@@ -1419,7 +1401,7 @@ Valores vigentes em {data_curta}.
     else { pilha.push(hash); try { history.replaceState({ ant: topo }, ''); } catch (e) { /* ok */ } }
     const r = views[route] && route !== 'novaPi' ? route : 'rotinas';
     document.getElementById('app').innerHTML = views[r](sel);
-    const aba = { entrada: 'rotinas', resumo: 'painel', certidoes: 'arquivo', modelos: 'arquivo', lerpi: 'pis', nfs: 'pis', recebiveis: 'contas', programacao: 'painel' }[r] || r;
+    const aba = { entrada: 'rotinas', resumo: 'painel', certidoes: 'arquivo', modelos: 'arquivo', lerpi: 'pis', nfs: 'pis', recebiveis: 'painel', programacao: 'painel' }[r] || r;
     document.querySelectorAll('nav a').forEach(a => { const on = a.getAttribute('href') === '#' + aba; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.getElementById('buscar').classList.toggle('on', r === 'busca');
     contadores();
@@ -1428,7 +1410,7 @@ Valores vigentes em {data_curta}.
     if (modo !== 'nova') return;
     // Atalhos que abrem um pedaço da tela de Contas
     const ir = (id, foco) => { const el = document.getElementById(id); if (!el) return; if (el.tagName === 'DETAILS') el.open = true; el.scrollIntoView({ block: 'start' }); const f = foco && document.getElementById(foco); if (f) f.focus({ preventScroll: true }); };
-    if (r === 'contas' && sel === 'nova') ir('nc-card', 'nc-desc');
+    if (r === 'painel' && sel === 'nova') ir('nc-card', 'nc-desc');
     if (r === 'busca' && !matchMedia('(pointer:coarse)').matches) document.getElementById('q').focus();
   }
   // Voltar: se a tela anterior é a de onde veio, usa o voltar do navegador (o botão do Android continua coerente)
