@@ -130,17 +130,20 @@
   // Linha do tempo de cada PI: um passo ativo por vez (o primeiro ainda não feito)
   const ETAPAS = ['Ler a PI', 'Pedir a NF', 'NF chega', 'Enviar à agência', 'Receber'];
   const BOTAO_ETAPA = ['Completar os dados', 'Ver a prévia e pedir', 'Anexar a NF', 'Enviar à agência', 'Registrar o recebimento'];
+  const ehCadastro = a => /cadastro|tomador não confere/i.test(a);
   function etapasPi(pi) {
     const av = NFx.conferir(pi, orgaoDe(pi.orgao) || {}, empDados()), pg = pagamentoPi(pi);
-    const feito = [!av.length, pi.nf_status === 'solicitada' || !!pi.pasta.nf, !!pi.pasta.nf, pi.status === 'enviada', !!pg.recebido];
+    // O que falta no CADASTRO (CNPJ/endereço do órgão, dados bancários) não trava a PI: avisa e segue
+    const avPi = av.filter(a => !ehCadastro(a)), avCad = av.filter(ehCadastro);
+    const feito = [!avPi.length, pi.nf_status === 'solicitada' || !!pi.pasta.nf, !!pi.pasta.nf, pi.status === 'enviada', !!pg.recebido];
     for (let i = 3; i >= 0; i--) if (feito[i + 1]) feito[i] = true;
-    return { feito, ativo: feito.indexOf(false), av, pg };
+    return { feito, ativo: feito.indexOf(false), av: avPi, avCad, pg };
   }
   const stepper = (et, mini) => `<ol class="stepper${mini ? ' mini' : ''}">${ETAPAS.map((n, i) => `<li class="${et.feito[i] ? 'feito' : i === et.ativo ? 'ativo' : ''}"><b>${et.feito[i] ? '✓' : i + 1}</b><span>${n}</span></li>`).join('')}</ol>`;
   // PI da agência sendo lida (tela "Ler PI"): origem, texto e resultado da leitura
   let leituraPi = null;
   // NFs que saem das PIs: o pedido consolidado para a contabilidade, uma ficha por PI
-  const nfsParaPedir = () => D.pis.filter(p => !p.pasta.nf && p.status !== 'enviada' && p.nf_status !== 'solicitada' && !NFx.conferir(p, orgaoDe(p.orgao) || {}, empDados()).length);
+  const nfsParaPedir = () => D.pis.filter(p => !p.pasta.nf && p.status !== 'enviada' && p.nf_status !== 'solicitada' && !NFx.conferir(p, orgaoDe(p.orgao) || {}, empDados()).filter(a => !/cadastro|tomador não confere/i.test(a)).length);
   const pedidoNfs = l => { if (!l.length) return ''; const e = empDados();
     return `Pedido de emissão de NF (${l.length} nota${l.length > 1 ? 's' : ''}) · ${e.razao_social || e.nome || ''}\n\n` + l.map((p, i) => `${i + 1}) PI ${p.numero} · ${p.orgao}${p.cliente && p.cliente !== '—' ? ' · agência ' + p.cliente : ''}\n${NFx.ficha(p, orgaoDe(p.orgao), agenciaDe(p.cliente), e)}${p.nf_obs ? `\nOBSERVAÇÃO: ${p.nf_obs}` : ''}`).join('\n\n------------------------------\n\n')
       + '\n\nDepois de emitir, por favor responda com o número e o PDF de cada nota.'; };
@@ -293,7 +296,7 @@ Abrir: economistarenato.com.br/fato67`;
       <button type="button" class="link" id="nf-mais-per">+ outro período</button>
       <label style="margin-top:8px">Valor<input id="nf-valor" inputmode="decimal" value="${pi.valor ? fmt(pi.valor) : ''}" placeholder="ex.: 2.250,00"></label>
       <div class="btns"><button class="primary" id="nf-salvar" ${dis}>Guardar</button></div>
-      ${av.length ? `<ul class="alerts">${av.map(x => `<li class="bad">${esc(x)}</li>`).join('')}</ul>` : '<p class="good">Conferido: nada faltando.</p>'}
+      ${av.length ? `<ul class="alerts">${av.map(x => ehCadastro(x) ? `<li class="muted">${esc(x)} <small>(não trava: corrija em <a href="#cadastros">Cadastros</a>)</small></li>` : `<li class="bad">${esc(x)}</li>`).join('')}</ul>` : '<p class="good">Conferido: nada faltando.</p>'}
       <details style="margin-top:8px"><summary class="muted">Emitir a NF eu mesmo, sem a contabilidade</summary>
       <p class="mini"><strong>Descrição do serviço</strong></p><pre class="mail" id="nf-desc">${esc(desc)}</pre>
       <details><summary>Ficha completa da NF (tomador, intermediário, códigos, valor)</summary><pre class="mail" id="nf-ficha">${esc(ficha)}</pre></details>
@@ -313,6 +316,7 @@ Abrir: economistarenato.com.br/fato67`;
       <label>Observação para a contabilidade <span class="muted">(opcional, entra no e-mail)</span><textarea id="pn-obs" rows="2" placeholder="ex.: emitir com data de hoje">${esc(obs)}</textarea></label>
       <div class="btns wrap"><a class="btn primary" id="pn-mail" data-pedir="1" href="mailto:${esc(para)}?subject=${encodeURIComponent(assuntoPedidoNf(pi))}&body=${encodeURIComponent(textoPedidoNf(pi, obs))}">${pi.nf_status === 'solicitada' ? 'Enviar de novo' : 'Enviar por e-mail'}</a>
         <a class="btn" id="pn-wa" data-pedir="1" href="https://wa.me/?text=${encodeURIComponent('Pedido de emissão de NF\n\n' + textoPedidoNf(pi, obs))}" target="_blank" rel="noopener">Enviar no WhatsApp</a><button data-copiar="pn-texto">Copiar</button></div>
+      ${pi.nf_status !== 'solicitada' && !pi.pasta.nf && real() ? '<p class="muted">Pediu de outro jeito (telefone, outro e-mail)? <button type="button" class="link" id="pn-ja">Já pedi, seguir</button></p>' : ''}
 `;
   }
 
@@ -577,7 +581,7 @@ Valores vigentes em {data_curta}.
           + docs.map(n => `<li class="${cert(n) && situacao(n).cls === 'classificar' ? 'todo' : 'ok'}"><span>${cert(n) && situacao(n).cls === 'classificar' ? '○' : '✓'} ${esc(n)}</span>${cert(n) ? `<span class="tag ${situacao(n).cls}">${situacao(n).txt}</span>` : ''}</li>`).join('');
         const conteudo = [
           `${cartaoNf(pi)}`,
-          `${et.av.length ? `<p class="bad">Antes, complete no passo 1: ${et.av.map(esc).join(' ')}</p>` : ''}${cartaoPedidoNf(pi)}`,
+          `${et.avCad.length ? `<p class="pi-aviso">Falta no cadastro (vai em branco na ficha; dá para pedir assim mesmo): ${et.avCad.map(esc).join(' ')} <a href="#cadastros">Abrir Cadastros</a></p>` : ''}${cartaoPedidoNf(pi)}`,
           `<p class="muted" style="margin-top:0">A contabilidade emite a nota e manda de volta. Guarde o número e o PDF aqui (se a NF chegar por e-mail na caixa de entrada, ela é guardada na PI ao triar).</p>
             ${real() ? `<div class="form inline"><input id="nf-num" placeholder="Nº da NF" value="${esc(pi.nf_numero || '')}"><button id="nf-num-ok">Guardar nº</button></div>
             <div class="btns">${up('nf', pi.pasta.nf ? 'Trocar o PDF da NF' : '+ Anexar o PDF da NF', 'p')}</div>` : '<p class="muted">Demonstração.</p>'}`,
@@ -1211,7 +1215,10 @@ Valores vigentes em {data_curta}.
       const o = pnObs ? pnObs.value.trim() : null, tarefas = [];
       if (o !== null && o !== (pi.nf_obs || '')) tarefas.push(N.acoes.obsNf(pi.id, o));
       if (pi.nf_status === 'pendente' && !pi.pasta.nf) tarefas.push(N.acoes.nfStatus(pi.id, 'solicitada'));
-      if (tarefas.length) setTimeout(() => Promise.all(tarefas).then(recarregar).then(render).catch(() => {}), 300); }));
+      if (tarefas.length) Promise.all(tarefas).then(recarregar).then(render).catch(e => avisar('Não consegui marcar a NF como pedida: ' + e.message, 'bad')); }));
+    const pnJa = document.getElementById('pn-ja');
+    if (pnJa) pnJa.addEventListener('click', () => { const pi = piAtual(), o = pnObs ? pnObs.value.trim() : '';
+      acao(async () => { if (o !== (pi.nf_obs || '')) await N.acoes.obsNf(pi.id, o); await N.acoes.nfStatus(pi.id, 'solicitada'); }, 'NF marcada como pedida.'); });
     const nfNum = document.getElementById('nf-num-ok');
     if (nfNum) nfNum.addEventListener('click', () => { const pi = piAtual(); acao(() => N.acoes.nfStatus(pi.id, pi.pasta.nf ? 'emitida' : pi.nf_status === 'pendente' ? 'solicitada' : pi.nf_status, val('nf-num')), 'Número da NF guardado.'); });
     // Envio do processo
