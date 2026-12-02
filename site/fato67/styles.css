@@ -151,3 +151,28 @@ ul.busca li{padding:0}ul.busca a{display:block;padding:10px 0;color:var(--ink);t
   .volta{margin:-16px -12px 8px;padding:6px 12px}
   .lupa{margin-left:auto}
 }
+/* Arquivo, gaveta 1: quem gera e vencimento (02/12/2026) */
+.tri .f-desc{display:none}.tri[data-dest=documento] .f-desc,.tri[data-dest=ambos] .f-desc,.tri[data-dest=pi] .f-desc{display:block}
+.t-gaveta th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+td.vence{white-space:nowrap;min-width:92px}
+.v-data{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+.v-data.classificar{color:#b3261e}.v-data.pendente{color:#a15c00}.v-data.atencao{color:#8a6d00}.v-data.enviado{color:#17663d}
+.barra{display:block;height:5px;border-radius:3px;background:var(--line);margin:4px 0 2px;overflow:hidden;max-width:96px}
+.barra i{display:block;height:100%;border-radius:3px;background:#17663d}.barra i.classificar{background:#b3261e}.barra i.pendente{background:#e08a00}.barra i.atencao{background:#d4b000}
+.origem{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;white-space:nowrap;margin:2px 0}
+.origem.proprio{background:#e6f0ff;color:#1f4fa3}.origem.terceiro{background:#efeff1;color:#444}
+.origem-bt{text-align:left;padding:0}
+.desc-doc{font-size:13px;font-style:italic;color:var(--muted);margin-top:2px}
+.so-sm{display:none}
+div.mini{font-size:12px}
+@media (max-width:600px){.so-sm{display:block}td.vence{min-width:78px}.v-data{font-size:14px}}
+@media (prefers-color-scheme:dark){.origem.proprio{background:#1b2c4a;color:#9cc0ff}.origem.terceiro{background:#2a2a2e;color:#ccc}
+  .v-data.classificar{color:#f3a29b}.v-data.pendente{color:#f0c27a}.v-data.atencao{color:#e8d27a}.v-data.enviado{color:#7fd8a8}}
+/* Ler PI da agência (02/12/2026) */
+small.lido,small.nao-lido{display:block;font-size:12px;margin-top:3px;font-weight:400}
+small.lido{color:var(--muted)}small.nao-lido{color:#a15c00}
+@media (prefers-color-scheme:dark){small.nao-lido{color:#f0c27a}}
+.pi-aviso{border:1px solid var(--brand);border-radius:10px;padding:10px 12px;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.pi-aviso .btn{margin:0}
+td.vence .muted{display:block;font-size:12px}
+@media (max-width:600px){.t-gaveta .tag.dup{display:none}.t-gaveta td,.t-gaveta th{padding-left:3px;padding-right:3px}.t-gaveta td.num{white-space:normal}.t-gaveta .tag{white-space:normal;text-align:center}}

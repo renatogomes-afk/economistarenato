@@ -97,6 +97,8 @@
     ],
     // Caixa de entrada (demonstração): o que chegou por e-mail; a plataforma lê o PDF e sugere o destino
     entrada: [
+      { nome: 'PI_10255_Assembleia.pdf', de: 'Ana <ana@agencia-um.exemplo>', assunto: 'Pedido de inserção 10255 - Assembleia Legislativa', origem: 'email', recebido: d(0), caminho: 'demo',
+        texto: `PEDIDO DE INSERÇÃO Nº 10255\nAgência: Agência Exemplo Um\nCliente: Assembleia Legislativa\nCampanha: Mídia Sites Campanha Exemplo\nProposta: 3120     Nº do negócio: N-4502\nNota de empenho: 2026NE000771\nPeríodo de veiculação: ${br(d(3))} a ${br(d(9))}\nFormato: Banner topo\nValor bruto: R$ 2.812,50\nDesconto padrão (20%): R$ 562,50\nValor líquido: R$ 2.250,00` },
       { nome: 'certidao_trabalhista.pdf', de: 'naoresponda@tst.exemplo', origem: 'email', recebido: d(0), caminho: 'demo',
         texto: `CERTIDÃO NEGATIVA DE DÉBITOS TRABALHISTAS\nValidade: ${br(d(180))}` },
       { nome: 'boleto_honorarios.pdf', de: 'Cobrança WG <cobranca@wg.exemplo>', assunto: 'Honorários contábeis', origem: 'email', recebido: d(0), caminho: 'demo',
