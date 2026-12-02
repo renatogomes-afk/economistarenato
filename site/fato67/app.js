@@ -436,7 +436,7 @@ Valores vigentes em {data_curta}.
   const semAcento = t => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   let buscaQ = '';
   const TELAS = [
-    ['Rotinas (início)', 'o que fazer hoje', '#rotinas'], ['Painel financeiro', 'entradas e saídas, próximos 7 dias', '#painel'],
+    ['Rotinas (início)', 'o que fazer hoje', '#rotinas'], ['Painel financeiro', 'a receber e a pagar, mês a mês', '#painel'],
     ['Envios', 'PIs e processos', '#pis'], ['Nova PI', 'cadastrar pedido de inserção', '#pis/nova'],
     ['Ler PI da agência', 'ler o pedido de inserção recebido e montar a NF', '#lerpi/novo'], ['Notas a emitir', 'pedir as NFs à contabilidade, consolidadas por PI', '#nfs'],
     ['Subir documento', 'caixa de entrada: certidão, boleto, guia, NF', '#entrada'], ['Lançar conta', 'nova conta a pagar ou a receber', '#contas/nova'],
@@ -497,24 +497,35 @@ Valores vigentes em {data_curta}.
         ${t.length ? `<ul class="alerts">${t.join('')}</ul>` : '<p class="good" style="margin:8px 0 0">Tudo em dia.</p>'}</div>
       <div class="card"><strong>Rotinas da empresa</strong><ul class="alerts">${rot.map(([q, o, st, h]) => `<li class="todo"><div><span class="muted">${q}</span><div><strong>${o}</strong></div></div>${st ? `<a href="${h}"><span class="tag ${st[0]}">${st[1]}</span></a>` : `<a class="btn" href="${h}">Abrir</a>`}</li>`).join('')}</ul></div>`;
     },
-    painel() {
-      const hoje = iso(today);
-      const pts = fluxo(30), min = pts.reduce((m, p) => p.s < m.s ? p : m, pts[0]);
-      const p7 = abertas().filter(p => p.venc <= addDays(7)).reduce((a, p) => a + p.valor, 0);
-      const r7 = D.receber.filter(r => r.venc <= addDays(7)).reduce((a, r) => a + r.valor, 0);
-      const prox = abertas().filter(p => p.venc <= addDays(7)).map(p => ({ d: p.venc, txt: p.desc, v: -p.valor }))
-        .concat(D.receber.filter(r => r.venc <= addDays(7)).map(r => ({ d: r.venc, txt: `${r.cliente}${r.ref ? ' · ' + r.ref : ''}`, v: r.valor }))).sort((a, b) => a.d.localeCompare(b.d));
-      return `<h1>Painel financeiro</h1><p class="sub">Acompanhamento de ${dt(hoje)}${real() ? ' · ' + esc(D.empresa.nome) : ''}. Para lançar, use Contas.</p>
-      <div class="grid">
-        <div class="card kpi"><div class="label">Entradas − saídas em 30 dias</div><div class="value ${pts[pts.length - 1].s < 0 ? 'bad' : 'good'}">${brl(pts[pts.length - 1].s)}</div></div>
-        <div class="card kpi"><div class="label">A pagar em 7 dias</div><div class="value bad">${brl(p7)}</div></div>
-        <div class="card kpi"><div class="label">A receber em 7 dias</div><div class="value good">${brl(r7)}</div></div>
-        <div class="card kpi"><div class="label">Pior ponto acumulado em 30 dias</div><div class="value ${min.s < 0 ? 'bad' : ''}">${brl(min.s)}</div><div class="label">em ${dt(min.day)}</div></div>
-      </div>
-      <div class="btns wrap" style="margin:12px 0"><a class="btn primary" href="#programacao">Programação de recebimentos e pagamentos</a><a class="btn" href="#recebiveis">A receber por PI</a></div>
-      <div class="card"><strong>Próximos 7 dias</strong>${prox.length ? `<table>${prox.map(x => `<tr><td>${dt(x.d)}${x.d < hoje ? '<div class="bad">atrasado</div>' : ''}</td><td>${esc(x.txt)}</td><td class="num ${x.v < 0 ? 'bad' : 'good'}">${brl(x.v)}</td></tr>`).join('')}</table>` : '<p class="muted">Nada previsto.</p>'}</div>
-      <div class="card" style="margin-top:12px"><strong>Resumo do dia</strong><p class="muted">Contas da semana, entradas menos saídas em 30 dias e certidões, pronto para o WhatsApp.</p>
-        <div class="btns"><a class="btn primary" href="https://wa.me/?text=${encodeURIComponent(textoResumo())}" target="_blank" rel="noopener">Mandar no WhatsApp</a><a class="btn" href="#resumo">Ver antes</a></div></div>`;
+    painel(sel) {
+      // Folha do mês, como no Arquivo: à esquerda o que foi lançado (pelo vencimento), à direita o que entrou ou saiu (pela data)
+      const atual = iso(today).slice(0, 7);
+      const rec = (D.recebiveis || D.receber || []), pag = pagarTodas();
+      const ds = rec.map(r => r.venc).concat(rec.map(r => r.recebido), pag.map(p => p.venc), pag.map(p => p.pago)).filter(Boolean).map(d => String(d).slice(0, 7));
+      let ini = ds.concat(atual).sort()[0], fim = ds.concat(atual).sort().pop(); const meses = [];
+      for (let m = ini; m <= fim;) { meses.unshift(m); const [y, mm] = m.split('-').map(Number); m = mm === 12 ? `${y + 1}-01` : `${y}-${String(mm + 1).padStart(2, '0')}`; }
+      const M = sel && meses.includes(sel) ? sel : atual, k = meses.indexOf(M), noMes = d => d && String(d).slice(0, 7) === M;
+      const ord = (l, f) => l.slice().sort((a, b) => String(f(a)).localeCompare(String(f(b))));
+      const soma = (l, f) => l.reduce((a, x) => a + (+f(x) || 0), 0), hoje = iso(today);
+      const linha = (d, txt, sub, v, tag) => `<li><span class="q-d">${dt(d)}</span><span class="q-t">${esc(txt)}${sub ? `<small>${esc(sub)}</small>` : ''}${tag || ''}</span><span class="q-v">${brl(v)}</span></li>`;
+      const col = (titulo, l, vazio, cls) => `<div class="q-col"><div class="q-h"><strong>${titulo}</strong><span class="${cls}">${brl(soma(l.itens, x => x.v))}</span></div>${l.itens.length ? `<ul class="q-l">${l.html}</ul>` : `<p class="muted mini">${vazio}</p>`}</div>`;
+      const rL = ord(rec.filter(r => noMes(r.venc)), r => r.venc), rR = ord(rec.filter(r => noMes(r.recebido)), r => r.recebido);
+      const pL = ord(pag.filter(p => noMes(p.venc)), p => p.venc), pP = ord(pag.filter(p => p.status === 'pago' && noMes(p.pago)), p => p.pago);
+      const lst = (l, f) => ({ itens: l.map(x => ({ v: +x.valor })), html: l.map(f).join('') });
+      const tagR = r => r.recebido ? '<span class="tag enviado">recebida</span>' : r.venc < hoje ? '<span class="tag classificar">atrasada</span>' : '';
+      const tagP = p => p.status === 'pago' ? '<span class="tag enviado">paga</span>' : p.venc < hoje ? '<span class="tag classificar">vencida</span>' : '';
+      const entrou = soma(rR, r => r.valor), saiu = soma(pP, p => p.valor);
+      return `<h1>Painel financeiro</h1><p class="sub">Uma folha por mês: o que foi lançado e o que de fato entrou ou saiu.</p>
+      <div class="card form mes-nav"><button type="button" class="btn" data-pm="${meses[k + 1] || ''}" ${meses[k + 1] ? '' : 'disabled'} aria-label="Mês anterior">‹</button>
+        <select id="pm-mes" aria-label="Mês">${meses.map(m => `<option value="${m}" ${m === M ? 'selected' : ''}>${nomeMes(m)}${m === atual ? ' (atual)' : ''}</option>`).join('')}</select>
+        <button type="button" class="btn" data-pm="${meses[k - 1] || ''}" ${meses[k - 1] ? '' : 'disabled'} aria-label="Próximo mês">›</button></div>
+      <div class="card quadro"><h2 class="etapa">Contas a receber</h2><div class="q-grid">
+        ${col('Lançadas', lst(rL, r => linha(r.venc, r.cliente, r.ref, r.valor, tagR(r))), 'Nada lançado para o mês.', '')}
+        ${col('Recebidas', lst(rR, r => linha(r.recebido, r.cliente, r.ref, r.valor)), 'Nada recebido no mês.', 'good')}</div></div>
+      <div class="card quadro"><h2 class="etapa">Contas a pagar</h2><div class="q-grid">
+        ${col('Lançadas', lst(pL, p => linha(p.venc, p.desc, p.fornecedor !== '—' ? p.fornecedor : '', p.valor, tagP(p))), 'Nada lançado para o mês.', '')}
+        ${col('Pagas', lst(pP, p => linha(p.pago, p.desc, p.fornecedor !== '—' ? p.fornecedor : '', p.valor)), 'Nada pago no mês.', 'bad')}</div></div>
+      <p class="muted" style="text-align:center">Em ${nomeMes(M)}: recebido ${brl(entrou)} − pago ${brl(saiu)} = <strong class="${entrou - saiu < 0 ? 'bad' : 'good'}">${brl(entrou - saiu)}</strong></p>`;
     },
     contas() {
       const contas = D.saldos, ext = D.extrato || [], hoje = iso(today);
@@ -590,21 +601,20 @@ Valores vigentes em {data_curta}.
         ${blocos}
         ${real() ? '<div style="margin-top:24px;text-align:center"><button class="link perigo" id="pi-excluir">Excluir esta PI</button></div>' : ''}`;
       }
+      leituraPi = null; // a tela de Envios sempre começa limpa: nada de leitura antiga
       const LP = window.LeitorPI;
       const chegaram = D.entrada.map((e, i) => ({ e, k: e.id || 'i' + i })).filter(({ e }) => !e.feito && LP && LP.ehPi([e.assunto, e.nome, e.texto, e.corpo].join(' ')));
       const todas = D.pis.map(p => ({ p, et: etapasPi(p) })), andamento = todas.filter(x => x.et.ativo >= 0).sort((a, b) => a.et.ativo - b.et.ativo || String(a.p.data).localeCompare(String(b.p.data)));
       const concluidas = todas.filter(x => x.et.ativo < 0);
-      const qtd = ETAPAS.map((_, k) => andamento.filter(x => x.et.ativo === k).length);
       const cartaoPi = ({ p, et }) => `<a class="card pilinha" href="#pis/${encodeURIComponent(p.numero)}"><div class="head" style="margin:0"><div><strong>PI ${esc(p.numero)}</strong> · ${esc(p.orgao)}<div class="muted">${esc(p.cliente)}${p.valor ? ' · ' + brl(p.valor) : ''}</div></div>${et.ativo >= 0 ? `<span class="btn${et.ativo === 1 ? ' primary' : ''}">${BOTAO_ETAPA[et.ativo]}</span>` : ''}</div>${stepper(et, true)}</a>`;
-      return `<h1>Envios</h1><p class="sub">Cada PI anda por cinco passos, um de cada vez: ler a PI, pedir a NF ao contador, receber a NF, enviar à agência e receber o pagamento.</p>
-      <div class="card fluxo-topo"><ol class="stepper">${ETAPAS.map((n, k) => `<li class="${qtd[k] ? 'ativo' : ''}"><b>${qtd[k] || '·'}</b><span>${n}</span></li>`).join('')}</ol></div>
-      <div class="card form" style="margin:12px 0"><strong>Chegou PI nova?</strong>
+      return `<h1>Envios</h1><p class="sub">Suba a PI que a agência mandou. A plataforma lê, você completa o que faltar e segue os passos.</p>
+      <div class="card form passo ativo" style="margin:12px 0"><h2 class="etapa"><span>1</span> Incluir uma PI nova</h2>
+        <ol class="stepper fluxo-topo">${ETAPAS.map((n, k) => `<li class="${k === 0 ? 'ativo' : ''}"><b>${k + 1}</b><span>${n}</span></li>`).join('')}</ol>
         <div class="btns wrap"><label class="btn up primary">Subir o PDF da PI<input type="file" id="lp-file" accept="application/pdf" hidden></label></div>
         ${chegaram.length ? `<p class="mini"><strong>Chegaram por e-mail (${chegaram.length})</strong></p><ul class="alerts">${chegaram.map(({ e, k }) => `<li class="todo"><div>${esc(e.nome)}<div class="muted">${e.de ? 'de ' + esc(e.de) : ''}</div></div><a class="btn primary" href="#lerpi/${esc(k)}">Ler</a></li>`).join('')}</ul>` : ''}
         <p class="muted" style="margin-bottom:0">Veio escrita no e-mail? <a href="#lerpi/novo">Colar o texto</a> · <a href="#pis/nova">Cadastrar à mão</a></p></div>
-      <h2 class="etapa">Em andamento <small class="muted">(${andamento.length})</small></h2>
-      ${andamento.length ? andamento.map(cartaoPi).join('') : '<p class="muted">Nenhuma PI em andamento.</p>'}
-      ${nfsParaPedir().length > 1 ? `<p><a class="btn" href="#nfs">Pedir as ${nfsParaPedir().length} NFs prontas num e-mail só</a></p>` : ''}
+      ${andamento.length ? `<details style="margin-top:12px"><summary><strong>Em andamento (${andamento.length})</strong> <span class="muted">PIs já incluídas que ainda não terminaram</span></summary>${andamento.map(cartaoPi).join('')}
+        ${nfsParaPedir().length > 1 ? `<p><a class="btn" href="#nfs">Pedir as ${nfsParaPedir().length} NFs prontas num e-mail só</a></p>` : ''}</details>` : ''}
       ${concluidas.length ? `<details style="margin-top:12px"><summary><strong>Concluídas (${concluidas.length})</strong></summary>${concluidas.map(cartaoPi).join('')}</details>` : ''}`;
     },
     // ---- PI da agência: ler, conferir e consolidar os dados da NF ----
@@ -1342,6 +1352,9 @@ Valores vigentes em {data_curta}.
         });
       });
     }
+    const pmMes = document.getElementById('pm-mes');
+    if (pmMes) pmMes.addEventListener('change', () => { location.hash = 'painel/' + pmMes.value; });
+    document.querySelectorAll('button[data-pm]').forEach(b => b.addEventListener('click', () => { if (b.dataset.pm) location.hash = 'painel/' + b.dataset.pm; }));
     const hc = document.getElementById('hc-mes');
     if (hc) hc.addEventListener('change', () => { mesContas = hc.value; render(); });
     // A receber por PI: mês e datas
