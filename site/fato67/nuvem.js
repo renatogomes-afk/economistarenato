@@ -73,7 +73,7 @@
           proposta: p.proposta, projeto: p.projeto, negocio: p.negocio, campanha: p.campanha, outros: p.outros_numeros || [], periodos: p.periodos || [],
           valor: p.valor == null ? null : +p.valor, nf_status: nf ? 'emitida' : p.nf_status, nf_solicitada: p.nf_solicitada_em, nf_numero: p.nf_numero, nf_obs: p.nf_obs || '', envio: p.envio };
       }),
-      pagar: pagar.map(p => ({ id: p.id, desc: p.descricao, fornecedor: p.fornecedor || '—', categoria: p.categoria || 'A classificar', venc: p.vencimento, valor: +p.valor, origem: p.origem || 'Manual', status: p.pago_em ? 'pago' : 'pendente' })),
+      pagar: pagar.map(p => ({ id: p.id, desc: p.descricao, fornecedor: p.fornecedor || '—', categoria: p.categoria || 'A classificar', venc: p.vencimento, valor: +p.valor, origem: p.origem || 'Manual', status: p.pago_em ? 'pago' : 'pendente', pago: p.pago_em })),
       receber: receber.filter(r => !r.recebido_em).map(r => ({ id: r.id, cliente: r.cliente, ref: r.referencia || '', venc: r.vencimento, valor: +r.valor, pi_id: r.pi_id })),
       // Todos os recebíveis (abertos e recebidos), para as datas por PI
       recebiveis: receber.map(r => ({ id: r.id, cliente: r.cliente, ref: r.referencia || '', venc: r.vencimento, valor: +r.valor, pi_id: r.pi_id, recebido: r.recebido_em })),

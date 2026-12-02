@@ -135,9 +135,9 @@
     return `Pedido de emissão de NF (${l.length} nota${l.length > 1 ? 's' : ''}) · ${e.razao_social || e.nome || ''}\n\n` + l.map((p, i) => `${i + 1}) PI ${p.numero} · ${p.orgao}${p.cliente && p.cliente !== '—' ? ' · agência ' + p.cliente : ''}\n${NFx.ficha(p, orgaoDe(p.orgao), agenciaDe(p.cliente), e)}${p.nf_obs ? `\nOBSERVAÇÃO: ${p.nf_obs}` : ''}`).join('\n\n------------------------------\n\n')
       + '\n\nDepois de emitir, por favor responda com o número e o PDF de cada nota.'; };
 
-  // ---- fluxo de caixa (conta PJ) ----
+  // ---- fluxo de caixa: acumulado de entradas menos saídas a partir de hoje (sem saldo bancário) ----
   function fluxo(dias) {
-    const pts = []; let s = pjF();
+    const pts = []; let s = 0;
     for (let i = 0; i <= dias; i++) {
       const day = addDays(i);
       // contas vencidas e não pagas entram no primeiro dia
@@ -214,16 +214,19 @@
   }
 
   const fmt = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  // Saldo do dia: C6 PJ já preenchido com o último valor (corrige só se mudou); contas PF opcionais
-  function cartaoSaldo(noInicio) {
-    const hoje = iso(today), pj = D.saldos.filter(s => s.tipo === 'PJ'), pf = D.saldos.filter(s => s.tipo !== 'PJ');
-    const campo = (s, pre) => `<label>${esc(s.conta)} <span class="muted">${s.data ? `· ${s.data === hoje ? 'hoje' : 'último em ' + dt(s.data)}: ${brl(s.saldo)}` : ''}</span>
-      <input inputmode="decimal" data-saldo="${esc(s.id || s.conta)}" ${pre && s.data ? `value="${fmt(s.saldo)}"` : ''} placeholder="${s.data ? fmt(s.saldo) : 'ex.: 12.345,67'}"></label>`;
-    return `<div class="card form destaque" style="margin-bottom:12px"><strong>Saldo de hoje</strong>
-      <p class="muted">${noInicio ? 'Abra o app do C6, confira o saldo PJ e corrija se mudou.' : 'Abra o app do banco, veja o saldo e digite aqui.'}</p>
-      ${pj.map(s => campo(s, true)).join('')}
-      ${pf.length ? `<details${noInicio ? '' : ' open'}><summary>Contas PF (opcional)</summary>${pf.map(s => campo(s, false)).join('')}</details>` : ''}
-      <div class="btns"><button class="primary" id="saldo-ok" ${real() ? '' : 'disabled title="Demonstração"'}>Guardar</button>${noInicio ? '<a class="btn" href="#contas">Importar extrato</a>' : ''}</div></div>`;
+  // Contas pagas e recebidas, por mês do pagamento
+  let mesContas = null;
+  function historicoContas() {
+    const atual = iso(today).slice(0, 7), M = mesContas || atual;
+    const pagas = pagarTodas().filter(p => p.status === 'pago').map(p => ({ d: p.pago || p.venc, txt: p.desc, sub: p.categoria, v: -p.valor }));
+    const receb = (D.recebiveis || []).filter(r => r.recebido).map(r => ({ d: r.recebido, txt: r.cliente, sub: r.ref, v: r.valor }));
+    const todos = pagas.concat(receb).filter(x => x.d);
+    const meses = [...new Set(todos.map(x => x.d.slice(0, 7)).concat([atual]))].sort().reverse();
+    const doMes = todos.filter(x => x.d.slice(0, 7) === M).sort((a, b) => a.d.localeCompare(b.d));
+    const e = doMes.filter(x => x.v > 0).reduce((a, x) => a + x.v, 0), sai = doMes.filter(x => x.v < 0).reduce((a, x) => a - x.v, 0);
+    return `<h2 class="etapa">Pagas e recebidas</h2><div class="card form"><label>Mês<select id="hc-mes">${meses.map(m => `<option value="${m}" ${m === M ? 'selected' : ''}>${nomeMes(m)}</option>`).join('')}</select></label>
+      <p class="muted">Recebido ${brl(e)} · pago ${brl(sai)} · resultado <strong class="${e - sai < 0 ? 'bad' : 'good'}">${brl(e - sai)}</strong></p>
+      ${doMes.length ? `<table>${doMes.map(x => `<tr><td>${dt(x.d)}</td><td>${esc(x.txt)}${x.sub ? `<div class="muted">${esc(x.sub)}</div>` : ''}</td><td class="num ${x.v < 0 ? 'bad' : 'good'}">${x.v < 0 ? 'pago ' : 'recebido '}${brl(Math.abs(x.v))}</td></tr>`).join('')}</table>` : `<p class="muted">Nada pago ou recebido em ${nomeMes(M)}.</p>`}</div>`;
   }
   // Próxima ação da PI, para o topo da tela e para a lista do dia
   function proximo(pi) {
@@ -245,16 +248,13 @@
     const alertas = D.certidoes.filter(c => c.validade && diasAte(c.validade) <= 15);
     return `*${real() ? D.empresa.nome : 'FATO67'} · Resumo de ${dt(iso(today))}*
 
-Saldo PJ: ${brl(pjF())}
-Contas PF: ${brl(pfF())}
-
 *A pagar nos próximos 7 dias*
 ${p7.map(p => `• ${dt(p.venc)} ${p.desc}: ${brl(p.valor)}`).join('\n') || '• nada previsto'}
 
 *A receber nos próximos 7 dias*
 ${r7.map(r => `• ${dt(r.venc)} ${r.ref || r.cliente}: ${brl(r.valor)}`).join('\n') || '• nada previsto'}
 
-Menor saldo PJ em 30 dias: ${brl(min.s)} em ${dt(min.day)}
+Entradas menos saídas em 30 dias: ${brl(pts[pts.length - 1].s)} (pior ponto: ${brl(min.s)} em ${dt(min.day)})
 
 *Certidões*
 ${alertas.map(c => `• ${c.nome}: ${situacao(c.nome).txt}`).join('\n') || '• todas em dia'}
@@ -430,11 +430,11 @@ Valores vigentes em {data_curta}.
   const semAcento = t => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   let buscaQ = '';
   const TELAS = [
-    ['Rotinas (início)', 'o que fazer hoje', '#rotinas'], ['Painel financeiro', 'saldo, fluxo de caixa, próximos 7 dias', '#painel'],
+    ['Rotinas (início)', 'o que fazer hoje', '#rotinas'], ['Painel financeiro', 'fluxo de caixa, próximos 7 dias', '#painel'],
     ['Envios', 'PIs e processos', '#pis'], ['Nova PI', 'cadastrar pedido de inserção', '#pis/nova'],
     ['Ler PI da agência', 'ler o pedido de inserção recebido e montar a NF', '#lerpi/novo'], ['Notas a emitir', 'pedir as NFs à contabilidade, consolidadas por PI', '#nfs'],
     ['Subir documento', 'caixa de entrada: certidão, boleto, guia, NF', '#entrada'], ['Lançar conta', 'nova conta a pagar ou a receber', '#contas/nova'],
-    ['Contas', 'a pagar, a receber, conciliar extrato', '#contas'], ['A receber por PI', 'datas: PI recebida, veiculação e pagamento, por mês', '#recebiveis'], ['Programação financeira', 'recebimentos e pagamentos futuros, mês a mês', '#programacao'], ['Arquivo', 'documentos por mês, gavetas', '#arquivo'],
+    ['Contas', 'a pagar e a receber', '#contas'], ['A receber por PI', 'datas: PI recebida, veiculação e pagamento, por mês', '#recebiveis'], ['Programação financeira', 'recebimentos e pagamentos futuros, mês a mês', '#programacao'], ['Arquivo', 'documentos por mês, gavetas', '#arquivo'],
     ['Renovação de certidões', 'onde emitir, o que vence', '#certidoes'], ['Documentos com timbrado', 'declarações, tabela de preços', '#modelos'],
     ['Resumo do dia', 'mensagem para o WhatsApp', '#resumo'], ['Cadastros', 'clientes, agências, e-mails, empresa', '#cadastros']];
   function resultados(q) {
@@ -498,18 +498,17 @@ Valores vigentes em {data_curta}.
       const r7 = D.receber.filter(r => r.venc <= addDays(7)).reduce((a, r) => a + r.valor, 0);
       const prox = abertas().filter(p => p.venc <= addDays(7)).map(p => ({ d: p.venc, txt: p.desc, v: -p.valor }))
         .concat(D.receber.filter(r => r.venc <= addDays(7)).map(r => ({ d: r.venc, txt: `${r.cliente}${r.ref ? ' · ' + r.ref : ''}`, v: r.valor }))).sort((a, b) => a.d.localeCompare(b.d));
-      return `<h1>Painel financeiro</h1><p class="sub">Acompanhamento de ${dt(hoje)}${real() ? ' · ' + esc(D.empresa.nome) : ''}. Para lançar e conciliar, use Contas.</p>
+      return `<h1>Painel financeiro</h1><p class="sub">Acompanhamento de ${dt(hoje)}${real() ? ' · ' + esc(D.empresa.nome) : ''}. Para lançar, use Contas.</p>
       <div class="grid">
-        <div class="card kpi"><div class="label">Saldo PJ</div><div class="value">${brl(pjF())}</div></div>
+        <div class="card kpi"><div class="label">Entradas − saídas em 30 dias</div><div class="value ${pts[pts.length - 1].s < 0 ? 'bad' : 'good'}">${brl(pts[pts.length - 1].s)}</div></div>
         <div class="card kpi"><div class="label">A pagar em 7 dias</div><div class="value bad">${brl(p7)}</div></div>
         <div class="card kpi"><div class="label">A receber em 7 dias</div><div class="value good">${brl(r7)}</div></div>
-        <div class="card kpi"><div class="label">Menor saldo em 30 dias</div><div class="value ${min.s < 0 ? 'bad' : ''}">${brl(min.s)}</div><div class="label">em ${dt(min.day)}</div></div>
+        <div class="card kpi"><div class="label">Pior ponto acumulado em 30 dias</div><div class="value ${min.s < 0 ? 'bad' : ''}">${brl(min.s)}</div><div class="label">em ${dt(min.day)}</div></div>
       </div>
       <div class="btns wrap" style="margin:12px 0"><a class="btn primary" href="#programacao">Programação de recebimentos e pagamentos</a><a class="btn" href="#recebiveis">A receber por PI</a></div>
-      <div class="card chart"><strong>Fluxo de caixa PJ, 30 dias</strong><p class="muted" style="margin:4px 0 8px">Saldo de hoje menos contas a pagar, mais recebimentos previstos.</p>${chart(pts)}</div>
+      <div class="card chart"><strong>Fluxo de caixa, 30 dias</strong><p class="muted" style="margin:4px 0 8px">Acumulado a partir de hoje: recebimentos previstos menos contas a pagar (sem saldo bancário).</p>${chart(pts)}</div>
       <div class="card" style="margin-top:12px"><strong>Próximos 7 dias</strong>${prox.length ? `<table>${prox.map(x => `<tr><td>${dt(x.d)}${x.d < hoje ? '<div class="bad">atrasado</div>' : ''}</td><td>${esc(x.txt)}</td><td class="num ${x.v < 0 ? 'bad' : 'good'}">${brl(x.v)}</td></tr>`).join('')}</table>` : '<p class="muted">Nada previsto.</p>'}</div>
-      <div class="card" style="margin-top:12px"><strong>Saldos por conta</strong><table>${D.saldos.map(s => `<tr><td>${esc(s.conta)}${s.data ? `<div class="muted">em ${dt(s.data)}</div>` : real() ? '<div class="muted">saldo ainda não informado</div>' : ''}</td><td class="num">${brl(s.saldo)}</td></tr>`).join('')}<tr><td><strong>Total PF</strong></td><td class="num"><strong>${brl(pfF())}</strong></td></tr></table></div>
-      <div class="card" style="margin-top:12px"><strong>Resumo do dia</strong><p class="muted">Saldos, contas da semana, menor saldo do mês e certidões, pronto para o WhatsApp.</p>
+      <div class="card" style="margin-top:12px"><strong>Resumo do dia</strong><p class="muted">Contas da semana, entradas menos saídas em 30 dias e certidões, pronto para o WhatsApp.</p>
         <div class="btns"><a class="btn primary" href="https://wa.me/?text=${encodeURIComponent(textoResumo())}" target="_blank" rel="noopener">Mandar no WhatsApp</a><a class="btn" href="#resumo">Ver antes</a></div></div>`;
     },
     contas() {
@@ -540,7 +539,7 @@ Valores vigentes em {data_curta}.
       <h2 class="etapa">Em aberto</h2>
       <div class="card" style="margin-bottom:12px"><strong>A pagar</strong>${rows ? `<table><thead><tr><th>Venc.</th><th>Conta</th><th class="num">Valor</th></tr></thead><tbody>${rows}</tbody></table>` : '<p class="muted">Nenhuma conta em aberto.</p>'}</div>
       <div class="card" style="margin-bottom:12px"><div class="head" style="margin:0"><strong>A receber</strong><a class="btn" href="#recebiveis">Datas por PI</a></div>${recRows ? `<table><tbody>${recRows}</tbody></table>` : '<p class="muted">Nada previsto.</p>'}</div>
-`;
+      ${historicoContas()}`;
     },
     pis(sel) {
       if (sel === 'nova') return views.novaPi();
@@ -713,7 +712,7 @@ Valores vigentes em {data_curta}.
         <div class="card kpi"><div class="label">Falta receber</div><div class="value ${doMes.length - pagas.length ? 'bad' : ''}">${brl(soma(doMes) - soma(pagas))}</div></div></div>
       <div style="margin-top:12px">${doMes.length ? doMes.map(cartao).join('') : `<p class="muted">${abertas ? 'Nenhuma PI esperando pagamento.' : `Nenhuma PI recebida em ${nomeMes(M)}.`}</p>`}</div>`;
     },
-    // ---- Programação: recebimentos e pagamentos futuros, mês a mês, com o saldo projetado ----
+    // ---- Programação: recebimentos e pagamentos futuros, mês a mês (entradas − saídas, sem saldo bancário) ----
     programacao() {
       const hoje = iso(today), mesAtual = hoje.slice(0, 7), dd = s => `${dt(s)}/${String(s).slice(2, 4)}`;
       // Entradas: recebíveis em aberto (com a PI, quando houver) e PIs com valor ainda sem recebível lançado
@@ -723,21 +722,20 @@ Valores vigentes em {data_curta}.
       const pags = abertas().map(p => ({ d: p.venc, v: +p.valor, txt: p.desc, sub: p.categoria || '', h: '#contas' }));
       const meses = [...new Set(recs.concat(pags).map(x => (x.d < hoje ? mesAtual : x.d.slice(0, 7))))].sort();
       if (!meses.includes(mesAtual)) meses.unshift(mesAtual);
-      let saldo = pjF();
+      let saldo = 0;
       const linha = (x, sinal) => `<li class="todo"><div><strong>${dd(x.d)}</strong>${x.d < hoje ? ' <span class="tag classificar">atrasado</span>' : ''} · <a href="${x.h}">${esc(x.txt)}</a>${x.sub ? `<div class="muted">${esc(x.sub)}</div>` : ''}</div><span class="${sinal > 0 ? 'good' : 'bad'}">${sinal > 0 ? '+' : '−'} ${brl(x.v)}</span></li>`;
       const blocos = meses.map(m => { const no = x => (x.d < hoje ? mesAtual : x.d.slice(0, 7)) === m;
         const e = recs.filter(no).sort((a, b) => a.d.localeCompare(b.d)), s = pags.filter(no).sort((a, b) => a.d.localeCompare(b.d));
         const te = e.reduce((a, x) => a + x.v, 0), ts = s.reduce((a, x) => a + x.v, 0), ini = saldo; saldo += te - ts;
-        return `<details class="card" style="margin-bottom:10px"${m === mesAtual ? ' open' : ''}><summary><strong>${nomeMes(m)}</strong> <span class="good">+${brl(te)}</span> <span class="bad">−${brl(ts)}</span> <span class="muted">· saldo no fim: </span><strong class="${saldo < 0 ? 'bad' : ''}">${brl(saldo)}</strong></summary>
-          <p class="muted" style="margin:6px 0">Começa com ${brl(ini)}${m === mesAtual ? ' (saldo PJ informado hoje)' : ''}.</p>
+        return `<details class="card" style="margin-bottom:10px"${m === mesAtual ? ' open' : ''}><summary><strong>${nomeMes(m)}</strong> <span class="good">+${brl(te)}</span> <span class="bad">−${brl(ts)}</span> <span class="muted">· resultado do mês: </span><strong class="${te - ts < 0 ? 'bad' : 'good'}">${brl(te - ts)}</strong></summary>
+          <p class="muted" style="margin:6px 0">Acumulado desde hoje até o fim de ${nomeMes(m)}: <strong class="${saldo < 0 ? 'bad' : ''}">${brl(saldo)}</strong>.</p>
           <p class="mini"><strong>Recebimentos (${e.length})</strong></p>${e.length ? `<ul class="alerts">${e.map(x => linha(x, 1)).join('')}</ul>` : '<p class="muted">Nenhum previsto.</p>'}
           <p class="mini"><strong>Pagamentos (${s.length})</strong></p>${s.length ? `<ul class="alerts">${s.map(x => linha(x, -1)).join('')}</ul>` : '<p class="muted">Nenhum previsto.</p>'}</details>`; }).join('');
       const totE = recs.reduce((a, x) => a + x.v, 0), totS = pags.reduce((a, x) => a + x.v, 0);
-      return `${voltar('painel')}<h1>Programação financeira</h1><p class="sub">O que vai entrar e o que vai sair, mês a mês, e o saldo que sobra no fim de cada mês. Atrasados entram no mês atual.</p>
-      <div class="grid"><div class="card kpi"><div class="label">Saldo PJ hoje</div><div class="value">${brl(pjF())}</div></div>
-        <div class="card kpi"><div class="label">A receber (todos os meses)</div><div class="value good">${brl(totE)}</div></div>
+      return `${voltar('painel')}<h1>Programação financeira</h1><p class="sub">O que vai entrar e o que vai sair, mês a mês, e o resultado (entradas menos saídas). Atrasados entram no mês atual.</p>
+      <div class="grid">        <div class="card kpi"><div class="label">A receber (todos os meses)</div><div class="value good">${brl(totE)}</div></div>
         <div class="card kpi"><div class="label">A pagar (todos os meses)</div><div class="value bad">${brl(totS)}</div></div>
-        <div class="card kpi"><div class="label">Saldo no fim de ${nomeMes(meses[meses.length - 1])}</div><div class="value ${saldo < 0 ? 'bad' : ''}">${brl(saldo)}</div></div></div>
+        <div class="card kpi"><div class="label">Entradas − saídas até ${nomeMes(meses[meses.length - 1])}</div><div class="value ${saldo < 0 ? 'bad' : ''}">${brl(saldo)}</div></div></div>
       <div style="margin-top:12px">${blocos}</div>
       ${semData.length ? `<div class="card"><strong>PIs sem previsão de recebimento (${semData.length})</strong><p class="muted">Têm valor, mas ainda não têm data prevista de pagamento: não entram na conta acima. Informe a data em <a href="#recebiveis/abertas">A receber por PI</a>.</p>
         <ul class="alerts">${semData.map(p => `<li class="todo"><div><a href="#pis/${encodeURIComponent(p.numero)}">PI ${esc(p.numero)} · ${esc(p.orgao)}</a><div class="muted">${esc(p.cliente)}</div></div><span>${brl(+p.valor)}</span></li>`).join('')}</ul></div>` : ''}
@@ -1262,31 +1260,6 @@ Valores vigentes em {data_curta}.
       if (!desc || !venc || !(valor > 0)) { avisar('Preencha os campos, o vencimento e o valor.', 'bad'); return; }
       acao(() => g('nc-tipo') === 'receber' ? N.acoes.novoReceber({ cliente: desc, ref: g('nc-ref'), venc, valor }) : N.acoes.novaConta({ desc: g('nc-ref') ? `${desc} (${g('nc-ref')})` : desc, venc, valor, categoria: 'A classificar' }), 'Guardado.');
     });
-    // Bancos: saldo digitado e extrato
-    const so = document.getElementById('saldo-ok');
-    if (so) so.addEventListener('click', () => {
-      const itens = [...document.querySelectorAll('input[data-saldo]')].filter(i => i.value.trim()).map(i => ({ conta: i.dataset.saldo, valor: valorBR(i.value) }));
-      if (!itens.length) { avisar('Digite ao menos um saldo.', 'bad'); return; }
-      if (itens.some(i => isNaN(i.valor))) { avisar('Algum valor não está num formato válido (ex.: 12.345,67).', 'bad'); return; }
-      acao(async () => { for (const i of itens) await N.acoes.saldo(i.conta, i.valor); }, 'Saldos guardados.');
-    });
-    const ef = document.getElementById('ex-file');
-    if (ef) ef.addEventListener('change', async () => {
-      const f = ef.files[0]; if (!f) return;
-      const buf = await f.arrayBuffer();
-      let txt = new TextDecoder('utf-8').decode(buf);
-      if (txt.includes('�')) txt = new TextDecoder('windows-1252').decode(buf); // OFX de banco costuma vir em Latin-1
-      const r = window.Extrato.lerExtrato(f.name, txt), out = document.getElementById('ex-out');
-      if (r.erro) { out.innerHTML = `<p class="bad">${esc(r.erro)}</p>`; return; }
-      const ent = r.lancamentos.filter(l => l.valor > 0).reduce((a, l) => a + l.valor, 0), sai = r.lancamentos.filter(l => l.valor < 0).reduce((a, l) => a + l.valor, 0);
-      const datas = r.lancamentos.map(l => l.data).sort();
-      out.innerHTML = `<p><strong>${r.lancamentos.length} lançamentos</strong> de ${dt(datas[0])} a ${dt(datas[datas.length - 1])}: entradas ${brl(ent)}, saídas ${brl(sai)}.${r.saldo ? ` Saldo no arquivo: ${brl(r.saldo.valor)} em ${dt(r.saldo.data)}.` : ''}</p>
-        <table>${r.lancamentos.slice(0, 5).map(l => `<tr><td>${dt(l.data)}</td><td>${esc(l.descricao)}</td><td class="num">${brl(l.valor)}</td></tr>`).join('')}</table>
-        <div class="btns"><button class="primary" id="ex-ok" ${real() ? '' : 'disabled'}>Importar para ${esc(document.getElementById('ex-conta').selectedOptions[0].text)}</button></div>`;
-      const ok = document.getElementById('ex-ok');
-      if (ok) ok.onclick = () => { const conta = document.getElementById('ex-conta').value; let n = 0;
-        acao(async () => { n = await N.acoes.importarExtrato(conta, r); }).then(() => avisar(`${n} lançamentos novos importados${r.lancamentos.length - n ? `, ${r.lancamentos.length - n} já estavam lá` : ''}.`)); };
-    });
     const z = document.getElementById('dl-zip'), pd = document.getElementById('dl-pdf');
     if (z) z.addEventListener('click', () => { z.disabled = true; baixarZip(piAtual()).catch(e => avisar('Erro ao montar o ZIP: ' + e.message, 'bad')).finally(() => { z.disabled = false; }); });
     if (pd) pd.addEventListener('click', () => imprimir(piAtual()));
@@ -1353,6 +1326,8 @@ Valores vigentes em {data_curta}.
         });
       });
     }
+    const hc = document.getElementById('hc-mes');
+    if (hc) hc.addEventListener('change', () => { mesContas = hc.value; render(); });
     // A receber por PI: mês e datas
     const rpMes = document.getElementById('rp-mes');
     if (rpMes) rpMes.addEventListener('change', () => { location.hash = 'recebiveis/' + rpMes.value; });
@@ -1412,8 +1387,6 @@ Valores vigentes em {data_curta}.
     // Atalhos que abrem um pedaço da tela de Contas
     const ir = (id, foco) => { const el = document.getElementById(id); if (!el) return; if (el.tagName === 'DETAILS') el.open = true; el.scrollIntoView({ block: 'start' }); const f = foco && document.getElementById(foco); if (f) f.focus({ preventScroll: true }); };
     if (r === 'contas' && sel === 'nova') ir('nc-card', 'nc-desc');
-    if (r === 'contas' && sel === 'extrato') ir('ex-card');
-    if (r === 'contas' && sel === 'saldo') { const c = document.querySelector('input[data-saldo]'); if (c) { c.closest('.card').scrollIntoView({ block: 'start' }); c.focus({ preventScroll: true }); } }
     if (r === 'busca' && !matchMedia('(pointer:coarse)').matches) document.getElementById('q').focus();
   }
   // Voltar: se a tela anterior é a de onde veio, usa o voltar do navegador (o botão do Android continua coerente)
