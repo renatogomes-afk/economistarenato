@@ -136,7 +136,7 @@ p.mini{margin:4px 0 6px}
 #empresa:not([hidden])~.lupa{margin-left:8px}
 nav a{position:relative}
 .badge{display:inline-block;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:#e53935;color:#fff;font:700 11px/18px Roboto,sans-serif;text-align:center;vertical-align:1px}
-.atalhos{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px}
+.atalhos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 .atalhos a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:76px;padding:10px 6px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;text-align:center;line-height:1.2}
 .atalhos a span{font-size:22px;line-height:1;color:var(--good)}
 .atalhos a:active{background:var(--tint)}
@@ -146,7 +146,7 @@ nav a{position:relative}
 ul.busca li{padding:0}ul.busca a{display:block;padding:10px 0;color:var(--ink);text-decoration:none}
 #q{font-size:17px;margin:0 0 4px}
 @media (max-width:700px){
-  .atalhos{grid-template-columns:repeat(3,1fr)}
+  .atalhos{grid-template-columns:repeat(2,1fr)}
   .badge{position:absolute;top:0;left:calc(50% + 4px);margin:0}
   .volta{margin:-16px -12px 8px;padding:6px 12px}
   .lupa{margin-left:auto}
