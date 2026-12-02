@@ -89,7 +89,10 @@
     const pdf = await lib.getDocument({ data: buf }).promise; let out = '';
     for (let i = 1; i <= Math.min(pdf.numPages, 5); i++) {
       const pg = await pdf.getPage(i), c = await pg.getTextContent();
-      out += c.items.map(x => x.str + (x.hasEOL ? '\n' : ' ')).join('') + '\n';
+      const txt = c.items.map(x => x.str + (x.hasEOL ? '\n' : ' ')).join('');
+      out += txt + '\n';
+      // PI com grade de veiculação (calendário): as datas só existem pela posição na página
+      if (raiz.LeitorPI) { try { const per = raiz.LeitorPI.gradeVeiculacao(c.items.map(x => ({ str: x.str, x: x.transform[4], y: x.transform[5] })), txt); if (per) out += raiz.LeitorPI.linhaGrade(per) + '\n'; } catch (e) { /* sem grade */ } }
     }
     return out.slice(0, 20000);
   }

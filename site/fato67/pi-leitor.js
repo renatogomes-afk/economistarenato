@@ -103,7 +103,8 @@
 
   // Padrões fora de "rótulo: valor" (títulos, assunto do e-mail, frases)
   const LIVRES = [
-    ['numero', /(?:pedido\s+de\s+inser[cç][aã]o|\bp\.?\s?i\.?)\s*(?:n[º°o.]*|numero|nr\.?)?\s*[:#-]?\s*(\d[\d./-]{1,})/i],
+    // "Pedido de Inserção Nº PMCG2762/2026 - 002": prefixo de letras e sufixo " - 002" fazem parte do número
+    ['numero', /(?:pedido\s+de\s+inser[cç][aã]o|\bp\.?\s?i\.?)\s*(?:n[º°o.]*|numero|nr\.?)?\s*[:#-]?\s*([A-Za-z]{0,6}\d[\w./]*(?:\s?-\s?\d{1,4}(?![\d/.,]))?)/i],
     ['numero', /autoriza[cç][aã]o\s+de\s+(?:veicula[cç][aã]o|inser[cç][aã]o|publica[cç][aã]o)\s*(?:\(?av\)?)?\s*(?:n[º°o.]*|numero)?\s*[:#-]?\s*([A-Z]{0,3}[\d][\d./-]*)/i],
     ['numero', /\b(?:AV|OV)\s*(?:n[º°o.]*)?\s*[:#-]?\s*(\d[\d./-]{1,})/],
     ['proposta', /\bproposta\s*(?:comercial)?\s*(?:n[º°o.]*|numero)?\s*[:-]?\s*(#?[A-Za-z]{0,4}\d[\w./-]*)/i],
@@ -134,6 +135,8 @@
   }
   function acharAgencia(agencias, de, texto, rotulo) {
     const em = emailDe(de), dom = em && !LIVRES_EMAIL.test(em) ? dominio(em) : '', cs = cnpjs(texto);
+    // E-mails escritos na própria PI (ex.: "encaminhar os prints para midia@agencia..."): o domínio aponta a agência
+    const domsTexto = [...new Set((String(texto).match(/[\w.+-]+@[\w.-]+\.\w+/g) || []).map(x => dominio(x.toLowerCase())).filter(d => d && !LIVRES_EMAIL.test('@' + d)))];
     let melhor = null;
     (agencias || []).forEach(a => {
       const emails = [a.padrao, a.email].concat((a.atendentes || []).map(x => x.email)).filter(Boolean).map(x => String(x).toLowerCase());
@@ -142,6 +145,7 @@
       else if (dom && emails.some(x => dominio(x) === dom)) { p = 8; por = `domínio do remetente (${dom})`; }
       if (a.cnpj && cs.includes(digitos(a.cnpj)) && p < 9) { p = 9; por = 'CNPJ da agência no documento'; }
       if (rotulo && nomeCasa(a.nome, rotulo) && p < 7) { p = 7; por = `"Agência: ${rotulo}"`; }
+      const dt = emails.map(dominio).find(d => domsTexto.includes(d)); if (dt && p < 6) { p = 6; por = `e-mail @${dt} escrito na PI`; }
       if (!p && nomeCasa(a.nome, texto)) { p = 5; por = `nome "${a.nome}" no documento`; }
       if (p && (!melhor || p > melhor.p)) melhor = { nome: a.nome, p, por };
     });
@@ -200,12 +204,26 @@
     });
     // Padrões livres (títulos, assunto, frases corridas)
     LIVRES.forEach(([campo, re]) => { const m = texto.match(re); if (!m) return;
-      const v = campo === 'numero' || campo.startsWith('outros') ? refDe(m[1]) : m[1]; if (!v) return;
+      const v = campo === 'numero' ? m[1].trim().replace(/\s*-\s*/g, ' - ') : campo.startsWith('outros') ? refDe(m[1]) : m[1]; if (!v) return;
       if (campo.startsWith('outros:')) outro(campo.slice(7), v, m[0].trim()); else pre(campo, v.replace(/[./-]+$/, ''), m[0].trim()); });
     // Valores sem dois-pontos: "Total Bruto 1.500,00", "Comissão 20% R$ 300,00"
     [...texto.matchAll(/((?:valor|total|desconto|comiss[aã]o|investimento|l[ií]quido|bruto)[^\n\d:]{0,30}?(?:\d{1,2}\s*%[^\n\d]{0,10})?)\s*[:=]?\s*(?:R\$\s*)?(\d{1,3}(?:\.\d{3})+,\d{2}|\d+,\d{2})(?!\d)/gi)].forEach(m => {
       const campo = campoDoRotulo(m[1].replace(/\d{1,2}\s*%.*/, '').trim()); if (!['bruto', 'liquido', 'desconto'].includes(campo) || moedas.some(x => x.campo === campo)) return;
       moedas.push({ campo, v: valorBR(m[2]), fonte: m[0].trim() }); });
+    // Tabela de valores com os rótulos numa linha e os números na de baixo, na mesma ordem
+    // ("Total Negociado  T.INS  Desconto Padrão de Agência  Total Faturado" / "12.500,00  5  2.500,00  10.000,00")
+    const CABEC = [['bruto', /total negociado|valor negociado|valor bruto|total bruto/g], ['qtd', /\bt\.?\s?ins\b|n[o°º]? de insercoes/g],
+      ['desconto', /desconto padrao(?: de agencia)?|comissao(?: da agencia)?|valor do desconto/g], ['liquido', /total faturado|valor faturado|valor liquido|total liquido|a faturar/g]];
+    const lins = texto.split(/\r?\n/);
+    lins.forEach((l, i) => { const ls = sem(l), achados = [];
+      CABEC.forEach(([c, re]) => { re.lastIndex = 0; let m; while ((m = re.exec(ls))) achados.push({ c, i: m.index, t: m[0] }); });
+      achados.sort((a, b) => a.i - b.i); if (achados.filter(a => a.c !== 'qtd').length < 2 || !lins[i + 1]) return;
+      const nums = lins[i + 1].match(/\d{1,3}(?:\.\d{3})+,\d{2}|\d+,\d{2}|\b\d+\b/g) || []; if (nums.length !== achados.length) return;
+      achados.forEach((a, j) => { if (a.c === 'qtd' || !/,\d{2}$/.test(nums[j])) return; const old = moedas.findIndex(x => x.campo === a.c); if (old >= 0) moedas.splice(old, 1);
+        moedas.push({ campo: a.c, v: valorBR(nums[j]), fonte: `${l.trim().slice(0, 80)} → ${nums[j]}` }); }); });
+    // "Faturar pelo valor Total Faturado": a própria PI diz qual valor vai na NF
+    const fat = sem(texto).match(/faturar\s+pelo\s+(?:valor\s+)?["“'(]?\s*(total faturado|valor faturado|liquido|total liquido|valor liquido|bruto|total bruto|total negociado|valor negociado)/);
+    const baseDoc = fat ? (/bruto|negociado/.test(fat[1]) ? 'bruto' : 'liquido') : null;
     // O número da PI não é "outro número"
     if (r.numero) r.outros = r.outros.filter(o => compacto(o.valor) !== compacto(r.numero));
 
@@ -232,7 +250,8 @@
     }
     if (r.valor_bruto && r.desconto && !r.valor_liquido && r.desconto < r.valor_bruto) r.valor_liquido = Math.round((r.valor_bruto - r.desconto) * 100) / 100;
     // Valor que vai na NF: o que a agência ensinou (bruto ou líquido); sem regra, o bruto
-    r.valor_base = apr.valorNf === 'liquido' && r.valor_liquido ? 'liquido' : r.valor_bruto ? 'bruto' : r.valor_liquido ? 'liquido' : null;
+    r.valor_base = baseDoc && r['valor_' + baseDoc] ? baseDoc : apr.valorNf === 'liquido' && r.valor_liquido ? 'liquido' : r.valor_bruto ? 'bruto' : r.valor_liquido ? 'liquido' : null;
+    if (baseDoc && r.valor_base === baseDoc) r.fontes['valor_' + baseDoc] = (r.fontes['valor_' + baseDoc] || '') + ` · a PI pede: faturar pelo ${fat[1]}`;
     r.valor = r.valor_base === 'liquido' ? r.valor_liquido : r.valor_bruto;
     if (r.valor_bruto && r.valor_liquido && r.desconto && Math.abs(r.valor_bruto - r.desconto - r.valor_liquido) > 0.05) r.avisoValor = 'Bruto menos desconto não dá o líquido: confira os valores.';
 
@@ -270,6 +289,37 @@
     return { aprendido: a, novas };
   }
 
-  const api = { ler, aprender, pares, periodosDe, ehPi, campoDoRotulo, valorBR, refDe };
+  // ---- grade de veiculação (calendário com um "1" embaixo de cada dia veiculado) ----
+  // itens: [{ str, x, y }] de uma página do pdf.js. A linha de dias da semana (D S T Q Q S S) dá as colunas;
+  // o mês/ano vem do texto ("DEZEMBRO / 2026"); confere o dia da semana de cada coluna antes de aceitar.
+  const MES = ['janeiro', 'fevereiro', 'marco', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  function gradeVeiculacao(itens, texto) {
+    const m = sem(texto).match(new RegExp(`(${MES.join('|')})\\s*(?:\\/|de)?\\s*(\\d{4})`)); if (!m) return null;
+    const mes = MES.indexOf(m[1]), ano = +m[2];
+    const linhas = {}; (itens || []).forEach(it => { const s = String(it.str || '').trim(); if (!s) return; const k = Math.round(it.y); (linhas[k] = linhas[k] || []).push({ s, x: it.x, y: it.y }); });
+    const ys = Object.keys(linhas).map(Number).sort((a, b) => b - a);
+    const yLetras = ys.find(y => { const l = linhas[y].filter(i => /^[DSTQ]$/.test(i.s)); return l.length >= 7 && l.length >= linhas[y].length * 0.8; }); if (yLetras == null) return null;
+    const cols = linhas[yLetras].filter(i => /^[DSTQ]$/.test(i.s)).sort((a, b) => a.x - b.x);
+    const LET = 'DSTQQSS', data = d => new Date(Date.UTC(ano, mes, d));
+    const passo = cols.length > 1 ? (cols[cols.length - 1].x - cols[0].x) / (cols.length - 1) : 12;
+    // O dia da semana se repete a cada 7: o número do dia escrito acima da 1ª coluna desempata (senão, começa no dia 1)
+    const cand = []; for (let d0 = -6; d0 <= 8; d0++) if (cols.every((c, i) => LET[data(d0 + i).getUTCDay()] === c.s)) cand.push(d0);
+    if (!cand.length) return null;
+    let n1 = null; ys.filter(y => y > yLetras && y < yLetras + 3 * passo).forEach(y => linhas[y].forEach(i => { if (n1 == null && Math.abs(i.x - cols[0].x) <= passo * 0.5) { const k = i.s.match(/^\d{1,2}/); if (k) n1 = +k[0]; } }));
+    const ini = cand.find(d0 => n1 != null && data(d0).getUTCDate() === n1) ?? (cand.includes(1) ? 1 : cand[0]);
+    const dias = new Set();
+    ys.filter(y => y < yLetras && y > yLetras - 3 * passo).forEach(y => linhas[y].filter(i => /^[1-9]$/.test(i.s)).forEach(i => {
+      const j = cols.findIndex(c => Math.abs(c.x - i.x) <= passo * 0.35); if (j >= 0) dias.add(data(ini + j).toISOString().slice(0, 10)); }));
+    if (!dias.size) return null;
+    const l = [...dias].sort(), per = [];
+    l.forEach(d => { const u = per[per.length - 1], prox = u && new Date(Date.parse(u.fim) + 864e5).toISOString().slice(0, 10);
+      if (u && prox === d) u.fim = d; else per.push({ inicio: d, fim: d }); });
+    return per;
+  }
+  // Linha de texto que a leitura entende como período ("Período de veiculação (grade): 03/12/2026 a 07/12/2026")
+  const linhaGrade = per => per && per.length ? 'Período de veiculação (grade da PI): ' + per.map(p => p.inicio === p.fim ? br(p.inicio) : `${br(p.inicio)} a ${br(p.fim)}`).join(' e ') : '';
+  const br = d => d.split('-').reverse().join('/');
+
+  const api = { gradeVeiculacao, linhaGrade, ler, aprender, pares, periodosDe, ehPi, campoDoRotulo, valorBR, refDe };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else raiz.LeitorPI = api;
 })(typeof window !== 'undefined' ? window : globalThis);
