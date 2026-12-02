@@ -71,7 +71,7 @@
           avulsos: arq.filter(a => a.tipo === 'avulso').map(a => a.nome),
           status: p.status === 'aberta' ? 'pendente' : 'enviada', enviada: p.enviada_em, sel: p.anexos || undefined, feitos: p.passos_feitos,
           proposta: p.proposta, projeto: p.projeto, negocio: p.negocio, campanha: p.campanha, outros: p.outros_numeros || [], periodos: p.periodos || [],
-          valor: p.valor == null ? null : +p.valor, nf_status: nf ? 'emitida' : p.nf_status, nf_solicitada: p.nf_solicitada_em, nf_numero: p.nf_numero, envio: p.envio };
+          valor: p.valor == null ? null : +p.valor, nf_status: nf ? 'emitida' : p.nf_status, nf_solicitada: p.nf_solicitada_em, nf_numero: p.nf_numero, nf_obs: p.nf_obs || '', envio: p.envio };
       }),
       pagar: pagar.map(p => ({ id: p.id, desc: p.descricao, fornecedor: p.fornecedor || '—', categoria: p.categoria || 'A classificar', venc: p.vencimento, valor: +p.valor, origem: p.origem || 'Manual', status: p.pago_em ? 'pago' : 'pendente' })),
       receber: receber.filter(r => !r.recebido_em).map(r => ({ id: r.id, cliente: r.cliente, ref: r.referencia || '', venc: r.vencimento, valor: +r.valor, pi_id: r.pi_id })),
@@ -136,6 +136,8 @@
       ok(await sb.from('pis').update({ proposta: x.proposta || null, projeto: x.projeto || null, negocio: x.negocio || null, campanha: x.campanha || null,
         outros_numeros: x.outros || [], periodos: x.periodos || [], valor: x.valor || null }).eq('id', id));
     },
+    // Observação do pedido de NF à contabilidade (banco sem a coluna: segue sem gravar)
+    async obsNf(id, obs) { const r = await sb.from('pis').update({ nf_obs: obs || null }).eq('id', id); if (semColuna(r)) { faltaMigracao = true; return false; } ok(r); return true; },
     async nfStatus(id, status, numero) {
       const linha = { nf_status: status };
       if (status === 'solicitada') linha.nf_solicitada_em = new Date().toISOString();

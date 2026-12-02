@@ -132,7 +132,7 @@
   // NFs que saem das PIs: o pedido consolidado para a contabilidade, uma ficha por PI
   const nfsParaPedir = () => D.pis.filter(p => !p.pasta.nf && p.status !== 'enviada' && p.nf_status !== 'solicitada' && !NFx.conferir(p, orgaoDe(p.orgao) || {}, empDados()).length);
   const pedidoNfs = l => { if (!l.length) return ''; const e = empDados();
-    return `Pedido de emissão de NF (${l.length} nota${l.length > 1 ? 's' : ''}) · ${e.razao_social || e.nome || ''}\n\n` + l.map((p, i) => `${i + 1}) PI ${p.numero} · ${p.orgao}${p.cliente && p.cliente !== '—' ? ' · agência ' + p.cliente : ''}\n${NFx.ficha(p, orgaoDe(p.orgao), agenciaDe(p.cliente), e)}`).join('\n\n------------------------------\n\n')
+    return `Pedido de emissão de NF (${l.length} nota${l.length > 1 ? 's' : ''}) · ${e.razao_social || e.nome || ''}\n\n` + l.map((p, i) => `${i + 1}) PI ${p.numero} · ${p.orgao}${p.cliente && p.cliente !== '—' ? ' · agência ' + p.cliente : ''}\n${NFx.ficha(p, orgaoDe(p.orgao), agenciaDe(p.cliente), e)}${p.nf_obs ? `\nOBSERVAÇÃO: ${p.nf_obs}` : ''}`).join('\n\n------------------------------\n\n')
       + '\n\nDepois de emitir, por favor responda com o número e o PDF de cada nota.'; };
 
   // ---- fluxo de caixa (conta PJ) ----
@@ -289,12 +289,26 @@ Abrir: economistarenato.com.br/fato67`;
       <details><summary>Ficha completa da NF (tomador, intermediário, códigos, valor)</summary><pre class="mail" id="nf-ficha">${esc(ficha)}</pre></details>
       <div class="btns wrap"><button data-copiar="nf-desc">Copiar descrição</button><button data-copiar="nf-ficha">Copiar ficha</button>
         <a class="btn" href="https://www.nfse.gov.br/EmissorNacional" target="_blank" rel="noopener">Abrir o Emissor Nacional</a></div>
-      <p class="mini"><strong>Ou pedir a emissão a outra pessoa</strong></p>
-      <div class="btns wrap"><a class="btn" data-pedir="1" href="https://wa.me/?text=${encodeURIComponent('Pedido de emissão de NF\n\n' + ficha)}" target="_blank" rel="noopener">Pedir no WhatsApp</a>
-        <a class="btn" data-pedir="1" href="mailto:${esc(emEsc)}?subject=${encodeURIComponent(assuntoNf)}&body=${encodeURIComponent('Por favor, emitir a NF abaixo.\n\n' + ficha)}">Pedir por e-mail</a></div>
+      <p class="muted">Quem emite é a contabilidade? Use o cartão "Pedir a NF à contabilidade", logo abaixo.</p>
       ${real() ? `<div class="form inline"><input id="nf-num" placeholder="Nº da NF emitida" value="${esc(pi.nf_numero || '')}"><button id="nf-num-ok">Guardar nº</button></div>
         <label class="btn up">${pi.pasta.nf ? 'Trocar o PDF da NF' : '+ Anexar o PDF da NF'}<input type="file" class="pi-up" data-tipo="nf" accept="application/pdf,image/*" hidden></label>` : ''}
     </details>`;
+  }
+
+  // ---- pedido da NF à contabilidade: e-mail sem nenhum anexo, só a ficha e a observação ----
+  const textoPedidoNf = (pi, obs) => `Por favor, emitir a NF abaixo.\n\n${NFx.ficha(pi, orgaoDe(pi.orgao), agenciaDe(pi.cliente), empDados())}${obs ? `\n\nOBSERVAÇÃO: ${obs}` : ''}`;
+  const assuntoPedidoNf = pi => `Emissão de NF - PI ${pi.numero} ${pi.orgao}`;
+  function cartaoPedidoNf(pi) {
+    const e = empDados(), para = e.email_escritorio || '', obs = pi.nf_obs || '', av = NFx.conferir(pi, orgaoDe(pi.orgao) || {}, e);
+    const st = pi.pasta.nf ? ['enviado', 'NF já anexada'] : pi.nf_status === 'solicitada' ? ['pendente', `pedida em ${fmtData(pi.nf_solicitada)}`] : ['classificar', 'não pedida'];
+    return `<details class="card form" id="pedido-nf-card" style="margin-bottom:12px"${!pi.pasta.nf && pi.nf_status !== 'solicitada' && !av.length ? ' open' : ''}><summary><strong>Pedir a NF à contabilidade</strong> <span class="tag ${st[0]}">${st[1]}</span></summary>
+      <p class="muted" style="margin-top:0">E-mail só com os dados da nota, <strong>sem nenhum anexo</strong>. Vai para ${para ? `<strong>${esc(para)}</strong>` : 'o escritório (cadastre o e-mail em <a href="#cadastros">Cadastros › Dados da empresa</a>)'}.</p>
+      ${av.length ? `<p class="bad">Antes de pedir, complete na ficha da NF acima: ${av.map(esc).join(' ')}</p>` : ''}
+      <label>Observação para a contabilidade <span class="muted">(opcional)</span><textarea id="pn-obs" rows="3" placeholder="ex.: emitir com data de hoje; o órgão pediu o nº do empenho na descrição">${esc(obs)}</textarea></label>
+      <details><summary>Ver o e-mail</summary><pre class="mail" id="pn-texto">Para: ${esc(para || '—')}\nAssunto: ${esc(assuntoPedidoNf(pi))}\n\n${esc(textoPedidoNf(pi, obs))}</pre></details>
+      <div class="btns wrap"><a class="btn primary" id="pn-mail" data-pedir="1" href="mailto:${esc(para)}?subject=${encodeURIComponent(assuntoPedidoNf(pi))}&body=${encodeURIComponent(textoPedidoNf(pi, obs))}">Pedir por e-mail</a>
+        <a class="btn" id="pn-wa" data-pedir="1" href="https://wa.me/?text=${encodeURIComponent('Pedido de emissão de NF\n\n' + textoPedidoNf(pi, obs))}" target="_blank" rel="noopener">Pedir no WhatsApp</a></div>
+      <p class="muted">Ao pedir, a PI fica como "NF pedida" e entra em <a href="#nfs">Notas a emitir</a>. Os documentos para a agência vão em outro e-mail, no cartão "Enviar à agência".</p></details>`;
   }
 
   // ---- envio do processo: e-mail escolhido, destinatários, texto do cliente e anexos ----
@@ -311,7 +325,7 @@ Abrir: economistarenato.com.br/fato67`;
     const pode = real() && rems.some(r => r.tem_senha);
     const de = rems.length ? `<label>Sair do e-mail<select id="ev-de">${rems.map(r => `<option value="${r.id}">${esc(r.nome ? r.nome + ' · ' : '')}${esc(r.email)}${r.tem_senha ? '' : ' (falta a senha de app)'}</option>`).join('')}</select></label>`
       : `<p class="muted">Para mandar direto daqui, cadastre o e-mail de saída em <a href="#cadastros">Cadastros › E-mails de envio</a>.</p>`;
-    return `<details class="card form" id="envio-card" style="margin-bottom:12px"${proximo(pi).cls === 'enviado' && pi.status !== 'enviada' ? ' open' : ''}><summary><strong>Enviar o processo</strong>${ult ? ` <span class="muted">· enviado em ${fmtData(ult.em)} de ${esc(ult.de || '')}</span>` : ''}</summary>
+    return `<details class="card form" id="envio-card" style="margin-bottom:12px"${proximo(pi).cls === 'enviado' && pi.status !== 'enviada' ? ' open' : ''}><summary><strong>Enviar à agência</strong> <span class="muted">(com os anexos)</span>${ult ? ` <span class="muted">· enviado em ${fmtData(ult.em)} de ${esc(ult.de || '')}</span>` : ''}</summary>
       ${de}
       <p class="mini"><strong>Para</strong></p>
       ${ds.map((d, i) => `<label class="check"><input type="checkbox" class="ev-para" value="${esc(d.email)}" ${i === 0 ? 'checked' : ''}> <span>${esc(d.email)} <span class="muted">· ${esc(d.txt)}</span></span></label>`).join('') || '<p class="muted">Nenhum e-mail cadastrado para esta agência ou cliente.</p>'}
@@ -570,6 +584,7 @@ Valores vigentes em {data_curta}.
           ${outros.length ? `<details><summary>Incluir outro documento da biblioteca (${outros.length})</summary><ul class="alerts">${outros.map(n => linha(n, false)).join('')}</ul></details>` : ''}
           <label class="btn up">+ Anexar arquivo só nesta PI<input type="file" class="pi-up" data-tipo="avulso" accept="application/pdf,image/*" hidden></label></details>
         ${cartaoNf(pi)}
+        ${cartaoPedidoNf(pi)}
         ${cartaoEnvio(pi)}
         <div class="card" style="margin-bottom:12px"><strong>Nota fiscal e prints</strong><ul class="alerts">
           <li>Nota fiscal: ${pi.pasta.nf ? esc(pi.pasta.nf) : '<span class="tag pendente">ainda não anexada</span>'}</li>
@@ -1172,7 +1187,16 @@ Valores vigentes em {data_curta}.
       acao(() => N.acoes.dadosNf(pi.id, { proposta: val('nf-proposta'), projeto: val('nf-projeto'), negocio: val('nf-negocio'), campanha: val('nf-campanha'), outros, periodos, valor }), 'Dados da NF guardados.')
         .then(() => { const d = document.getElementById('nf-card'); if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); } });
     });
-    document.querySelectorAll('a[data-pedir]').forEach(a => a.addEventListener('click', () => { const pi = piAtual(); if (real() && pi && pi.nf_status === 'pendente' && !pi.pasta.nf) N.acoes.nfStatus(pi.id, 'solicitada').then(recarregar).then(render).catch(() => {}); }));
+    const pnObs = document.getElementById('pn-obs');
+    if (pnObs) pnObs.addEventListener('input', () => { const pi = piAtual(), o = pnObs.value.trim(), e = empDados(), t = textoPedidoNf(pi, o);
+      document.getElementById('pn-mail').href = `mailto:${e.email_escritorio || ''}?subject=${encodeURIComponent(assuntoPedidoNf(pi))}&body=${encodeURIComponent(t)}`;
+      document.getElementById('pn-wa').href = 'https://wa.me/?text=' + encodeURIComponent('Pedido de emissão de NF\n\n' + t);
+      document.getElementById('pn-texto').textContent = `Para: ${e.email_escritorio || '—'}\nAssunto: ${assuntoPedidoNf(pi)}\n\n${t}`; });
+    document.querySelectorAll('a[data-pedir]').forEach(a => a.addEventListener('click', () => { const pi = piAtual(); if (!real() || !pi) return;
+      const o = pnObs ? pnObs.value.trim() : null, tarefas = [];
+      if (o !== null && o !== (pi.nf_obs || '')) tarefas.push(N.acoes.obsNf(pi.id, o));
+      if (pi.nf_status === 'pendente' && !pi.pasta.nf) tarefas.push(N.acoes.nfStatus(pi.id, 'solicitada'));
+      if (tarefas.length) setTimeout(() => Promise.all(tarefas).then(recarregar).then(render).catch(() => {}), 300); }));
     const nfNum = document.getElementById('nf-num-ok');
     if (nfNum) nfNum.addEventListener('click', () => { const pi = piAtual(); acao(() => N.acoes.nfStatus(pi.id, pi.pasta.nf ? 'emitida' : pi.nf_status === 'pendente' ? 'solicitada' : pi.nf_status, val('nf-num')), 'Número da NF guardado.'); });
     // Envio do processo
