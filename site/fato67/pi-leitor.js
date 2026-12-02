@@ -80,6 +80,13 @@
         const re = /\s+(?=[A-ZÀ-Ú][A-Za-zÀ-ÿº°ª.()%\s]{0,30}:\s)/g; re.lastIndex = dp + 2; const m = re.exec(c); if (!m) break;
         partes.push(c.slice(ini, m.index)); ini = m.index + m[0].length; }
       partes.push(c.slice(ini)); return partes; };
+    // Rótulo = as últimas 1 a 3 palavras antes do ":"; fica a mais longa que a plataforma conhece
+    const reverso = c => { const res = []; const re = /([^:]*?):/g; let m;
+      while ((m = re.exec(c))) { const ws = m[1].trim().split(/\s+/).filter(Boolean); if (!ws.length) continue;
+        let n = 1; for (let k = Math.min(3, ws.length - 1); k >= 1; k--) if (campoDoRotulo(ws.slice(-k).join(' '))) { n = k; break; }
+        const rot = ws.slice(-n).join(' '), val = ws.slice(0, -n).join(' ').replace(/[\s-]+$/, '');
+        if (val && /[A-Za-z0-9À-ÿ]/.test(val)) res.push({ rotulo: bonito(rot), valor: val.slice(0, 160), linha: `${rot}: ${val}`.slice(0, 200) }); }
+      return res; };
     linhas.forEach((l, i) => {
       const cs = celulas(l);
       // Cabeçalho de tabela (só palavras) seguido de uma linha com o mesmo número de células
@@ -87,6 +94,8 @@
       if (cs.length >= 2 && cs.every(c => !/\d/.test(c) && c.length <= 30 && !/:/.test(c)) && prox.length === cs.length && prox.some(c => /\d/.test(c)))
         cs.forEach((c, j) => out.push({ rotulo: bonito(c), valor: prox[j], linha: `${c}: ${prox[j]}` }));
       cs.forEach(c => {
+        // Valor ANTES do rótulo (célula termina em ":"): "REDE Produto: Rua Tal, 281 - Endereço:"
+        if (/:\s*$/.test(c)) { reverso(c).forEach(x => out.push(x)); return; }
         // Vários pares na mesma célula: "Proposta: 2156 Projeto: #2176"
         dividir(c).forEach(p => { const m = p.match(RE);
           if (m && m[2].trim() && !/^\/\//.test(m[2])) out.push({ rotulo: bonito(m[1]), valor: m[2].trim().replace(/\s+/g, ' ').slice(0, 160), linha: p.trim().slice(0, 200) }); });
@@ -196,7 +205,9 @@
       if (campo === 'ignorar' || !campo) return;
       if (campo === 'numero') pre('numero', refDe(p.valor), fonte);
       else if (campo === 'proposta' || campo === 'projeto' || campo === 'negocio') pre(campo, refDe(p.valor), fonte);
-      else if (campo === 'campanha') pre('campanha', textoDe(p.valor), fonte);
+      else if (campo === 'campanha') { const t = textoDe(p.valor);
+        // Endereço, CEP ou outro rótulo não é campanha (ex.: endereço do veículo no campo ao lado)
+        if (!/^(rua|r\.|av\.?|avenida|alameda|travessa|rodovia|estrada|pra[cç]a)\b|\d{5}-\d{3}|:\s*$/i.test(t)) pre('campanha', t, fonte); }
       else if (campo === 'orgao') { if (!rotOrgao) rotOrgao = textoDe(p.valor); }
       else if (campo === 'periodo') periodoTrechos.push(p.valor);
       else if (campo === 'bruto' || campo === 'liquido' || campo === 'desconto') { const v = valorBR(p.valor); if (v != null) moedas.push({ campo, v, fonte, k }); }
