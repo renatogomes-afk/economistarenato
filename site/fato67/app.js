@@ -393,7 +393,7 @@ Valores vigentes em {data_curta}.
       D.pis.filter(p => p.status !== 'enviada').forEach(p => t.push(
         `<li class="todo"><div><strong>PI ${esc(p.numero)}</strong> · ${esc(p.orgao)}<div class="muted">${esc(proximo(p).txt)}</div></div><a class="btn" href="#pis/${encodeURIComponent(p.numero)}">Abrir</a></li>`));
       const semConc = (D.extrato || []).filter(x => x.id && !x.conciliado).length;
-      if (semConc) t.push(`<li class="todo"><div><strong>Conciliar o extrato</strong><div class="muted">${semConc} lançamento(s) ainda sem conta ligada</div></div><a class="btn" href="#contas">Conciliar</a></li>`);
+      // (extrato e conciliação saíram da tela de Contas em 02/12/2026)
       const ents = D.entrada.filter(e => !e.feito);
         if (ents.length) t.unshift(`<li class="todo"><div><strong>Triar ${ents.length} documento(s) que chegaram</strong><div class="muted">${esc(ents.slice(0, 2).map(e => e.nome).join(', '))}${ents.length > 2 ? '…' : ''}</div></div><a class="btn primary" href="#entrada">Triar</a></li>`);
     return t;
@@ -402,9 +402,9 @@ Valores vigentes em {data_curta}.
   function pendencias() {
     const hoje = iso(today);
     return {
-      rotinas: listaHoje().length + (D.saldos.some(s => s.tipo === 'PJ' && s.data !== hoje) ? 1 : 0),
+      rotinas: listaHoje().length,
       pis: D.pis.filter(p => p.status !== 'enviada').length,
-      contas: abertas().filter(p => p.venc <= hoje).length + (D.extrato || []).filter(x => x.id && !x.conciliado).length,
+      contas: abertas().filter(p => p.venc <= hoje).length,
       arquivo: D.certidoes.filter(c => situacao(c.nome).cls !== 'enviado').length };
   }
   function contadores() {
@@ -434,7 +434,6 @@ Valores vigentes em {data_curta}.
     ['Envios', 'PIs e processos', '#pis'], ['Nova PI', 'cadastrar pedido de inserção', '#pis/nova'],
     ['Ler PI da agência', 'ler o pedido de inserção recebido e montar a NF', '#lerpi/novo'], ['Notas a emitir', 'pedir as NFs à contabilidade, consolidadas por PI', '#nfs'],
     ['Subir documento', 'caixa de entrada: certidão, boleto, guia, NF', '#entrada'], ['Lançar conta', 'nova conta a pagar ou a receber', '#contas/nova'],
-    ['Informar saldo', 'saldo do banco hoje', '#contas/saldo'], ['Importar extrato', 'OFX ou CSV do banco', '#contas/extrato'],
     ['Contas', 'a pagar, a receber, conciliar extrato', '#contas'], ['A receber por PI', 'datas: PI recebida, veiculação e pagamento, por mês', '#recebiveis'], ['Programação financeira', 'recebimentos e pagamentos futuros, mês a mês', '#programacao'], ['Arquivo', 'documentos por mês, gavetas', '#arquivo'],
     ['Renovação de certidões', 'onde emitir, o que vence', '#certidoes'], ['Documentos com timbrado', 'declarações, tabela de preços', '#modelos'],
     ['Resumo do dia', 'mensagem para o WhatsApp', '#resumo'], ['Cadastros', 'clientes, agências, e-mails, empresa', '#cadastros']];
@@ -477,10 +476,8 @@ Valores vigentes em {data_curta}.
       const certRuins = D.certidoes.filter(c => situacao(c.nome).cls !== 'enviado').length;
       const emAndamento = D.pis.filter(p => p.status !== 'enviada').length, renovar = paraRenovar().length;
       const rot = [
-        ['Todo dia', 'Informar o saldo do C6 PJ', saldoPend.length ? ['pendente', 'falta hoje'] : ['enviado', 'feito hoje'], '#contas'],
         ['Sempre que chegar', 'Triar documentos e cobranças (caixa de entrada)', ents.length ? ['pendente', `${ents.length} esperando`] : ['enviado', 'vazia'], '#entrada'],
         ['Todo dia', 'Lançar as contas anotadas no grupo do WhatsApp', null, '#contas'],
-        ['Toda semana', 'Importar o extrato e conciliar', !ultExt ? ['pendente', 'nenhum extrato'] : semConc ? ['pendente', `${semConc} sem conciliar`] : diasAte(ultExt) < -7 ? ['pendente', `último em ${dt(ultExt)}`] : ['enviado', 'em dia'], '#contas'],
         ['Todo mês, dia 1', 'Renovar as certidões que vencem nos próximos 30 dias', renovar ? ['pendente', `${renovar} para renovar`] : ['enviado', 'em dia'], '#certidoes'],
         ['Todo mês', `Arquivo de ${nomeMes(iso(today).slice(0, 7))}: manter certidões e registros em dia`, certRuins ? ['classificar', `${certRuins} para atualizar`] : ['enviado', 'em dia'], '#arquivo'],
         ['A cada PI', 'Pedir as NFs à contabilidade (fichas consolidadas)', nfsParaPedir().length ? ['pendente', `${nfsParaPedir().length} para pedir`] : ['enviado', 'nada para pedir'], '#nfs'],
@@ -488,11 +485,10 @@ Valores vigentes em {data_curta}.
       return `<h1>${saudacao()}, ${esc(primeiro())}</h1><p class="sub">Rotinas de ${dt(hoje)}${real() ? ' · ' + esc(D.empresa.nome) : ''}</p>
       <div class="atalhos">
         <a href="#entrada"><span aria-hidden="true">⇪</span>Subir documento</a><a href="#pis/nova"><span aria-hidden="true">✉</span>Nova PI</a>
-        <a href="#contas/nova"><span aria-hidden="true">＋</span>Lançar conta</a><a href="#contas/extrato"><span aria-hidden="true">⇩</span>Importar extrato</a>
+        <a href="#contas/nova"><span aria-hidden="true">＋</span>Lançar conta</a><a href="#programacao"><span aria-hidden="true">⇩</span>Programação</a>
         <a href="#resumo"><span aria-hidden="true">✆</span>Resumo no WhatsApp</a><a href="#busca"><span aria-hidden="true">⌕</span>Buscar</a></div>
-      ${saldoPend.length ? cartaoSaldo(true) : ''}
       <div class="card" style="margin-bottom:12px"><strong>Para fazer hoje</strong>
-        ${t.length ? `<ul class="alerts">${t.join('')}</ul>` : `<p class="good" style="margin:8px 0 0">Tudo em dia.${saldoPend.length ? ' Só falta o saldo acima.' : ''}</p>`}</div>
+        ${t.length ? `<ul class="alerts">${t.join('')}</ul>` : '<p class="good" style="margin:8px 0 0">Tudo em dia.</p>'}</div>
       <div class="card"><strong>Rotinas da empresa</strong><ul class="alerts">${rot.map(([q, o, st, h]) => `<li class="todo"><div><span class="muted">${q}</span><div><strong>${o}</strong></div></div>${st ? `<a href="${h}"><span class="tag ${st[0]}">${st[1]}</span></a>` : `<a class="btn" href="${h}">Abrir</a>`}</li>`).join('')}</ul></div>`;
     },
     painel() {
@@ -527,8 +523,9 @@ Valores vigentes em {data_curta}.
         <td class="num">${brl(p.valor)}${real() && p.id ? `<div><button class="link" data-paga="${p.id}">paguei</button></div>` : ''}</td></tr>`).join('');
       const recRows = [...D.receber].sort((a, b) => a.venc.localeCompare(b.venc)).map(r => `<tr><td>${dt(r.venc)}</td><td><strong>${esc(r.cliente)}</strong><div class="muted">${esc(r.ref)}</div></td>
         <td class="num">${brl(r.valor)}${real() && r.id ? `<div><button class="link" data-recebi="${r.id}">recebi</button></div>` : ''}</td></tr>`).join('');
-      return `<h1>Contas</h1><p class="sub">Linha de produção em três etapas: lançar as contas, atualizar o banco e conciliar um com o outro.</p>
-      <h2 class="etapa"><span>1</span> Lançar contas a pagar e a receber</h2>
+      return `<h1>Contas</h1><p class="sub">Contas a pagar e a receber: lance aqui e acompanhe o que está em aberto.</p>
+      <div class="btns wrap" style="margin:0 0 12px"><a class="btn" href="#programacao">Programação financeira</a><a class="btn" href="#recebiveis">A receber por PI</a></div>
+      <h2 class="etapa">Lançar contas a pagar e a receber</h2>
       <details class="card form" id="nc-card" style="margin-bottom:12px"><summary><strong>+ Nova conta</strong></summary>
         <div class="seg" role="group"><button type="button" class="on" data-nc="pagar">A pagar</button><button type="button" data-nc="receber">A receber</button></div><input type="hidden" id="nc-tipo" value="pagar">
         <label><span id="nc-l1">Descrição</span><input id="nc-desc" placeholder="ex.: Aluguel"></label>
@@ -540,22 +537,10 @@ Valores vigentes em {data_curta}.
         <p class="muted">No grupo: ⋮ › Mais › Exportar conversa › Sem mídia. Cole o texto aqui. Linhas com valor viram conta; o resto é ignorado.</p>
         <textarea id="wa" rows="5" placeholder="Cole aqui a conversa exportada">${esc(D.whatsappExemplo)}</textarea>
         <div class="btns"><button class="primary" id="wa-go">Ler mensagens</button></div><div id="wa-out"></div></details>
-      <h2 class="etapa"><span>2</span> Atualizar o banco</h2>
-      ${cartaoSaldo(false)}
-      <div class="card form" id="ex-card" style="margin-bottom:12px"><strong>Importar extrato</strong>
-        <p class="muted">C6 e Banco do Brasil: extrato › exportar › OFX. Mercado Pago: Seu dinheiro › Relatórios › CSV. Importar de novo o mesmo período não duplica.</p>
-        <label>Conta<select id="ex-conta">${contas.map(s => `<option value="${esc(s.id || '')}">${esc(s.conta)}</option>`).join('')}</select></label>
-        <label>Arquivo (.ofx ou .csv)<input type="file" id="ex-file" accept=".ofx,.csv,.txt,text/csv,application/x-ofx"></label>
-        <div id="ex-out"></div></div>
-      <h2 class="etapa"><span>3</span> Conciliar extrato com contas</h2>
-      <div class="card" style="margin-bottom:12px">${pend.length ? `<p class="muted" style="margin-top:0">Cada lançamento do extrato precisa ser ligado a uma conta. Quando valor e data batem, a plataforma sugere; senão, lance como conta nova ou ignore (transferência entre contas, por exemplo).</p><ul class="alerts">${pend.map(x => { const c = par(x);
-          return `<li class="todo"><div><strong>${dt(x.data)} · <span class="${x.valor < 0 ? 'bad' : 'good'}">${brl(x.valor)}</span></strong><div>${esc(x.descricao)}</div><div class="muted">${esc((contas.find(k => k.id === x.conta_id) || {}).conta)}${c ? ` · bate com: <strong>${esc(c.desc || c.cliente)}</strong> (venc. ${dt(c.venc)})` : ' · sem conta correspondente'}</div></div>
-            <span class="btns col" style="margin:0">${c ? `<button class="primary" data-conc="${x.id}|${c.id}">Conciliar</button>` : `<button data-lanc="${x.id}">Lançar</button>`}<button class="link" data-ign="${x.id}">ignorar</button></span></li>`; }).join('')}</ul>`
-        : `<p class="${ext.length ? 'good' : 'muted'}" style="margin:0">${ext.length ? 'Tudo conciliado.' : 'Importe um extrato na etapa 2 para conciliar.'}</p>`}</div>
       <h2 class="etapa">Em aberto</h2>
       <div class="card" style="margin-bottom:12px"><strong>A pagar</strong>${rows ? `<table><thead><tr><th>Venc.</th><th>Conta</th><th class="num">Valor</th></tr></thead><tbody>${rows}</tbody></table>` : '<p class="muted">Nenhuma conta em aberto.</p>'}</div>
       <div class="card" style="margin-bottom:12px"><div class="head" style="margin:0"><strong>A receber</strong><a class="btn" href="#recebiveis">Datas por PI</a></div>${recRows ? `<table><tbody>${recRows}</tbody></table>` : '<p class="muted">Nada previsto.</p>'}</div>
-      ${ext.length ? `<details class="card"><summary><strong>Últimos lançamentos do extrato</strong></summary><table>${ext.slice(0, 40).map(x => `<tr><td>${dt(x.data)}</td><td>${esc(x.descricao)}<div class="muted">${esc((contas.find(c => c.id === x.conta_id) || {}).conta)}${x.conciliado ? ' · conciliado' : ''}</div></td><td class="num ${x.valor < 0 ? 'bad' : 'good'}">${brl(x.valor)}</td></tr>`).join('')}</table></details>` : ''}`;
+`;
     },
     pis(sel) {
       if (sel === 'nova') return views.novaPi();
