@@ -176,3 +176,9 @@ small.lido{color:var(--muted)}small.nao-lido{color:#a15c00}
 .pi-aviso .btn{margin:0}
 td.vence .muted{display:block;font-size:12px}
 @media (max-width:600px){.t-gaveta .tag.dup{display:none}.t-gaveta td,.t-gaveta th{padding-left:3px;padding-right:3px}.t-gaveta td.num{white-space:normal}.t-gaveta .tag{white-space:normal;text-align:center}}
+/* A receber por PI: três datas (02/12/2026) */
+.rp-datas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.rp-datas>div{border-left:3px solid var(--line);padding-left:8px;display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.rp-datas strong{font-size:15px;font-variant-numeric:tabular-nums}
+.rp .mini.nao-lido{color:#a15c00}
+@media (max-width:600px){.rp-datas{grid-template-columns:1fr}}

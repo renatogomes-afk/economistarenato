@@ -95,6 +95,12 @@
       { cliente: 'Agência Exemplo Dois', ref: 'PI 10241', venc: d(20), valor: 6800.00 },
       { cliente: 'Agência Exemplo Um', ref: 'PI 10198', venc: d(10), valor: 15000.00 }
     ],
+    // Todos os recebíveis, inclusive os já recebidos (datas por PI)
+    recebiveis: [
+      { cliente: 'Agência Exemplo Um', ref: 'PI 10234', venc: d(4), valor: 9500.00 },
+      { cliente: 'Agência Exemplo Dois', ref: 'PI 10241', venc: d(20), valor: 6800.00 },
+      { cliente: 'Agência Exemplo Um', ref: 'PI 10198', venc: d(-12), valor: 2250.00, recebido: d(-10) }
+    ],
     // Caixa de entrada (demonstração): o que chegou por e-mail; a plataforma lê o PDF e sugere o destino
     entrada: [
       { nome: 'PI_10255_Assembleia.pdf', de: 'Ana <ana@agencia-um.exemplo>', assunto: 'Pedido de inserção 10255 - Assembleia Legislativa', origem: 'email', recebido: d(0), caminho: 'demo',
