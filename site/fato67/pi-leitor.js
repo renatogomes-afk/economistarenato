@@ -103,7 +103,7 @@
 
   // Padrões fora de "rótulo: valor" (títulos, assunto do e-mail, frases)
   const LIVRES = [
-    // "Pedido de Inserção Nº PMCG2762/2026 - 002": prefixo de letras e sufixo " - 002" fazem parte do número
+    // "Pedido de Inserção Nº ABCD1234/2026 - 001": prefixo de letras e sufixo " - 002" fazem parte do número
     ['numero', /(?:pedido\s+de\s+inser[cç][aã]o|\bp\.?\s?i\.?)\s*(?:n[º°o.]*|numero|nr\.?)?\s*[:#-]?\s*([A-Za-z]{0,6}\d[\w./]*(?:\s?-\s?\d{1,4}(?![\d/.,]))?)/i],
     ['numero', /autoriza[cç][aã]o\s+de\s+(?:veicula[cç][aã]o|inser[cç][aã]o|publica[cç][aã]o)\s*(?:\(?av\)?)?\s*(?:n[º°o.]*|numero)?\s*[:#-]?\s*([A-Z]{0,3}[\d][\d./-]*)/i],
     ['numero', /\b(?:AV|OV)\s*(?:n[º°o.]*)?\s*[:#-]?\s*(\d[\d./-]{1,})/],
