@@ -214,3 +214,6 @@ ul.vai li{display:flex;justify-content:space-between;gap:8px}ul.vai li.ok>span:f
 /* Painel: três datas por PI */
 .tab-rol{overflow-x:auto}.t3{width:100%;font-size:13px}.t3 th{font-size:11.5px;text-align:left;color:var(--muted);font-weight:600}.t3 td{vertical-align:top;padding:8px 6px}.t3 td small{display:block;color:var(--muted);font-size:11.5px}.t3 .link{display:block;font-size:12px}
 @media (max-width:640px){.t3{font-size:12px}.t3 td,.t3 th{padding:6px 4px}}
+/* Rotinas (02/12/2026): linha inteira clicável */
+.rotlist li{padding:0}.rotlist li a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;text-decoration:none;color:inherit;width:100%}
+.rot-dir{display:flex;align-items:center;gap:8px;flex-shrink:0}.rot-dir .seta{color:var(--muted);font-size:20px}

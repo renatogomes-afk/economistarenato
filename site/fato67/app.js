@@ -412,10 +412,12 @@ Valores vigentes em {data_curta}.
         `<li class="todo"><div><strong>Pagar ${esc(p.desc)}</strong> · ${brl(p.valor)}<div class="${p.venc < hoje ? 'bad' : 'muted'}">${p.venc < hoje ? `vencida em ${dt(p.venc)}` : p.venc === hoje ? 'vence hoje' : 'vence amanhã'}</div></div>${real() && p.id ? `<button data-paga="${p.id}">Paguei</button>` : ''}</li>`));
       D.receber.filter(r => r.venc <= hoje).forEach(r => t.push(
         `<li class="todo"><div><strong>Receber de ${esc(r.cliente)}</strong> · ${brl(r.valor)}<div class="muted">${esc(r.ref)} · previsto para ${dt(r.venc)}</div></div>${real() && r.id ? `<button data-recebi="${r.id}">Recebi</button>` : ''}</li>`));
-      D.certidoes.filter(c => ['classificar'].includes(situacao(c.nome).cls) || (c.validade && diasAte(c.validade) <= 15)).forEach(c => t.push(
+      const certs = D.certidoes.filter(c => ['classificar'].includes(situacao(c.nome).cls) || (c.validade && diasAte(c.validade) <= 15));
+      if (certs.length > 2) t.push(`<li class="todo"><div><strong>Renovar ${certs.length} certidões</strong><div class="muted">${esc(certs.slice(0, 3).map(c => c.nome).join(', '))}${certs.length > 3 ? '…' : ''}</div></div><a class="btn" href="#certidoes">Renovar</a></li>`);
+      else certs.forEach(c => t.push(
         `<li class="todo"><div><strong>${esc(c.nome)}</strong><div class="${situacao(c.nome).cls === 'classificar' ? 'bad' : 'muted'}">${situacao(c.nome).txt}</div></div><a class="btn" href="#certidoes">Renovar</a></li>`));
-      D.pis.filter(p => p.status !== 'enviada').forEach(p => t.push(
-        `<li class="todo"><div><strong>PI ${esc(p.numero)}</strong> · ${esc(p.orgao)}<div class="muted">${esc(proximo(p).txt)}</div></div><a class="btn" href="#pis/${encodeURIComponent(p.numero)}">Abrir</a></li>`));
+      D.pis.map(p => ({ p, et: etapasPi(p) })).filter(x => x.et.ativo >= 0).forEach(({ p, et }) => t.push(
+        `<li class="todo"><div><strong>PI ${esc(p.numero)}</strong> · ${esc(p.orgao)}<div class="muted">Passo ${et.ativo + 1} de 5: ${ETAPAS[et.ativo]}</div></div><a class="btn" href="#pis/${encodeURIComponent(p.numero)}">${BOTAO_ETAPA[et.ativo]}</a></li>`));
       const semConc = (D.extrato || []).filter(x => x.id && !x.conciliado).length;
       // (extrato e conciliação saíram da tela de Contas em 02/12/2026)
       const ents = D.entrada.filter(e => !e.feito);
@@ -499,14 +501,14 @@ Valores vigentes em {data_curta}.
       // Rotinas fixas da empresa, cada uma com a situação de agora
       const ext = D.extrato || [], ultExt = ext.length ? ext.map(x => x.data).sort().pop() : null;
       const certRuins = D.certidoes.filter(c => situacao(c.nome).cls !== 'enviado').length;
-      const emAndamento = D.pis.filter(p => p.status !== 'enviada').length, renovar = paraRenovar().length;
+      const emAndamento = D.pis.filter(p => etapasPi(p).ativo >= 0).length, renovar = paraRenovar().length, vencidas = abertas().filter(p => p.venc <= hoje).length;
       const rot = [
         ['Sempre que chegar', 'Triar documentos e cobranças (caixa de entrada)', ents.length ? ['pendente', `${ents.length} esperando`] : ['enviado', 'vazia'], '#entrada'],
-        ['Todo dia', 'Lançar as contas a pagar e a receber', null, '#painel'],
+        ['Todo dia', 'Lançar as contas a pagar e a receber (Painel)', vencidas ? ['classificar', `${vencidas} vencida(s)`] : ['enviado', 'em dia'], '#painel'],
         ['Todo mês, dia 1', 'Renovar as certidões que vencem nos próximos 30 dias', renovar ? ['pendente', `${renovar} para renovar`] : ['enviado', 'em dia'], '#certidoes'],
         ['Todo mês', `Arquivo de ${nomeMes(iso(today).slice(0, 7))}: manter certidões e registros em dia`, certRuins ? ['classificar', `${certRuins} para atualizar`] : ['enviado', 'em dia'], '#arquivo'],
         ['A cada PI', 'Pedir as NFs à contabilidade (fichas consolidadas)', nfsParaPedir().length ? ['pendente', `${nfsParaPedir().length} para pedir`] : ['enviado', 'nada para pedir'], '#nfs'],
-        ['A cada PI', 'NF, prints e envio do processo', emAndamento ? ['pendente', `${emAndamento} em andamento`] : ['enviado', 'nenhuma pendente'], '#pis']];
+        ['A cada PI', 'Receber a PI e seguir os 5 passos (Envios)', emAndamento ? ['pendente', `${emAndamento} em andamento`] : ['enviado', 'nenhuma pendente'], '#pis']];
       return `<h1>${saudacao()}, ${esc(primeiro())}</h1><p class="sub">Rotinas de ${dt(hoje)}${real() ? ' · ' + esc(D.empresa.nome) : ''}</p>
       <div class="atalhos">
         <a href="#entrada"><span aria-hidden="true">⇪</span>Subir documento</a><a href="#pis"><span aria-hidden="true">✉</span>Receber PI</a>
@@ -514,7 +516,7 @@ Valores vigentes em {data_curta}.
         <a href="#resumo"><span aria-hidden="true">✆</span>Resumo no WhatsApp</a></div>
       <div class="card" style="margin-bottom:12px"><strong>Para fazer hoje</strong>
         ${t.length ? `<ul class="alerts">${t.join('')}</ul>` : '<p class="good" style="margin:8px 0 0">Tudo em dia.</p>'}</div>
-      <div class="card"><strong>Rotinas da empresa</strong><ul class="alerts">${rot.map(([q, o, st, h]) => `<li class="todo"><div><span class="muted">${q}</span><div><strong>${o}</strong></div></div>${st ? `<a href="${h}"><span class="tag ${st[0]}">${st[1]}</span></a>` : `<a class="btn" href="${h}">Abrir</a>`}</li>`).join('')}</ul></div>`;
+      <div class="card"><strong>Rotinas da empresa</strong><ul class="alerts rotlist">${rot.map(([q, o, st, h]) => `<li><a href="${h}"><div><span class="muted">${q}</span><div><strong>${o}</strong></div></div><span class="rot-dir">${st ? `<span class="tag ${st[0]}">${st[1]}</span>` : ''}<span class="seta">›</span></span></a></li>`).join('')}</ul></div>`;
     },
     painel(sel) {
       // Folha do mês, como no Arquivo: à esquerda o que foi lançado (pelo vencimento), à direita o que entrou ou saiu (pela data)
@@ -1523,7 +1525,7 @@ Valores vigentes em {data_curta}.
         <div class="btns"><button id="sair2">Sair</button></div></div>`;
       document.getElementById('login').textContent = 'Sair'; D = { ...D, real: false };
       document.getElementById('sair2').onclick = () => N.sair().then(() => location.reload());
-    } catch (e) { render(); avisar('Erro ao carregar os dados: ' + e.message, 'bad'); }
+    } catch (e) { console.error('carregar', e && e.stack); render(); avisar('Erro ao carregar os dados: ' + e.message, 'bad'); }
   }
   window.addEventListener('hashchange', render);
   iniciar();
