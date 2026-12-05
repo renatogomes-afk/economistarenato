@@ -1,0 +1,202 @@
+{
+ "data": "2026-12-04",
+ "parcial": false,
+ "gerado_em": "2026-12-05 00:08 UTC",
+ "domingo": "2026-11-29",
+ "btc_usd": {
+  "fech": 45442.63,
+  "alta": 53527.59,
+  "baixa": 41679.0,
+  "ontem": 52752.73,
+  "domingo": 59938.8,
+  "alta_semana": 61435.11,
+  "baixa_semana": 41679.0
+ },
+ "votos_domingo": 3,
+ "votos_agora": 3,
+ "estrategias": [
+  {
+   "nome": "Média de 40 semanas",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": true,
+   "acionada_usd": null,
+   "ordem": {
+    "tipo": "compra",
+    "nivel_usd": 71733.86
+   }
+  },
+  {
+   "nome": "Cruzamento 10 x 40 semanas",
+   "domingo": true,
+   "agora": true,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "IFR semanal (30/70)",
+   "domingo": true,
+   "agora": true,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Rompimento 20 semanas",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": true,
+   "acionada_usd": null,
+   "ordem": {
+    "tipo": "compra",
+    "nivel_usd": 86507.11
+   }
+  },
+  {
+   "nome": "MACD semanal",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Topos e fundos (Dow)",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": true,
+   "acionada_usd": null,
+   "ordem": {
+    "tipo": "compra",
+    "nivel_usd": 86507.11
+   }
+  },
+  {
+   "nome": "Faixas de percentis 52 semanas",
+   "domingo": true,
+   "agora": true,
+   "mudou": false,
+   "book": true,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Consenso 7 x 0",
+   "domingo": true,
+   "agora": true,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Consenso 6 x 1",
+   "domingo": true,
+   "agora": true,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Consenso 5 x 2",
+   "domingo": true,
+   "agora": true,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Consenso 4 x 3",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  }
+ ],
+ "mercado": {
+  "variaveis": [
+   {
+    "rotulo": "S&P 500",
+    "simbolo": "^GSPC",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 7297.06982421875,
+    "anterior": 7405.97998046875
+   },
+   {
+    "rotulo": "Nasdaq",
+    "simbolo": "^IXIC",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 24186.779296875,
+    "anterior": 24773.01953125
+   },
+   {
+    "rotulo": "Dólar (DXY)",
+    "simbolo": "DX-Y.NYB",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 104.94499969482422,
+    "anterior": 105.04000091552734
+   },
+   {
+    "rotulo": "Ouro",
+    "simbolo": "GC=F",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 3820.10009765625,
+    "anterior": 3770.89990234375
+   },
+   {
+    "rotulo": "Juro de 10 anos dos EUA",
+    "simbolo": "^TNX",
+    "unidade": "pb",
+    "aberto": true,
+    "valor": 5.022000312805176,
+    "anterior": 5.076000213623047
+   },
+   {
+    "rotulo": "VIX (medo na bolsa)",
+    "simbolo": "^VIX",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 21.670000076293945,
+    "anterior": 18.459999084472656
+   },
+   {
+    "rotulo": "Ether (ETH)",
+    "simbolo": "ETH-USD",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 1413.95,
+    "anterior": 1611.6
+   }
+  ],
+  "erros": [
+   "rss: HTTPError"
+  ],
+  "medo_ganancia": {
+   "valor": 6,
+   "classe": "medo extremo"
+  }
+ },
+ "consideracoes": [
+  "O bitcoin caiu 13,9% no dia, entre US$ 41.679 e US$ 53.528.",
+  "O bitcoin acompanhou as bolsas americanas: a Nasdaq caiu 2,4%.",
+  "O juro do título de 10 anos dos EUA caiu 5 pontos-base: juro mais baixo alivia os ativos de risco.",
+  "O VIX, o termômetro de medo da bolsa americana, subiu 17,4%: mais aversão a risco.",
+  "O ouro subiu 1,3%.",
+  "O índice Fear & Greed do cripto marcava 6 de 100 (medo extremo)."
+ ]
+}
