@@ -23,13 +23,13 @@ geometrias válidas: 294 | ilegíveis: 0
 PRODES 2021–25 dentro de embargo (ha): 1823
 ERRO em asv
 Traceback (most recent call last):
-  File "/home/runner/work/economistarenato/economistarenato/scripts/jabiru/coleta_radar.py", line 423, in main
+  File "/home/runner/work/economistarenato/economistarenato/scripts/jabiru/coleta_radar.py", line 422, in main
     try: passos[nome] = f(m)
                         ^^^^
   File "/home/runner/work/economistarenato/economistarenato/scripts/jabiru/coleta_radar.py", line 332, in asv
-    if not lote: raise RuntimeError(f"SINAFLOR parou em {off} de {total}")
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-RuntimeError: SINAFLOR parou em 224 de 5451
+    if len(feats) < 0.95 * total: raise RuntimeError(f"SINAFLOR: vieram {len(feats)} de {total}")
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: SINAFLOR: vieram 3712 de 5451
 
 ppm_bovinos: 24,343 bytes
 pam_soja: 26,873 bytes
