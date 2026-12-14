@@ -2,9 +2,7 @@
  "gerado_em": "2026-12-14",
  "ultima_checagem": "2026-12-14",
  "situacao": "ok",
- "checagem_erros": [
-  "asv"
- ],
+ "checagem_erros": [],
  "corte_eudr": "2020-12-31",
  "anos": {
   "cobertura": 2025,
@@ -12,7 +10,7 @@
   "prodes": 2026,
   "car": 90773,
   "embargos": 810,
-  "asv": 1
+  "asv": 4358
  },
  "fontes": {
   "ibge_municipios": {
@@ -95,9 +93,9 @@
   "asv": {
    "url": "https://pamgia.ibama.gov.br/server/rest/services/SINAFLORGEO/sinaflor_proj_externo_merge_a/FeatureServer/6/query?where=uf='MS'",
    "baixado_em": "2026-12-14",
-   "registros_ms": 224,
-   "supressao_ms": 1,
-   "area_ha": 1000
+   "registros_ms": 5451,
+   "supressao_ms": 4358,
+   "area_ha": 1287513
   },
   "ppm_bovinos": {
    "url": "https://apisidra.ibge.gov.br/values/t/3939/n6/in%20n3%2050/v/105/p/last%201/c79/2670",
