@@ -33,6 +33,7 @@ URL = {
     "ibge_area": "https://servicodados.ibge.gov.br/api/v3/malhas/estados/50/metadados",
     "ppm_bovinos": "https://apisidra.ibge.gov.br/values/t/3939/n6/in%20n3%2050/v/105/p/last%201/c79/2670",
     "embargos": "https://dadosabertos.ibama.gov.br/dados/SIFISC/termo_embargo/termo_embargo/termo_embargo_csv.zip",
+    "asv": "https://pamgia.ibama.gov.br/server/rest/services/SINAFLORGEO/sinaflor_proj_externo_merge_a/FeatureServer/6/query",
     "pam_soja": "https://apisidra.ibge.gov.br/values/t/5457/n6/in%20n3%2050/v/8331/p/last%201/c782/40124",
 }
 PRODES = {  # workspace: (rótulo, como o campo state grafa MS)
@@ -313,6 +314,61 @@ def embargos(m):
     return len(ativos)
 
 
+# ---------- Autorizações de supressão (SINAFLOR/Ibama) ----------
+def asv(m):
+    """Autorizações de supressão de vegetação em MS registradas no SINAFLOR (Ibama, pamgia), com polígono.
+    Mede quanto do desmatamento PRODES 2021–25 cai dentro de área autorizada. Só agregados por município."""
+    import geopandas as gpd, pandas as pd
+    campos = "objectid,nm_orgao,tipo_atividade,municipio,dt_valid_inicio,dt_valid_fim,status_autorizacao,area_pamgia_ha"
+    feats, off = [], 0
+    while True:
+        r = requests.get(URL["asv"], headers=UA, timeout=300, params={
+            "where": "uf='MS'", "outFields": campos, "returnGeometry": "true", "outSR": 4326, "f": "geojson",
+            "orderByFields": "objectid", "resultOffset": off, "resultRecordCount": 1000})
+        r.raise_for_status()
+        lote = r.json().get("features", [])
+        feats += lote; off += len(lote)
+        if len(lote) < 1000: break
+    FONTES["asv"] = {"url": URL["asv"] + "?where=uf='MS'", "baixado_em": HOJE, "registros_ms": len(feats)}
+    g = gpd.GeoDataFrame.from_features(feats, crs=4326)
+    log("SINAFLOR MS:", len(g), "| órgãos:", g["nm_orgao"].value_counts().head(5).to_dict())
+    log("  tipos:", g["tipo_atividade"].value_counts().head(8).to_dict())
+    log("  situação:", g["status_autorizacao"].value_counts().head(8).to_dict())
+    ini = pd.to_datetime(g["dt_valid_inicio"], unit="ms", errors="coerce")
+    log("  início da validade por ano:", ini.dt.year.value_counts().sort_index().to_dict())
+    sup = g[g["tipo_atividade"].str.contains("Supress", case=False, na=False)
+            & ~g["status_autorizacao"].str.contains("Cancel|Suspens|Indefer", case=False, na=False)]
+    sup = sup[sup.geometry.notna() & ~sup.geometry.is_empty]
+    FONTES["asv"].update({"supressao_ms": len(sup), "area_ha": round(float(sup["area_pamgia_ha"].fillna(0).sum()))})
+    log("  ASV válidas com polígono:", len(sup), "| área declarada (ha):", round(float(sup["area_pamgia_ha"].fillna(0).sum())))
+    nomes = {x["municipio"].upper(): k for k, x in m.items()}
+    import unicodedata
+    tira = lambda t: unicodedata.normalize("NFKD", str(t)).encode("ascii", "ignore").decode().upper().strip()
+    nomes = {tira(x["municipio"]): k for k, x in m.items()}
+    for _, d in sup.iterrows():
+        k = nomes.get(tira(d["municipio"]))
+        if k:
+            m[k]["asv_n"] = m[k].get("asv_n", 0) + 1
+            m[k]["asv_area_ha"] = m[k].get("asv_area_ha", 0) + float(d["area_pamgia_ha"] or 0)
+    if not POLIS: return len(sup)
+    aut = sup.to_crs(5880)
+    aut = gpd.GeoDataFrame(geometry=[aut.geometry.buffer(0).union_all()], crs=5880)
+    pr = gpd.GeoDataFrame(pd.concat(POLIS, ignore_index=True), crs=4326)
+    pr = pr[pr["year"] <= 2025].to_crs(5880)
+    pr["geometry"] = pr.geometry.buffer(0)
+    pts = pr.copy(); pts["geometry"] = pr.representative_point()
+    malha = gpd.read_file(io.BytesIO(requests.get(URL["ibge_malha"], headers=UA, timeout=300).content))
+    col = next(c for c in malha.columns if c.lower() in ("codarea", "geocodigo", "cd_mun"))
+    malha = malha[[col, "geometry"]].rename(columns={col: "geocode"}).set_crs(4326, allow_override=True).to_crs(5880)
+    pr["geocode"] = gpd.sjoin(pts, malha, how="left", predicate="within")["geocode"].values
+    inter = gpd.overlay(pr, aut, how="intersection", keep_geom_type=True)
+    inter["ha"] = inter.area / 1e4
+    for cod, ha in inter.groupby("geocode")["ha"].sum().items():
+        if str(cod) in m: m[str(cod)]["prodes_2021_25_autorizado_ha"] = ha
+    log("PRODES 2021–25 dentro de ASV (ha):", round(inter["ha"].sum()))
+    return len(sup)
+
+
 # ---------- Monitoramento ----------
 def checa_fontes():
     """Checagem leve (dias sem coleta): confirma que cada fonte responde. Falha = alerta por e-mail do GitHub."""
@@ -350,7 +406,7 @@ def main():
 
     m = municipios()
     passos, erros = {}, []
-    for nome, f in [("cobertura", mb_cobertura), ("desmatamento", mb_desmatamento), ("prodes", prodes), ("car", car), ("embargos", embargos)]:
+    for nome, f in [("cobertura", mb_cobertura), ("desmatamento", mb_desmatamento), ("prodes", prodes), ("car", car), ("embargos", embargos), ("asv", asv)]:
         try: passos[nome] = f(m)
         except Exception:
             log(f"ERRO em {nome}\n" + traceback.format_exc()); erros.append(nome)
