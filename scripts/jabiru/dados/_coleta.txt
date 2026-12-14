@@ -1,0 +1,22 @@
+ibge_municipios: 37,797 bytes
+mb_cobertura: 78,296,450 bytes
+zip com: ['MAPBIOMAS_BRAZIL-COL.11-BIOME_STATE_MUNICIPALITY.xlsx']
+aba COVERAGE_11 de ['READ_ME', 'COVERAGE_11', 'PIVOT_COVERAGE', 'METADATA', 'LEGEND_CODE']
+cabeçalho: ['ID', 'COUNTRY', 'BIOME', 'REGION', 'STATE', 'GEOCODE', 'MUNICIPALITY', 'MUNICIPALITY-STATE', 'CLASS', 'CLASS_LEVEL_0', 'CLASS_LEVEL_1', 'CLASS_LEVEL_2', 'CLASS_LEVEL_3', 'CLASS_LEVEL_4', 'Y1985', 'Y1986', 'Y1987', 'Y1988', 'Y1989', 'Y1990'] ...
+mb_desmatamento: 31,841,648 bytes
+aba ANNUAL_DEFORESTATION de ['READ_ME', 'ANNUAL_DEFORESTATION', 'PIVOT_DEFORESTATION', 'METADATA', 'LEGEND']
+cabeçalho: ['COUNTRY', 'BIOME', 'REGION', 'STATE', 'MUNICIPALITY', 'GEOCODE', 'VERSION', 'COLLECTION', 'TRANSITION_CLASS_ID', 'TRANSITION_CLASS_NAME', 'CLASS_ID', 'CLASS_LEVEL_0', 'CLASS_LEVEL_1', 'CLASS_LEVEL_2', 'CLASS_LEVEL_3', 'CLASS_LEVEL_4', 'Y1987', 'Y1988', 'Y1989', 'Y1990'] ...
+ibge_malha: 373,409 bytes
+prodes-cerrado-nb: 14,746,514 bytes
+prodes-cerrado-nb polígonos MS desde 2021 : 9345
+  sem município (fora da malha): 1
+prodes-pantanal-nb: 7,731,303 bytes
+prodes-pantanal-nb polígonos MS desde 2021 : 4018
+prodes-mata-atlantica-nb: 396,646 bytes
+prodes-mata-atlantica-nb polígonos MS desde 2021 : 294
+CAR camadas MS: ['sicar:sicar_imoveis_historico_ms', 'sicar:sicar_imoveis_ms']
+CAR imóveis MS: 90773 | exemplo: {'FID': 'sicar_imoveis_ms.9457035', 'cod_imovel': 'MS-5000203-0076AA0F012743A5AF8B6E60B7A73F22', 'status_imovel': 'AT', 'dat_criacao': '2021-07-25T21:03:36.723', 'area': '331.3272', 'uf': 'MS', 'municipio': 'Água Clara', 'cod_municipio_ibge': '5000203', 'm_fiscal': '9.47', 'tipo_imovel': 'IRU'}
+CAR sem município: 0
+ppm_bovinos: 24,343 bytes
+pam_soja: 26,873 bytes
+municípios: 79 | anos: {'cobertura': 2025, 'desmatamento': 2025, 'prodes': 2026, 'car': 90773}

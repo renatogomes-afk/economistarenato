@@ -1,0 +1,49 @@
+# Radar EUDR do jabiru: coleta das fontes públicas (MapBiomas, PRODES/INPE, IBGE, CAR), sem IA.
+# Roda todo dia às 09:23 UTC (05:23 em Cuiabá). Na primeira execução bem-sucedida do mês faz a coleta completa;
+# nos outros dias só confere se cada fonte responde. Se uma fonte falhar, a execução falha (o GitHub manda e-mail)
+# e a coleta é tentada de novo no dia seguinte; a página continua com os últimos dados bons e mostra o aviso.
+name: jabiru - radar EUDR (coleta)
+
+on:
+  schedule:
+    - cron: "23 9 * * *"
+  push:
+    branches: [jabiru-radar]
+    paths: ["scripts/jabiru/coleta_radar.py", ".github/workflows/jabiru-radar.yml"]
+  workflow_dispatch:
+    inputs:
+      forcar:
+        description: "Refazer a coleta completa mesmo que a do mês já exista"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jabiru-radar
+  cancel-in-progress: false
+
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests openpyxl geopandas pyogrio
+      - name: Coleta
+        run: python scripts/jabiru/coleta_radar.py
+        env:
+          FORCAR: ${{ (inputs.forcar || github.event_name == 'push') && '1' || '0' }}
+      - name: Grava (também quando houve falha, para registrar o aviso na página)
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/jabiru/dados site/jabiru/radar
+          git diff --cached --quiet || git commit -m "jabiru: radar EUDR ($(date -u +%F))"
+          git pull --rebase -X theirs
+          git push
