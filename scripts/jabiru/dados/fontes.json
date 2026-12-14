@@ -2,7 +2,9 @@
  "gerado_em": "2026-12-14",
  "ultima_checagem": "2026-12-14",
  "situacao": "ok",
- "checagem_erros": [],
+ "checagem_erros": [
+  "asv"
+ ],
  "corte_eudr": "2020-12-31",
  "anos": {
   "cobertura": 2025,
