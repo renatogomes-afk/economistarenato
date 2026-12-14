@@ -330,7 +330,17 @@ def asv(m):
         feats += lote; off += len(lote)
         if len(lote) < 1000: break
     FONTES["asv"] = {"url": URL["asv"] + "?where=uf='MS'", "baixado_em": HOJE, "registros_ms": len(feats)}
-    g = gpd.GeoDataFrame.from_features(feats, crs=4326)
+    from shapely.geometry import shape
+    def geom(f):  # anéis com menos de 4 pontos (comuns no SINAFLOR) são descartados, não derrubam a coleta
+        gj = f.get("geometry")
+        if not gj: return None
+        if gj["type"] == "Polygon": gj = {"type": "MultiPolygon", "coordinates": [gj["coordinates"]]}
+        if gj["type"] != "MultiPolygon": return None
+        polis = [[a for a in p if len(a) >= 4] for p in gj["coordinates"]]
+        polis = [p for p in polis if p and len(p[0]) >= 4]
+        try: return shape({"type": "MultiPolygon", "coordinates": polis}).buffer(0) if polis else None
+        except Exception: return None
+    g = gpd.GeoDataFrame([f.get("properties", {}) for f in feats], geometry=[geom(f) for f in feats], crs=4326)
     log("SINAFLOR MS:", len(g), "| órgãos:", g["nm_orgao"].value_counts().head(5).to_dict())
     log("  tipos:", g["tipo_atividade"].value_counts().head(8).to_dict())
     log("  situação:", g["status_autorizacao"].value_counts().head(8).to_dict())
@@ -341,7 +351,6 @@ def asv(m):
     sup = sup[sup.geometry.notna() & ~sup.geometry.is_empty]
     FONTES["asv"].update({"supressao_ms": len(sup), "area_ha": round(float(sup["area_pamgia_ha"].fillna(0).sum()))})
     log("  ASV válidas com polígono:", len(sup), "| área declarada (ha):", round(float(sup["area_pamgia_ha"].fillna(0).sum())))
-    nomes = {x["municipio"].upper(): k for k, x in m.items()}
     import unicodedata
     tira = lambda t: unicodedata.normalize("NFKD", str(t)).encode("ascii", "ignore").decode().upper().strip()
     nomes = {tira(x["municipio"]): k for k, x in m.items()}
@@ -374,6 +383,7 @@ def checa_fontes():
     """Checagem leve (dias sem coleta): confirma que cada fonte responde. Falha = alerta por e-mail do GitHub."""
     erros = []
     testes = {k: URL[k] for k in ("mb_desmatamento", "ibge_municipios", "ppm_bovinos", "embargos")}
+    testes["asv"] = URL["asv"] + "?f=json"
     for ws in PRODES:
         testes[ws] = f"https://terrabrasilis.dpi.inpe.br/geoserver/{ws}/ows?service=WFS&version=2.0.0&request=GetCapabilities"
     for k, u in testes.items():
