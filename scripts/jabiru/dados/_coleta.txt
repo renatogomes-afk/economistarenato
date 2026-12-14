@@ -1,22 +1,11 @@
 ibge_municipios: 37,797 bytes
 mb_cobertura: 78,296,450 bytes
 zip com: ['MAPBIOMAS_BRAZIL-COL.11-BIOME_STATE_MUNICIPALITY.xlsx']
-aba COVERAGE_11
-ERRO em cobertura
-Traceback (most recent call last):
-  File "/home/runner/work/economistarenato/economistarenato/scripts/jabiru/coleta_radar.py", line 203, in main
-    try: passos[nome] = f(m)
-                        ^^^^
-  File "/home/runner/work/economistarenato/economistarenato/scripts/jabiru/coleta_radar.py", line 107, in mb_cobertura
-    for d in linhas_xlsx(r.content, "COVERAGE"):
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/economistarenato/economistarenato/scripts/jabiru/coleta_radar.py", line 83, in linhas_xlsx
-    ie = cab.index("STATE")
-         ^^^^^^^^^^^^^^^^^^
-ValueError: 'STATE' is not in list
-
+aba COVERAGE_11 de ['READ_ME', 'COVERAGE_11', 'PIVOT_COVERAGE', 'METADATA', 'LEGEND_CODE']
+cabeçalho: ['ID', 'COUNTRY', 'BIOME', 'REGION', 'STATE', 'GEOCODE', 'MUNICIPALITY', 'MUNICIPALITY-STATE', 'CLASS', 'CLASS_LEVEL_0', 'CLASS_LEVEL_1', 'CLASS_LEVEL_2', 'CLASS_LEVEL_3', 'CLASS_LEVEL_4', 'Y1985', 'Y1986', 'Y1987', 'Y1988', 'Y1989', 'Y1990'] ...
 mb_desmatamento: 31,841,648 bytes
-aba ANNUAL_DEFORESTATION
+aba ANNUAL_DEFORESTATION de ['READ_ME', 'ANNUAL_DEFORESTATION', 'PIVOT_DEFORESTATION', 'METADATA', 'LEGEND']
+cabeçalho: ['COUNTRY', 'BIOME', 'REGION', 'STATE', 'MUNICIPALITY', 'GEOCODE', 'VERSION', 'COLLECTION', 'TRANSITION_CLASS_ID', 'TRANSITION_CLASS_NAME', 'CLASS_ID', 'CLASS_LEVEL_0', 'CLASS_LEVEL_1', 'CLASS_LEVEL_2', 'CLASS_LEVEL_3', 'CLASS_LEVEL_4', 'Y1987', 'Y1988', 'Y1989', 'Y1990'] ...
 ibge_malha: 373,409 bytes
 prodes-cerrado-nb: 14,746,514 bytes
 prodes-cerrado-nb polígonos MS desde 2021 : 9345
@@ -25,9 +14,19 @@ prodes-pantanal-nb: 7,731,303 bytes
 prodes-pantanal-nb polígonos MS desde 2021 : 4018
 prodes-mata-atlantica-nb: 396,646 bytes
 prodes-mata-atlantica-nb polígonos MS desde 2021 : 294
+CAR camadas MS: ['sicar:sicar_imoveis_historico_ms', 'sicar:sicar_imoveis_ms']
+CAR campos: ['cod_imovel', 'status_imovel', 'dat_criacao', 'area', 'uf', 'municipio', 'cod_municipio_ibge', 'm_fiscal', 'tipo_imovel', 'flg_ativo', 'sicar_imoveis_historico_ms']
+ERRO em car
+Traceback (most recent call last):
+  File "/home/runner/work/economistarenato/economistarenato/scripts/jabiru/coleta_radar.py", line 285, in main
+    try: passos[nome] = f(m)
+                        ^^^^
+  File "/home/runner/work/economistarenato/economistarenato/scripts/jabiru/coleta_radar.py", line 227, in car
+    r = s.get(url, headers=UA, timeout=900); r.raise_for_status()
+                                             ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://geoserver.car.gov.br/geoserver/sicar/ows?service=WFS&version=2.0.0&request=GetFeature&typeName=sicar:sicar_imoveis_historico_ms&outputFormat=csv&propertyName=cod_imovel,status_imovel,dat_criacao,area,uf,municipio,cod_municipio_ibge,m_fiscal,tipo_imovel,flg_ativo,sicar_imoveis_historico_ms
+
 ppm_bovinos: 24,343 bytes
 pam_soja: 26,873 bytes
-CAR https://geoserver.car.gov.br/geoserver/sicar/ows?service=WFS&version=2.0.0&request=GetCapabilities 200 118829
-<?xml version="1.0" encoding="UTF-8"?><wfs:WFS_Capabilities version="2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.opengis.net/wfs/2.0" xmlns:wfs="http://www.opengis.net/wfs/2.0" xmlns:ows="http://www.opengis.net/ows/1.1" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:fes="http://www.opengis.net/fes/2.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xs="http://www.w3.org/2001/XMLSchema" xsi:schemaLocation="http://www.opengis.net/wfs/2.0 https://geoserver.car.gov.br/geoserver/schemas/wfs/2.0/wfs.xsd" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:sicar="/sicar" updateSequence="1363"><ows:ServiceIdentification><ows:Title/><ows:Abstract/><ows:ServiceType>WFS</ows:ServiceType><ows:ServiceTypeVersion>2.0.0</ows:ServiceTypeVersion><ows:Fees/><ows:AccessConstraints/></ows:ServiceIdentification><ows:ServiceProvider><ows:ProviderName>OSGeo</ows:ProviderName><ows:ServiceContact><ows:IndividualName>Claudius Ptolomaeus</ows:IndividualName><ows:PositionName>Chief Geographer</ows:PositionName><ows:ContactInfo><ows:Phone><ows:Voice/><ows:Facsimile/></ows:Phone><ows:Address><ows:DeliveryPoint/><ows:City>Alexandria</ows:City><ows:AdministrativeArea>Egyp
-CAR falhou https://consultapublica.car.gov.br/publico/estados/downloads ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\'consultapublica.car.gov.br\', port=443): Max retries exceeded with url: /publico/estados/downloads (Caused by NameResolutionError("HTTPSConnection(host=\'consultapublica.car.gov.br\', port=443): Failed to resolve \'consultapublica.car.gov.br\
-municípios: 79 | anos: {'desmatamento': 2025, 'prodes': 2026}

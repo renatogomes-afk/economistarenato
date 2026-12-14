@@ -57,5 +57,9 @@
    "bytes": 26873,
    "ano": "2025"
   }
- }
+ },
+ "ultima_checagem": "2026-12-14",
+ "checagem_erros": [
+  "car"
+ ]
 }
