@@ -1,0 +1,61 @@
+{
+ "gerado_em": "2026-12-14",
+ "corte_eudr": "2020-12-31",
+ "anos": {
+  "desmatamento": 2025,
+  "prodes": 2026
+ },
+ "fontes": {
+  "ibge_municipios": {
+   "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados/50/municipios",
+   "baixado_em": "2026-12-14",
+   "bytes": 37797
+  },
+  "mb_cobertura": {
+   "url": "https://drive.usercontent.google.com/download?id=1otOqymHuixvkRGVl65zTTNyfaHo46Gqk&export=download&confirm=t",
+   "baixado_em": "2026-12-14",
+   "bytes": 78296450
+  },
+  "mb_desmatamento": {
+   "url": "https://brasil.mapbiomas.org/wp-content/uploads/sites/3/2026/10/MAPBIOMAS-BRAZIL-DEFORESTATION-ANNUAL-MUNICIPALITY-COLLECTION_11.xlsx",
+   "baixado_em": "2026-12-14",
+   "bytes": 31841648,
+   "ano": 2025
+  },
+  "ibge_malha": {
+   "url": "https://servicodados.ibge.gov.br/api/v3/malhas/estados/50?intrarregiao=municipio&formato=application/vnd.geo+json&qualidade=intermediaria",
+   "baixado_em": "2026-12-14",
+   "bytes": 373409
+  },
+  "prodes-cerrado-nb": {
+   "url": "https://terrabrasilis.dpi.inpe.br/geoserver/prodes-cerrado-nb/ows?service=WFS&version=2.0.0&request=GetFeature&typeName=prodes-cerrado-nb:yearly_deforestation&outputFormat=application/json&srsName=EPSG:4326&CQL_FILTER=year>=2021 AND state IN ('MATO GROSSO DO SUL','MS')",
+   "baixado_em": "2026-12-14",
+   "bytes": 14746514,
+   "ano": 2026
+  },
+  "prodes-pantanal-nb": {
+   "url": "https://terrabrasilis.dpi.inpe.br/geoserver/prodes-pantanal-nb/ows?service=WFS&version=2.0.0&request=GetFeature&typeName=prodes-pantanal-nb:yearly_deforestation&outputFormat=application/json&srsName=EPSG:4326&CQL_FILTER=year>=2021 AND state IN ('MS','MATO GROSSO DO SUL')",
+   "baixado_em": "2026-12-14",
+   "bytes": 7731303,
+   "ano": 2025
+  },
+  "prodes-mata-atlantica-nb": {
+   "url": "https://terrabrasilis.dpi.inpe.br/geoserver/prodes-mata-atlantica-nb/ows?service=WFS&version=2.0.0&request=GetFeature&typeName=prodes-mata-atlantica-nb:yearly_deforestation&outputFormat=application/json&srsName=EPSG:4326&CQL_FILTER=year>=2021 AND state IN ('MS','MATO GROSSO DO SUL')",
+   "baixado_em": "2026-12-14",
+   "bytes": 396646,
+   "ano": 2025
+  },
+  "ppm_bovinos": {
+   "url": "https://apisidra.ibge.gov.br/values/t/3939/n6/in%20n3%2050/v/105/p/last%201/c79/2670",
+   "baixado_em": "2026-12-14",
+   "bytes": 24343,
+   "ano": "2025"
+  },
+  "pam_soja": {
+   "url": "https://apisidra.ibge.gov.br/values/t/5457/n6/in%20n3%2050/v/8331/p/last%201/c782/40124",
+   "baixado_em": "2026-12-14",
+   "bytes": 26873,
+   "ano": "2025"
+  }
+ }
+}
