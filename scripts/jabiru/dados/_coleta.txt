@@ -21,6 +21,36 @@ embargos: 47,125,432 bytes
 embargos MS: 1848 | ativos: 810
 geometrias válidas: 294 | ilegíveis: 0
 PRODES 2021–25 dentro de embargo (ha): 1823
+ERRO em asv
+Traceback (most recent call last):
+  File "/home/runner/work/economistarenato/economistarenato/scripts/jabiru/coleta_radar.py", line 410, in main
+    try: passos[nome] = f(m)
+                        ^^^^
+  File "/home/runner/work/economistarenato/economistarenato/scripts/jabiru/coleta_radar.py", line 333, in asv
+    g = gpd.GeoDataFrame.from_features(feats, crs=4326)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/geopandas/geodataframe.py", line 831, in from_features
+    "geometry": shape(feature["geometry"]) if feature["geometry"] else None
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/shapely/geometry/geo.py", line 113, in shape
+    return MultiPolygon([[c[0], c[1:]] for c in ob["coordinates"]])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/shapely/geometry/multipolygon.py", line 91, in __new__
+    p = polygon.Polygon(shell, holes)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/shapely/geometry/polygon.py", line 255, in __new__
+    holes = [LinearRing(ring) for ring in holes]
+             ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/shapely/geometry/polygon.py", line 109, in __new__
+    geom = shapely.linearrings(coordinates)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/shapely/decorators.py", line 184, in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/shapely/creation.py", line 324, in linearrings
+    return lib.linearrings(coords, np.intc(handle_nan), out=out, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: A linearring requires at least 4 coordinates.
+
 ppm_bovinos: 24,343 bytes
 pam_soja: 26,873 bytes
-municípios: 79 | anos: {'cobertura': 2025, 'desmatamento': 2025, 'prodes': 2026, 'car': 90773, 'embargos': 810}
