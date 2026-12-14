@@ -28,9 +28,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # Site em reformulação (14/12/2026): publica só a capa. As demais páginas continuam em site/ e no
+      # histórico; qualquer outro endereço cai no 404.html, que manda para a capa. /fato67 e /jabiru
+      # (páginas de clientes, sem link e com noindex) continuam no ar. Para voltar ao site inteiro,
+      # trocar "path: publicar" por "path: site" e apagar este passo.
+      - name: Monta a pasta só com a capa
+        run: |
+          mkdir publicar
+          cp -r site/index.html site/CNAME site/favicon.ico site/assets site/fato67 site/jabiru publicar/
+          rm -rf publicar/assets/arquivo
+          printf 'User-agent: *\nAllow: /\n\nSitemap: https://economistarenato.com.br/sitemap.xml\n' > publicar/robots.txt
+          printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://economistarenato.com.br/</loc></url>\n</urlset>\n' > publicar/sitemap.xml
+          printf '<!DOCTYPE html>\n<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/"><link rel="canonical" href="https://economistarenato.com.br/"><title>Renato W. Gomes, economista</title></head><body><script>location.replace("/")</script><a href="/">economistarenato.com.br</a></body></html>\n' > publicar/404.html
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: site
+          path: publicar
 
   deploy:
     needs: build

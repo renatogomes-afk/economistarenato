@@ -205,25 +205,18 @@ def chave_data(ed):
 
 # ------------------------------------------------------------------ páginas
 def pagina_inicio():
-    """Capa: enigmática e mínima. Não é divulgada; o marketing vai direto para /tech, /historia e /economia."""
+    """Capa: só a marca e o lugar (14/12/2026, estratégia do site em reformulação). As outras páginas saem do ar
+    no deploy (pages.yml publica só a capa); os links voltam aqui quando a nova estratégia estiver pronta."""
     rel = ""
     corpo = f"""
 <main class="capa-enigma">
   <a class="capa-marca" href="./" aria-label="Renato W. Gomes, economista">{MARCA_TAG}</a>
-  <p class="capa-frase">Cinco perguntas. Uma resposta por porta.</p>
-  <nav class="capa-portas" aria-label="Interesses">
-    <a href="tech/"><span>/tech</span><small>máquinas que trabalham</small></a>
-    <a href="bitcoin/"><span>/bitcoin</span><small>dinheiro sem dono</small></a>
-    <a href="historia/"><span>/historia</span><small>o que já aconteceu</small></a>
-    <a href="economia/"><span>/economia</span><small>o que já foi escrito</small></a>
-    <a href="ms/"><span>/ms</span><small>o chão onde se pisa</small></a>
-  </nav>
   <p class="capa-rodape">Campo Grande · MS</p>
 </main>
 </body>
 </html>
 """
-    escreve("", cabeca("Renato W. Gomes, economista", "Renato W. Gomes, economista (CORECON-MS 1297). Tecnologia, bitcoin, história e economia.", "", rel) + corpo)
+    escreve("", cabeca("Renato W. Gomes, economista", "Renato W. Gomes, economista (CORECON-MS 1297). Campo Grande, MS.", "", rel) + corpo)
 
 
 def edicoes_de(cid):
