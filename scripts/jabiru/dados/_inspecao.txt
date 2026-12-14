@@ -1,0 +1,156 @@
+
+=== https://dadosabertos.ibama.gov.br/api/3/action/package_show?id=fiscalizacao-termo-de-embargo | 502 | text/html; charset=UTF-8 | 6461
+<!DOCTYPE html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!
+hon/3.12.16/x64/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+
+=== https://dadosabertos.ibama.gov.br/dados/SIFISC/termo_embargo/termo_embargo/termo_embargo_csv.zip | 200 | application/zip | 47125432
+zip (parcial): BadZipFile('File is not a zip file')
+
+=== https://dadosabertos.ibama.gov.br/dados/SIFISC/termo_embargo/termo_embargo/termo_embargo_shp.zip | 404 | text/html; charset=iso-8859-1 | None
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<html><head>
+<title>404 Not Found</title>
+</head><body>
+<h1>Not Found</h1>
+<p>The requested URL was not found on this server.</p>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6a0772d6b9affae',t:'MTc5NzI4NTQ2MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6a0772d6b9affae',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
+
+
+=== https://pamgia.ibama.gov.br/server/rest/services?f=pjson | 200 | text/plain; charset=UTF-8 | None
+{
+ "currentVersion": 11.5,
+ "folders": [
+  "01_Publicacoes",
+  "01_Publicacoes_Bases",
+  "21_SIGA_Geo",
+  "23_DIPRO_FISCALIZACAO",
+  "app_dadosabertos",
+  "BasesSincronizadas",
+  "CAR_NACIONAL",
+  "CASV",
+  "central_log_rotinas",
+  "Coaer",
+  "crotalus",
+  "CTF_APP",
+  "DDA",
+  "Ferramentas",
+  "Gripe_Aviaria",
+  "Hosted",
+  "Inventario",
+  "Multiespectral_Drone",
+  "PAMGIA_AFF",
+  "PMOC",
+  "prevfogo",
+  "pro_especies",
+  "ProManguezal",
+  "Recooperar",
+  "SIGAGEO",
+  "SINAFLORGEO",
+  "SISCOM",
+  "sisfogo-db_incra",
+  "sisfogo_focos",
+  "Utilities"
+ ],
+ "services": [
+  {
+   "name": "acoes_fisc_dda",
+   "type": "FeatureServer"
+  },
+  {
+   "name": "acoes_fisc_dda",
+   "type": "MapServer"
+  },
+  {
+   "name": "Acumulo_Municipal_Deter_Boletim_Desmatamento",
+   "type": "FeatureServer"
+  },
+  {
+   "name": "Acumulo_Municipal_Deter_Boletim_Desmatamento",
+   "type": "MapServer"
+  },
+  {
+   "name": "Alertas_DETER_do_Boletim_de_Desmatamento_da_Amazônia",
+   "type": "FeatureServer"
+  },
+  {
+   "name": "Alertas_DETER_do_Boletim_de_Desmatamento_da_Amazônia",
+   "type": "MapServer"
+  },
+  {
+   "name": "Brigadas",
+   "type": "FeatureServer"
+  },
+  {
+   "name": "Brigadas",
+   "type": "MapServer"
+  },
+  {
+   "name": "ciman_operacoes_2_3",
+   "type": "FeatureServer"
+  },
+  {
+   "name": "ciman_operacoes_2_3",
+   "type": "MapServer"
+  },
+  {
+   "name": "Cimans_Estaduais",
+   "type": "FeatureServer"
+  },
+  {
+   "name": "Cimans_Estaduais",
+   "type": "MapServer"
+  },
+  {
+   "name": "Cobertura_Nat
+
+=== https://pamgia.ibama.gov.br/geoservicos/services/ows?service=WFS&request=GetCapabilities | 404 | text/html | None
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+<title>404 - File or directory not found.</title>
+<style type="text/css">
+<!--
+body{margin:0;font-size:.7em;font-family:Verdana, Arial, Helvetica, sans-serif;background:#EEEEEE;}
+fieldset{padding:0 15px 10px 15px;} 
+h1{font-size:2.4em;margin:0;color:#FFF;}
+h2{font-size:1.7em;margin:0;color:#CC0000;} 
+h3{font-size:1.2em;margin:10px 0 0 0;color:#000000;} 
+#header{width:96%;margin:0 0 0 0;padding:6px 2% 6px 2%;font-family:"trebuchet MS", Verdana, sans-serif;color:#FFF;
+background-color:#555555;}
+#content{margin:0 0 0 2%;position:relative;}
+.content-container{background:#FFF;width:96%;margin-top:8px;padding:10px;position:relative;}
+-->
+</style>
+</head>
+<body>
+<div id="header"><h1>Server Error</h1></div>
+<div id="content">
+ <div class="content-container"><fieldset>
+  <h2>404 - File or directory not found.</h2>
+  <h3>The resource you are looking for might have been removed, had its name changed, or is temporarily unavailable.</h3>
+ </fieldset></div>
+</div>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6a077330ac29181',t:'MTc5NzI4NTQ2MA=='};var l=window.parent.location,o;try{o=new URL(l.origin)
+
+=== https://siscom.ibama.gov.br/geoserver/publica/ows?service=WFS&request=GetCapabilities | 404 | text/html; charset=iso-8859-1 | None
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<html><head>
+<title>404 Not Found</title>
+</head><body>
+<h1>Not Found</h1>
+<p>The requested URL /geoserver/publica/ows was not found on this server.</p>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6a077357deca1bf',t:'MTc5NzI4NTQ2MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6a077357deca1bf',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
