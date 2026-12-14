@@ -17,6 +17,10 @@ prodes-mata-atlantica-nb polígonos MS desde 2021 : 294
 CAR camadas MS: ['sicar:sicar_imoveis_historico_ms', 'sicar:sicar_imoveis_ms']
 CAR imóveis MS: 90773 | exemplo: {'FID': 'sicar_imoveis_ms.9457035', 'cod_imovel': 'MS-5000203-0076AA0F012743A5AF8B6E60B7A73F22', 'status_imovel': 'AT', 'dat_criacao': '2021-07-25T21:03:36.723', 'area': '331.3272', 'uf': 'MS', 'municipio': 'Água Clara', 'cod_municipio_ibge': '5000203', 'm_fiscal': '9.47', 'tipo_imovel': 'IRU'}
 CAR sem município: 0
+embargos: 47,125,432 bytes
+embargos MS: 1848 | ativos: 810
+geometrias válidas: 294 | ilegíveis: 0
+PRODES 2021–25 dentro de embargo (ha): 1823
 ppm_bovinos: 24,343 bytes
 pam_soja: 26,873 bytes
-municípios: 79 | anos: {'cobertura': 2025, 'desmatamento': 2025, 'prodes': 2026, 'car': 90773}
+municípios: 79 | anos: {'cobertura': 2025, 'desmatamento': 2025, 'prodes': 2026, 'car': 90773, 'embargos': 810}
