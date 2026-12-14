@@ -154,6 +154,9 @@ def mb_desmatamento(m):
                 v = num(d.get(f"Y{a}", d.get(str(a))))
                 m[g][k] = m[g].get(k, 0) + v
                 m[g][f"mb_desm_{tipo}_desde{CORTE}_ha"] = m[g].get(f"mb_desm_{tipo}_desde{CORTE}_ha", 0) + v
+                # vegetação perdida: formação florestal (3), savânica (4) ou outra (campo, área úmida...)
+                veg = {3: "florestal", 4: "savanica"}.get(int(num(d.get("CLASS_ID"))), "outra")
+                m[g][f"mb_desm_{veg}_desde{CORTE}_ha"] = m[g].get(f"mb_desm_{veg}_desde{CORTE}_ha", 0) + v
     FONTES["mb_desmatamento"]["ano"] = ult
     return ult
 
