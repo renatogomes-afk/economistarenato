@@ -32,9 +32,13 @@ T = {
 <h2>O que o número não diz</h2>
 <p>Satélite mostra que a vegetação sumiu, não se a supressão era permitida. A lei brasileira autoriza desmatar parte de cada imóvel, e a EUDR exige as duas coisas: área sem desmatamento depois de 2020 e produção legal. E nem toda vegetação perdida é floresta no sentido estrito da regra europeia: segundo o MapBiomas, só um terço do que o estado perdeu desde 2021 era formação florestal, e nos municípios do Pantanal, menos de um quarto. O resto é savana e campo. Por isso o próximo passo do radar cruza cada polígono com as autorizações publicadas no Diário Oficial do estado.</p>
 """,
+    serie_t="Como mudou desde 2020?", serie_txt='O desmatamento medido pelo PRODES ficou perto de 95 mil hectares por ano entre 2021 e 2024 e caiu quase à metade em 2025, para 51 mil. Quase toda a queda veio do Pantanal: Corumbá passou de uma média de 41 mil hectares por ano para 17 mil. Um ano não faz tendência. A seca e os incêndios de 2024 podem ter mudado o que o satélite consegue ver, e só a próxima edição dirá se a queda se sustenta. Ela também não foi geral: em 15 dos 79 municípios o desmatamento de 2025 superou a média dos quatro anos anteriores, entre eles Ribas do Rio Pardo, centro da expansão do eucalipto.</p><p class=lede>No uso da terra, a direção é clara. Desde 2020 a soja ganhou 490 mil hectares, mais da metade só em 2025, e o eucalipto ganhou 350 mil, enquanto o pasto perdeu 1 milhão. A formação florestal encolheu todos os anos, 4% no período. Campos e áreas úmidas sobem e descem com as cheias do Pantanal, e por isso o total de vegetação nativa oscila de um ano para outro sem que isso signifique recuperação.',
+    f1="Desmatamento por ano-PRODES em MS, em mil hectares", f1n="O ano-PRODES vai de agosto a julho. 2026: só Cerrado, preliminar.",
+    f2="Mudança no uso da terra, 2020 a {a}, em mil hectares (MapBiomas)",
+    usos=["Soja", "Silvicultura", "Cana", "Outras lavouras", "Pasto", "Vegetação nativa"], biomas=["Cerrado", "Pantanal", "Mata Atlântica"],
     painel="Os números de hoje", fig_top="Desmatamento por município desde 2021 (PRODES), em hectares",
     tab="Os 79 municípios", busca="Buscar município", baixar="Baixar a tabela (CSV)",
-    cols=["Município", "Bioma", "Soja (mil ha)", "Pasto (mil ha)", "Veg. nativa (% da área)", "PRODES 2021–25 (ha)", "MapBiomas 2021–25 (ha)", "Rebanho (mil cab.)", "Imóveis no CAR"],
+    cols=["Município", "Bioma", "Soja (mil ha)", "Pasto (mil ha)", "Veg. nativa (% da área)", "PRODES 2021–25 (ha)", "MapBiomas 2021–25 (ha)", "Rebanho (mil cab.)", "Imóveis no CAR", "Veg. nativa 2020→{a} (%)", "PRODES 2025 vs média 2021–24"],
     kpi=["ha desmatados desde 2021 (PRODES 2021–2025)", "do desmatamento em 3 municípios", "da soja nos 15 maiores produtores", "do desmatamento nesses 15"],
     ler_t="Como ler",
     ler="""<li><b>Isto é contexto, não certificado.</b> O radar diz onde o risco se concentra. A conformidade de um lote depende do polígono da fazenda, que é a próxima etapa do serviço.</li>
@@ -65,9 +69,13 @@ T = {
 <h2>What the number does not say</h2>
 <p>Satellites show that vegetation disappeared, not whether clearing was permitted. Brazilian law allows part of each property to be cleared, and the EUDR requires both: no deforestation after 2020 and legal production. Nor is all the lost vegetation forest in the regulation's strict sense: according to MapBiomas, only a third of what the state has lost since 2021 was forest formation, and in the Pantanal municipalities less than a quarter. The rest is savanna and grassland. Hence the radar's next step: matching each polygon against clearing permits published in the state's official gazette.</p>
 """,
+    serie_t="How has it changed since 2020?", serie_txt="Clearing measured by PRODES held near 95,000 hectares a year in 2021–24 and almost halved in 2025, to 51,000. Nearly all of the fall came from the Pantanal: Corumbá went from an average of 41,000 hectares a year to 17,000. One year is not a trend. The drought and fires of 2024 may have changed what satellites can see, and only the next edition will show whether the fall holds. Nor was it universal: in 15 of the 79 municipalities clearing in 2025 exceeded the previous four-year average, among them Ribas do Rio Pardo, the hub of eucalyptus expansion.</p><p class=lede>In land use the direction is clear. Since 2020 soy has gained 490,000 hectares, more than half of it in 2025 alone, and eucalyptus 350,000, while pasture lost 1m. Forest formation shrank every year, by 4% over the period. Grassland and wetlands rise and fall with the Pantanal's floods, so total native vegetation swings from year to year without that meaning recovery.",
+    f1="Clearing by PRODES year in the state, '000 hectares", f1n="The PRODES year runs from August to July. 2026: Cerrado only, preliminary.",
+    f2="Change in land use, 2020 to {a}, '000 hectares (MapBiomas)",
+    usos=["Soy", "Planted forest", "Sugar cane", "Other crops", "Pasture", "Native vegetation"], biomas=["Cerrado", "Pantanal", "Atlantic Forest"],
     painel="Today's numbers", fig_top="Clearing by municipality since 2021 (PRODES), hectares",
     tab="All 79 municipalities", busca="Search municipality", baixar="Download the table (CSV)",
-    cols=["Municipality", "Biome", "Soy ('000 ha)", "Pasture ('000 ha)", "Native veg. (% of area)", "PRODES 2021–25 (ha)", "MapBiomas 2021–25 (ha)", "Cattle ('000 head)", "CAR properties"],
+    cols=["Municipality", "Biome", "Soy ('000 ha)", "Pasture ('000 ha)", "Native veg. (% of area)", "PRODES 2021–25 (ha)", "MapBiomas 2021–25 (ha)", "Cattle ('000 head)", "CAR properties", "Native veg. 2020→{a} (%)", "PRODES 2025 vs 2021–24 avg."],
     kpi=["ha cleared since 2021 (PRODES 2021–2025)", "of clearing in 3 municipalities", "of soy in the 15 largest producers", "of clearing in those 15"],
     ler_t="How to read it",
     ler="""<li><b>This is context, not certification.</b> The radar shows where risk concentrates. Whether a given shipment complies depends on the farm polygon, the service's next stage.</li>
@@ -122,6 +130,13 @@ th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
 th[aria-sort]::after{content:" ↓"}th[aria-sort=ascending]::after{content:" ↑"}
 td{text-align:right;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
 tr.hi td{background:#fbe9ec}
+.sec figure{position:static}.sec .lede{max-width:68ch;margin:0 0 28px}
+.yr{display:grid;grid-template-columns:3.5em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px;padding:5px 0}
+.yr .st3{display:flex;height:16px}.yr .st3 i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin-top:10px}.leg i{display:inline-block;width:10px;height:10px;margin-right:5px}
+.dv{display:grid;grid-template-columns:9em minmax(0,1fr) minmax(0,1fr) 4.5em;gap:0 8px;align-items:center;font-size:14px;padding:5px 0}
+.dv i{display:block;height:14px}.dv .n{justify-self:end;background:var(--red)}.dv .p{background:var(--ink)}
+.dv em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px}
 .grid2 ul{padding-left:18px;margin:0}.grid2 li{margin-bottom:10px;font-size:15px}
 .grid2 p{font-size:15px;margin:0 0 12px}
@@ -138,20 +153,31 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const n=(x,k)=>+x[k]||0, P=x=>[2021,2022,2023,2024,2025].reduce((s,a)=>s+n(x,'prodes_'+a+'_ha'),0);
 const M=x=>[2021,2022,2023,2024,2025].reduce((s,a)=>s+n(x,'mb_desm_'+a+'_ha'),0);
 fetch(L.dados).then(r=>r.json()).then(({meta,municipios:ms})=>{
+  const fim=(meta.anos&&meta.anos.cobertura)||2025, sg=v=>v==null?'–':(v>0?'+':'')+fmt(v);
+  document.querySelectorAll('th,figcaption').forEach(e=>e.textContent=e.textContent.replace('{a}',fim));
+  const F=meta.fontes||{}, ws=['prodes-cerrado-nb','prodes-pantanal-nb','prodes-mata-atlantica-nb'], cor=['#8a8984','#C8102E','#121212'];
+  const anos=[...new Set(ws.flatMap(w=>Object.keys((F[w]||{}).ha_por_ano||{})))].sort();
+  const porAno=anos.map(a=>ws.map(w=>+(((F[w]||{}).ha_por_ano||{})[a]||0))), mxA=Math.max(...porAno.map(v=>v[0]+v[1]+v[2]));
+  document.getElementById('f1').innerHTML=anos.map((a,i)=>`<div class="yr"><span>${esc(a)}</span><span class="st3">${porAno[i].map((v,j)=>`<i style="width:${(100*v/mxA).toFixed(2)}%;background:${cor[j]}"></i>`).join('')}</span><em>${fmt((porAno[i][0]+porAno[i][1]+porAno[i][2])/1e3)}</em></div>`).join('')
+    +`<div class="leg">${L.biomas.map((b,j)=>`<span><i style="background:${cor[j]}"></i>${esc(b)}</span>`).join('')}</div>`;
+  const us=['soja','silvicultura','cana','outras_lavouras','pasto','veg_nativa'], dv=us.map(u=>ms.reduce((s,x)=>s+n(x,u+'_'+fim+'_ha')-n(x,u+'_2020_ha'),0)/1e3), mxD=Math.max(...dv.map(Math.abs));
+  document.getElementById('f2').innerHTML=us.map((u,i)=>{const w=(100*Math.abs(dv[i])/mxD).toFixed(1);return `<div class="dv"><span>${esc(L.usos[i])}</span><span>${dv[i]<0?`<i class="n" style="width:${w}%"></i>`:''}</span><span>${dv[i]>0?`<i class="p" style="width:${w}%"></i>`:''}</span><em>${sg(dv[i])}</em></div>`}).join('');
   const rows=ms.map(x=>({nome:x.municipio,bio:x.biomas||'',soja:n(x,'soja_ha')/1e3,pasto:n(x,'pasto_ha')/1e3,
-    veg:x.area_mapeada_ha?100*n(x,'veg_nativa_ha')/n(x,'area_mapeada_ha'):null,pr:P(x),mb:M(x),boi:n(x,'bovinos_cab')/1e3,car:n(x,'car_IRU_n')||null}));
+    veg:x.area_mapeada_ha?100*n(x,'veg_nativa_ha')/n(x,'area_mapeada_ha'):null,pr:P(x),mb:M(x),boi:n(x,'bovinos_cab')/1e3,car:n(x,'car_IRU_n')||null,
+    vd:n(x,'veg_nativa_2020_ha')?100*(n(x,'veg_nativa_'+fim+'_ha')-n(x,'veg_nativa_2020_ha'))/n(x,'veg_nativa_2020_ha'):null,
+    tr:(()=>{const b=[2021,2022,2023,2024].reduce((s,a)=>s+n(x,'prodes_'+a+'_ha'),0)/4;return b>=50?100*(n(x,'prodes_2025_ha')-b)/b:null})()}));
   const tot=rows.reduce((s,r)=>s+r.pr,0), byP=[...rows].sort((a,b)=>b.pr-a.pr), byS=[...rows].sort((a,b)=>b.soja-a.soja).slice(0,15);
   const sum=(a,f)=>a.reduce((s,r)=>s+f(r),0), totS=sum(rows,r=>r.soja);
   const k=[Math.round(tot/1e3)*1e3, 100*sum(byP.slice(0,3),r=>r.pr)/tot, 100*sum(byS,r=>r.soja)/totS, 100*sum(byS,r=>r.pr)/tot];
   document.getElementById('kpis').innerHTML=k.map((v,i)=>`<div><b class="${i==1?'r':''}">${i?fmt(v)+'%':fmt(v)}</b><span>${L.kpi[i]}</span></div>`).join('');
   const top=byP.slice(0,12), mx=top[0].pr, pant=new Set(rows.filter(r=>r.bio.includes('Pantanal')).map(r=>r.nome));
   document.getElementById('bars').innerHTML=top.map(r=>`<div class="bar ${pant.has(r.nome)?'p':''}"><span>${esc(r.nome)}</span><i style="width:${(100*r.pr/mx).toFixed(1)}%"></i><em>${fmt(r.pr)}</em></div>`).join('');
-  const cols=['nome','bio','soja','pasto','veg','pr','mb','boi','car'], dig=[0,0,0,0,0,0,0,0,0];
+  const cols=['nome','bio','soja','pasto','veg','pr','mb','boi','car','vd','tr'];
   let key='pr', asc=false, q='';
   const th=document.querySelectorAll('thead th'), tb=document.querySelector('tbody');
   const draw=()=>{const v=rows.filter(r=>r.nome.toLowerCase().includes(q)).sort((a,b)=>{const x=a[key],y=b[key];
       return (typeof x=='string'?x.localeCompare(y):(x??-1)-(y??-1))*(asc?1:-1)});
-    tb.innerHTML=v.map(r=>`<tr class="${byP.indexOf(r)<3?'hi':''}">`+cols.map((c,i)=>`<td>${i<2?esc(r[c]):fmt(r[c],c=='soja'||c=='pasto'?1:0)}</td>`).join('')+'</tr>').join('');
+    tb.innerHTML=v.map(r=>`<tr class="${byP.indexOf(r)<3?'hi':''}">`+cols.map((c,i)=>`<td>${i<2?esc(r[c]):c=='vd'||c=='tr'?sg(r[c])+(r[c]==null?'':'%'):fmt(r[c],c=='soja'||c=='pasto'?1:0)}</td>`).join('')+'</tr>').join('');
     th.forEach((t,i)=>cols[i]==key?t.setAttribute('aria-sort',asc?'ascending':'descending'):t.removeAttribute('aria-sort'))};
   th.forEach((t,i)=>t.addEventListener('click',()=>{asc=key==cols[i]?!asc:i<2;key=cols[i];draw()}));
   document.getElementById('q').addEventListener('input',e=>{q=e.target.value.toLowerCase().trim();draw()});
@@ -166,7 +192,7 @@ fetch(L.dados).then(r=>r.json()).then(({meta,municipios:ms})=>{
 
 def pagina(t):
     ths = "".join(f"<th scope=col>{c}</th>" for c in t["cols"])
-    js_cfg = "window.L_=" + json.dumps({"dados": t["dados"], "loc": t["num_loc"], "kpi": t["kpi"], "ok": t["st_ok"], "err": t["st_err"]}, ensure_ascii=False) + ";"
+    js_cfg = "window.L_=" + json.dumps({"dados": t["dados"], "loc": t["num_loc"], "kpi": t["kpi"], "ok": t["st_ok"], "err": t["st_err"], "usos": t["usos"], "biomas": t["biomas"]}, ensure_ascii=False) + ";"
     return f"""<!doctype html>
 <html lang="{t['lang']}">
 <head>
@@ -188,6 +214,9 @@ def pagina(t):
 <div class="w cols"><article>{t['body']}</article>
 <figure><figcaption>{t['fig_top']}</figcaption><div id="bars"></div>
 <p class="note">{'Em vermelho, municípios com área no Pantanal.' if t['lang']=='pt-BR' else 'In red, municipalities with land in the Pantanal.'}</p></figure></div>
+<section class="w sec"><h2>{t['serie_t']}</h2><p class="lede">{t['serie_txt']}</p>
+<div class="grid2"><figure><figcaption>{t['f1']}</figcaption><div id="f1"></div><p class="note">{t['f1n']}</p></figure>
+<figure><figcaption>{t['f2']}</figcaption><div id="f2"></div></figure></div></section>
 <section class="w sec"><h2>{t['tab']}</h2>
 <div class="tools"><input id="q" type="search" placeholder="{t['busca']}" aria-label="{t['busca']}"><a class="btn" href="{t['csv']}">{t['baixar']}</a></div>
 <div class="scroll"><table><thead><tr>{ths}</tr></thead><tbody></tbody></table></div>
