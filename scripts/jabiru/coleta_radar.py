@@ -182,6 +182,7 @@ def prodes(m):
         sem = j["geocode"].isna().sum()
         if sem: log("  sem município (fora da malha):", sem)
         FONTES[ws]["ano"] = int(j["year"].max())
+        FONTES[ws]["ha_por_ano"] = {int(a): round(v * 100) for a, v in j.groupby("year")["area_km"].sum().items()}
         ult = max(ult or 0, int(j["year"].max()))
         for (cod, ano), area in j.groupby(["geocode", "year"])["area_km"].sum().items():
             cod = str(cod)
@@ -220,10 +221,15 @@ def car(m):
     log("CAR camadas MS:", ms)
     alvo = "sicar:sicar_imoveis_ms" if "sicar:sicar_imoveis_ms" in ms else next(c for c in ms if "imove" in c.lower() and "hist" not in c.lower())
     campos = "cod_imovel,status_imovel,area,municipio,cod_municipio_ibge,tipo_imovel,m_fiscal"
-    url = CAR_WFS + f"?service=WFS&version=2.0.0&request=GetFeature&typeName={alvo}&outputFormat=csv&propertyName={campos}"
-    r = s.get(url, headers=UA, timeout=900); r.raise_for_status()
-    FONTES["car"] = {"url": url, "baixado_em": HOJE, "bytes": len(r.content), "camada": alvo}
-    linhas = list(csv.DictReader(io.StringIO(r.content.decode("utf-8", "replace"))))
+    url = CAR_WFS + f"?service=WFS&version=2.0.0&request=GetFeature&typeName={alvo}&outputFormat=csv&propertyName={campos}&sortBy=cod_imovel"
+    linhas, pag, tam = [], 10000, 0
+    while True:  # o servidor entrega no máximo 10 mil imóveis por pedido
+        r = s.get(url + f"&count={pag}&startIndex={len(linhas)}", headers=UA, timeout=900); r.raise_for_status()
+        lote = list(csv.DictReader(io.StringIO(r.content.decode("utf-8", "replace"))))
+        linhas += lote; tam += len(r.content)
+        if len(lote) < pag or len(linhas) > 2_000_000: break
+    FONTES["car"] = {"url": url, "baixado_em": HOJE, "bytes": tam, "camada": alvo, "imoveis": len(linhas)}
+    if len({d["cod_imovel"] for d in linhas}) != len(linhas): raise ValueError("CAR: paginação repetiu imóveis")
     log("CAR imóveis MS:", len(linhas), "| exemplo:", linhas[0] if linhas else None)
     nomes = {x["municipio"].lower(): g for g, x in m.items()}
     sem = 0
