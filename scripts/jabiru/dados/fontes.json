@@ -1,9 +1,14 @@
 {
  "gerado_em": "2026-12-14",
+ "ultima_checagem": "2026-12-14",
+ "situacao": "ok",
+ "checagem_erros": [],
  "corte_eudr": "2020-12-31",
  "anos": {
+  "cobertura": 2025,
   "desmatamento": 2025,
-  "prodes": 2026
+  "prodes": 2026,
+  "car": 10000
  },
  "fontes": {
   "ibge_municipios": {
@@ -14,7 +19,8 @@
   "mb_cobertura": {
    "url": "https://drive.usercontent.google.com/download?id=1otOqymHuixvkRGVl65zTTNyfaHo46Gqk&export=download&confirm=t",
    "baixado_em": "2026-12-14",
-   "bytes": 78296450
+   "bytes": 78296450,
+   "ano": 2025
   },
   "mb_desmatamento": {
    "url": "https://brasil.mapbiomas.org/wp-content/uploads/sites/3/2026/10/MAPBIOMAS-BRAZIL-DEFORESTATION-ANNUAL-MUNICIPALITY-COLLECTION_11.xlsx",
@@ -45,6 +51,12 @@
    "bytes": 396646,
    "ano": 2025
   },
+  "car": {
+   "url": "https://geoserver.car.gov.br/geoserver/sicar/ows?service=WFS&version=2.0.0&request=GetFeature&typeName=sicar:sicar_imoveis_ms&outputFormat=csv&propertyName=cod_imovel,status_imovel,area,municipio,cod_municipio_ibge,tipo_imovel,m_fiscal",
+   "baixado_em": "2026-12-14",
+   "bytes": 1353013,
+   "camada": "sicar:sicar_imoveis_ms"
+  },
   "ppm_bovinos": {
    "url": "https://apisidra.ibge.gov.br/values/t/3939/n6/in%20n3%2050/v/105/p/last%201/c79/2670",
    "baixado_em": "2026-12-14",
@@ -57,9 +69,5 @@
    "bytes": 26873,
    "ano": "2025"
   }
- },
- "ultima_checagem": "2026-12-14",
- "checagem_erros": [
-  "car"
- ]
+ }
 }

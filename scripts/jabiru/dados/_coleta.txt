@@ -15,18 +15,8 @@ prodes-pantanal-nb polígonos MS desde 2021 : 4018
 prodes-mata-atlantica-nb: 396,646 bytes
 prodes-mata-atlantica-nb polígonos MS desde 2021 : 294
 CAR camadas MS: ['sicar:sicar_imoveis_historico_ms', 'sicar:sicar_imoveis_ms']
-CAR campos: ['cod_imovel', 'status_imovel', 'dat_criacao', 'area', 'uf', 'municipio', 'cod_municipio_ibge', 'm_fiscal', 'tipo_imovel', 'flg_ativo', 'sicar_imoveis_historico_ms']
-ERRO em car
-Traceback (most recent call last):
-  File "/home/runner/work/economistarenato/economistarenato/scripts/jabiru/coleta_radar.py", line 285, in main
-    try: passos[nome] = f(m)
-                        ^^^^
-  File "/home/runner/work/economistarenato/economistarenato/scripts/jabiru/coleta_radar.py", line 227, in car
-    r = s.get(url, headers=UA, timeout=900); r.raise_for_status()
-                                             ^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
-    raise HTTPError(http_error_msg, response=self)
-requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://geoserver.car.gov.br/geoserver/sicar/ows?service=WFS&version=2.0.0&request=GetFeature&typeName=sicar:sicar_imoveis_historico_ms&outputFormat=csv&propertyName=cod_imovel,status_imovel,dat_criacao,area,uf,municipio,cod_municipio_ibge,m_fiscal,tipo_imovel,flg_ativo,sicar_imoveis_historico_ms
-
+CAR imóveis MS: 10000 | exemplo: {'FID': 'sicar_imoveis_ms.10362338', 'cod_imovel': 'MS-5003702-0C379DD24883490490D94000CFC36390', 'status_imovel': 'AT', 'dat_criacao': '2022-05-13T15:33:02.441', 'area': '3.8944', 'uf': 'MS', 'municipio': 'Itaporã', 'cod_municipio_ibge': '5004502', 'm_fiscal': '0.13', 'tipo_imovel': 'IRU'}
+CAR sem município: 0
 ppm_bovinos: 24,343 bytes
 pam_soja: 26,873 bytes
+municípios: 79 | anos: {'cobertura': 2025, 'desmatamento': 2025, 'prodes': 2026, 'car': 10000}
