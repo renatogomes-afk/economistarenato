@@ -9,7 +9,7 @@ on:
     - cron: "23 9 * * *"
   push:
     branches: [jabiru-radar]
-    paths: ["scripts/jabiru/**.py", ".github/workflows/jabiru-radar.yml"]
+    paths: ["scripts/jabiru/coleta_radar.py", ".github/workflows/jabiru-radar.yml"]
   workflow_dispatch:
     inputs:
       forcar:

@@ -312,8 +312,9 @@ def main():
         for k, v in list(x.items()):
             if isinstance(v, float): x[k] = round(v, 1)
     campos = sorted({k for x in linhas for k in x}, key=lambda k: (k not in ("geocode", "municipio", "regiao_imediata", "biomas"), k))
-    with open(os.path.join(OUT, "radar_ms.csv"), "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=campos); w.writeheader(); w.writerows(linhas)
+    for pasta in (OUT, SITE):  # cópia em site/ para o download público
+        with open(os.path.join(pasta, "radar_ms.csv"), "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=campos); w.writeheader(); w.writerows(linhas)
     meta = {"gerado_em": HOJE, "ultima_checagem": HOJE, "situacao": "ok", "checagem_erros": [],
             "corte_eudr": "2020-12-31", "anos": passos, "fontes": FONTES}
     json.dump(meta, open(arq_meta, "w"), ensure_ascii=False, indent=1)
