@@ -13,7 +13,7 @@ Saídas:
   scripts/jabiru/dados/_coleta.txt     registro da execução
 """
 import csv, datetime as dt, io, json, os, ssl, traceback, zipfile
-import requests
+import requests, time
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
@@ -322,14 +322,25 @@ def asv(m):
     campos = "objectid,nm_orgao,tipo_atividade,municipio,dt_valid_inicio,dt_valid_fim,status_autorizacao,area_pamgia_ha"
     ids = sorted(requests.get(URL["asv"], headers=UA, timeout=300,
                  params={"where": "uf='MS'", "returnIdsOnly": "true", "f": "json"}).json()["objectIds"])
-    total, feats = len(ids), []
-    for i in range(0, total, 100):  # paginação por objectid: o offset do servidor para em ~224
-        r = requests.post(URL["asv"], headers=UA, timeout=300, data={
-            "objectIds": ",".join(map(str, ids[i:i + 100])), "outFields": campos,
-            "returnGeometry": "true", "outSR": 4326, "f": "geojson"})
-        r.raise_for_status()
-        feats += r.json().get("features", [])
-    if len(feats) < 0.95 * total: raise RuntimeError(f"SINAFLOR: vieram {len(feats)} de {total}")
+    total = len(ids)
+    def pega(lote, geo, tent=3):
+        for t in range(tent):
+            r = requests.post(URL["asv"], headers=UA, timeout=300, data={
+                "objectIds": ",".join(map(str, lote)), "outFields": campos, "returnGeometry": "true" if geo else "false",
+                "outSR": 4326, "f": "geojson" if geo else "json"})
+            j = r.json() if r.ok else {"error": r.status_code}
+            if "error" not in j: return j.get("features", [])
+            time.sleep(5 * (t + 1))
+        raise RuntimeError(f"SINAFLOR: erro persistente {j.get('error')}")
+    # atributos de todas (sem geometria, lotes grandes) + geometrias em lotes pequenos; o que não tiver polígono é contado à parte
+    attrs = [f["attributes"] for i in range(0, total, 500) for f in pega(ids[i:i + 500], False)]
+    if len(attrs) < total: raise RuntimeError(f"SINAFLOR: vieram {len(attrs)} de {total} registros")
+    geo = {}
+    for i in range(0, total, 50):
+        for f in pega(ids[i:i + 50], True):
+            geo[f["properties"]["objectid"]] = f
+    feats = [geo.get(a["objectid"], {"properties": a, "geometry": None}) for a in attrs]
+    log("SINAFLOR com geometria:", len(geo), "de", total)
     log("SINAFLOR total MS (contagem do servidor):", total)
     FONTES["asv"] = {"url": URL["asv"] + "?where=uf='MS'", "baixado_em": HOJE, "registros_ms": len(feats)}
     from shapely.geometry import shape
