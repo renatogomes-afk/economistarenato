@@ -2,16 +2,15 @@
  "gerado_em": "2026-12-14",
  "ultima_checagem": "2026-12-14",
  "situacao": "ok",
- "checagem_erros": [
-  "asv"
- ],
+ "checagem_erros": [],
  "corte_eudr": "2020-12-31",
  "anos": {
   "cobertura": 2025,
   "desmatamento": 2025,
   "prodes": 2026,
   "car": 90773,
-  "embargos": 810
+  "embargos": 810,
+  "asv": 1
  },
  "fontes": {
   "ibge_municipios": {
@@ -79,7 +78,7 @@
   "car": {
    "url": "https://geoserver.car.gov.br/geoserver/sicar/ows?service=WFS&version=2.0.0&request=GetFeature&typeName=sicar:sicar_imoveis_ms&outputFormat=csv&propertyName=cod_imovel,status_imovel,area,municipio,cod_municipio_ibge,tipo_imovel,m_fiscal&CQL_FILTER=cod_municipio_ibge='<código IBGE>'",
    "baixado_em": "2026-12-14",
-   "bytes": 12499253,
+   "bytes": 12499254,
    "camada": "sicar:sicar_imoveis_ms",
    "imoveis": 90773
   },
@@ -90,6 +89,13 @@
    "registros_ms": 1848,
    "ativos_ms": 810,
    "ultima_data": "2026-04-29"
+  },
+  "asv": {
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/SINAFLORGEO/sinaflor_proj_externo_merge_a/FeatureServer/6/query?where=uf='MS'",
+   "baixado_em": "2026-12-14",
+   "registros_ms": 224,
+   "supressao_ms": 1,
+   "area_ha": 1000
   },
   "ppm_bovinos": {
    "url": "https://apisidra.ibge.gov.br/values/t/3939/n6/in%20n3%2050/v/105/p/last%201/c79/2670",
