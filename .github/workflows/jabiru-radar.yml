@@ -36,7 +36,7 @@ jobs:
       - run: pip install requests openpyxl geopandas pyogrio
       - name: Inspeção de fontes novas (só em ramos jabiru-insp-*)
         if: startsWith(github.ref_name, 'jabiru-insp')
-        run: python scripts/jabiru/inspeciona.py
+        run: python scripts/jabiru/inspeciona.py || true
       - name: Coleta
         if: ${{ !startsWith(github.ref_name, 'jabiru-insp') }}
         run: python scripts/jabiru/coleta_radar.py
