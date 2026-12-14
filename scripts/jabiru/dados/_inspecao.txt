@@ -1,0 +1,86 @@
+
+## SINAFLORGEO: ['SINAFLORGEO/sinaflor_proj_externo_merge_a:FeatureServer', 'SINAFLORGEO/sinaflor_proj_externo_merge_a:MapServer']
+   https://pamgia.ibama.gov.br/server/rest/services/SINAFLORGEO/sinaflor_proj_externo_merge_a/FeatureServer camadas: [(6, 'sinaflor_proj_externo_merge_a')]
+    campos sinaflor_proj_externo_merge_a ['objectid', 'objectid_origem', 'origem', 'nu_recibo', 'nu_autorizacao', 'tipo_emp', 'nm_orgao', 'nm_empreendimento', 'nu_art', 'tipo_atividade', 'nm_detentor', 'nu_cpf_cnpj', 'municipio', 'dt_valid_inicio', 'dt_valid_fim', 'status_autorizacao', 'nu_car_imovel', 'uf', 'area_pamgia_ha', 'bioma_pamgia', 'nm_uc_fed', 'presen_uc_fed', 'nm_uc_est', 'presen_uc_est', 'nm_ti', 'presen_ti', 'geom', 'Shape__Area', 'Shape__Length', 'dt_atualizacao']
+    contagem UF='MS' 5451
+    ex: {"objectid": 1, "objectid_origem": 35272, "origem": "INTEGRADO", "nu_recibo": null, "nu_autorizacao": "20358202035272", "tipo_emp": "Sem Informação", "nm_orgao": "Companhia Ambiental do Estado de São Paulo", "nm_empreendimento": "Mario Eduardo Gorski_Processo Cetesb n° 048986/2019-14", "nu_art": "27230190518764", "tipo_atividade": "Autorização de Supressão de Vegetação - ASV", "nm_detentor": "M***O E*****O G****I", "nu_cpf_cnpj": "14*.***.*59", "municipio": "IBIUNA", "dt_valid_inicio": 1604901600000, "dt_valid_fim": 1699509600000, "status_autorizacao": "Autorização Emitida", "nu_car_imovel": null, "uf": "SP", "area_pamgia_ha": 0.1296612553109415, "bioma_pamgia": "Mata Atlântica", "nm_uc_fed": null, "presen_uc_fed": "Não", "nm_uc_est": "APA ITUPARARANGA", "presen_uc_est": "Sim", "nm_ti": nu
+    ex: {"objectid": 2, "objectid_origem": 207831, "origem": "INTEGRADO", "nu_recibo": null, "nu_autorizacao": "20358202607831", "tipo_emp": "Sem Informação", "nm_orgao": "Companhia Ambiental do Estado de São Paulo", "nm_empreendimento": "ORIZON MEIO AMBIENTE S.A.", "nu_art": "202605390", "tipo_atividade": "Autorização de Supressão de Vegetação - ASV", "nm_detentor": "O****N M**O A******E S*A", "nu_cpf_cnpj": "03.***.***/****-55", "municipio": "ITAPEVI", "dt_valid_inicio": 1778479200000, "dt_valid_fim": 1936245600000, "status_autorizacao": "Autorização Emitida", "nu_car_imovel": null, "uf": "SP", "area_pamgia_ha": 0.32352487744968383, "bioma_pamgia": "Mata Atlântica", "nm_uc_fed": null, "presen_uc_fed": "Não", "nm_uc_est": null, "presen_uc_est": "Não", "nm_ti": null, "presen_ti": "Não", "geom": nu
+   https://pamgia.ibama.gov.br/server/rest/services/SINAFLORGEO/sinaflor_proj_externo_merge_a/MapServer camadas: [(6, 'sinaflor_proj_externo_merge_a')]
+    campos sinaflor_proj_externo_merge_a ['objectid', 'objectid_origem', 'origem', 'nu_recibo', 'nu_autorizacao', 'tipo_emp', 'nm_orgao', 'nm_empreendimento', 'nu_art', 'tipo_atividade', 'nm_detentor', 'nu_cpf_cnpj', 'municipio', 'dt_valid_inicio', 'dt_valid_fim', 'status_autorizacao', 'nu_car_imovel', 'uf', 'area_pamgia_ha', 'bioma_pamgia', 'nm_uc_fed', 'presen_uc_fed', 'nm_uc_est', 'presen_uc_est', 'nm_ti', 'presen_ti', 'shape', 'geom', 'st_area(shape)', 'st_perimeter(shape)', 'dt_atualizacao']
+    contagem UF='MS' 5451
+    ex: {"objectid": 1, "objectid_origem": 35272, "origem": "INTEGRADO", "nu_recibo": null, "nu_autorizacao": "20358202035272", "tipo_emp": "Sem Informação", "nm_orgao": "Companhia Ambiental do Estado de São Paulo", "nm_empreendimento": "Mario Eduardo Gorski_Processo Cetesb n° 048986/2019-14", "nu_art": "27230190518764", "tipo_atividade": "Autorização de Supressão de Vegetação - ASV", "nm_detentor": "M***O E*****O G****I", "nu_cpf_cnpj": "14*.***.*59", "municipio": "IBIUNA", "dt_valid_inicio": 1604901600000, "dt_valid_fim": 1699509600000, "status_autorizacao": "Autorização Emitida", "nu_car_imovel": null, "uf": "SP", "area_pamgia_ha": 0.1296612553109415, "bioma_pamgia": "Mata Atlântica", "nm_uc_fed": null, "presen_uc_fed": "Não", "nm_uc_est": "APA ITUPARARANGA", "presen_uc_est": "Sim", "nm_ti": nu
+    ex: {"objectid": 2, "objectid_origem": 207831, "origem": "INTEGRADO", "nu_recibo": null, "nu_autorizacao": "20358202607831", "tipo_emp": "Sem Informação", "nm_orgao": "Companhia Ambiental do Estado de São Paulo", "nm_empreendimento": "ORIZON MEIO AMBIENTE S.A.", "nu_art": "202605390", "tipo_atividade": "Autorização de Supressão de Vegetação - ASV", "nm_detentor": "O****N M**O A******E S*A", "nu_cpf_cnpj": "03.***.***/****-55", "municipio": "ITAPEVI", "dt_valid_inicio": 1778479200000, "dt_valid_fim": 1936245600000, "status_autorizacao": "Autorização Emitida", "nu_car_imovel": null, "uf": "SP", "area_pamgia_ha": 0.32352487744968383, "bioma_pamgia": "Mata Atlântica", "nm_uc_fed": null, "presen_uc_fed": "Não", "nm_uc_est": null, "presen_uc_est": "Não", "nm_ti": null, "presen_ti": "Não", "geom": nu
+
+## app_dadosabertos: ['app_dadosabertos/adm_auto_infracao_p:FeatureServer', 'app_dadosabertos/adm_auto_infracao_p:MapServer', 'app_dadosabertos/img_foto_rio_doce_p:FeatureServer', 'app_dadosabertos/img_foto_rio_doce_p:MapServer', 'app_dadosabertos/veg_mangue_a:FeatureServer', 'app_dadosabertos/veg_mangue_a:MapServer', 'app_dadosabertos/veg_naofloresta_aml_a:FeatureServer', 'app_dadosabertos/veg_naofloresta_aml_a:MapServer']
+
+## 01_Publicacoes: ['01_Publicacoes/brigadas_prevfogo_2022:FeatureServer', '01_Publicacoes/brigadas_prevfogo_2022:MapServer', '01_Publicacoes/brigadas_prevfogo_ponto:FeatureServer', '01_Publicacoes/brigadas_prevfogo_ponto:MapServer', '01_Publicacoes/emergencias_ambientais:FeatureServer', '01_Publicacoes/emergencias_ambientais:MapServer', '01_Publicacoes/focos_calor_med_hist_5anos:FeatureServer', '01_Publicacoes/focos_calor_med_hist_5anos:MapServer', '01_Publicacoes/mangues_a:FeatureServer', '01_Publicacoes/mangues_a:MapServer', '01_Publicacoes/mangues_p:FeatureServer', '01_Publicacoes/mangues_p:MapServer', '01_Publicacoes/mangues_ti_a:FeatureServer', '01_Publicacoes/mangues_ti_a:MapServer', '01_Publicacoes/mangues_ti_uc_rh_a:FeatureServer', '01_Publicacoes/mangues_ti_uc_rh_a:MapServer', '01_Publicacoes/mangues_uc_a:FeatureServer', '01_Publicacoes/mangues_uc_a:MapServer', '01_Publicacoes/recooperar_dash_publico:FeatureServer', '01_Publicacoes/recooperar_dash_publico:MapServer', '01_Publicacoes/recooperar_public_webgis_download:FeatureServer', '01_Publicacoes/recooperar_public_webgis_download:MapServer']
+
+## 01_Publicacoes_Bases: ['01_Publicacoes_Bases/adm_embargo_icmbio_a:FeatureServer', '01_Publicacoes_Bases/adm_embargo_icmbio_a:MapServer', '01_Publicacoes_Bases/adm_embargos_ibama_a:FeatureServer', '01_Publicacoes_Bases/adm_embargos_ibama_a:MapServer', '01_Publicacoes_Bases/assentamentos_incra:FeatureServer', '01_Publicacoes_Bases/assentamentos_incra:MapServer', '01_Publicacoes_Bases/bases_operacionais:FeatureServer', '01_Publicacoes_Bases/bases_operacionais:MapServer', '01_Publicacoes_Bases/biomas_ibge_250k_2019:FeatureServer', '01_Publicacoes_Bases/biomas_ibge_250k_2019:MapServer', '01_Publicacoes_Bases/hid_massa_dagua_a:FeatureServer', '01_Publicacoes_Bases/hid_massa_dagua_a:MapServer', '01_Publicacoes_Bases/hid_trecho_drenagem_l:FeatureServer', '01_Publicacoes_Bases/hid_trecho_drenagem_l:MapServer', '01_Publicacoes_Bases/lim_amazonia_azul:FeatureServer', '01_Publicacoes_Bases/lim_amazonia_azul:MapServer', '01_Publicacoes_Bases/lim_area_nao_destinada_a:FeatureServer', '01_Publicacoes_Bases/lim_area_nao_destinada_a:MapServer', '01_Publicacoes_Bases/lim_est_ibge_250k_2021:FeatureServer', '01_Publicacoes_Bases/lim_est_ibge_250k_2021:MapServer', '01_Publicacoes_Bases/lim_floresta_publica_a:FeatureServer', '01_Publicacoes_Bases/lim_floresta_publica_a:MapServer', '01_Publicacoes_Bases/lim_imovel_sigef_privado_a:FeatureServer', '01_Publicacoes_Bases/lim_imovel_sigef_privado_a:MapServer', '01_Publicacoes_Bases/lim_imovel_sigef_publico_a:FeatureServer', '01_Publicacoes_Bases/lim_imovel_sigef_publico_a:MapServer', '01_Publicacoes_Bases/lim_mun_ibge_250k_2021:FeatureServer', '01_Publicacoes_Bases/lim_mun_ibge_250k_2021:MapServer', '01_Publicacoes_Bases/lim_terra_indigena_a:FeatureServer', '01_Publicacoes_Bases/lim_terra_indigena_a:MapServer', '01_Publicacoes_Bases/lim_unidade_conservacao_a:FeatureServer', '01_Publicacoes_Bases/lim_unidade_conservacao_a:MapServer', '01_Publicacoes_Bases/lim_unidade_conservacao_est_a:FeatureServer', '01_Publicacoes_Bases/lim_unidade_conservacao_est_a:MapServer', '01_Publicacoes_Bases/lim_uso_militar_a:FeatureServer', '01_Publicacoes_Bases/lim_uso_militar_a:MapServer', '01_Publicacoes_Bases/loc_capital_p:FeatureServer', '01_Publicacoes_Bases/loc_capital_p:MapServer', '01_Publicacoes_Bases/loc_cidade_p:FeatureServer', '01_Publicacoes_Bases/loc_cidade_p:MapServer', '01_Publicacoes_Bases/sedes_municipais_ibge_250k_2016:FeatureServer', '01_Publicacoes_Bases/sedes_municipais_ibge_250k_2016:MapServer', '01_Publicacoes_Bases/tra_trecho_rodoviario_l:FeatureServer', '01_Publicacoes_Bases/tra_trecho_rodoviario_l:MapServer', '01_Publicacoes_Bases/tra_trecho_rodoviario_principal_l:FeatureServer', '01_Publicacoes_Bases/tra_trecho_rodoviario_principal_l:MapServer', '01_Publicacoes_Bases/veg_bioma_costeiro_marinho_a:FeatureServer', '01_Publicacoes_Bases/veg_bioma_costeiro_marinho_a:MapServer']
+
+## 23_DIPRO_FISCALIZACAO: []
+ERRO https://www.spdo.ms.gov.br/diariodoe ests.exceptions.ConnectionError: HTTPSConnectionPool(host='www.spdo.ms.gov.br', port=443): Max retries exceeded with url: /diariodoe (Caused by NameResolutionError("HTTPSConnection(host='www.spdo.ms.gov.br', port=443): Failed to resolve 'www.spdo.ms.gov.br' ([Errno -2] Name or service not known)"))
+
+ERRO https://www.spdo.ms.gov.br/diariodoe/Index/Download/DO12132_17_04_2026 TTPSConnectionPool(host='www.spdo.ms.gov.br', port=443): Max retries exceeded with url: /diariodoe/Index/Download/DO12132_17_04_2026 (Caused by NameResolutionError("HTTPSConnection(host='www.spdo.ms.gov.br', port=443): Failed to resolve 'www.spdo.ms.gov.br' ([Errno -2] Name or service not known)"))
+
+
+=== https://dadosabertos.ibama.gov.br/dados/SINAFLOR/ 502 text/html; charset=UTF-8
+<!DOCTYPE html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+<head>
+
+<title>ibama.gov.br | 502: Bad gateway</title>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="stylesheet" id="cf_styles-css" href="/cdn-cgi/styles/main.css" />
+</head>
+<body>
+<div id="cf-wrapper">
+    <div id="cf-error-details" class="p-0">
+        <header class="mx-auto pt-10 lg:pt-6 lg:px-8 w-240 lg:w-full mb-8">
+            <h1 class="inline-block sm:block sm:mb-2 font-light text-60 lg:text-4xl text-black-dark leading-tight mr-2">
+                <span class="inline-block">Bad gateway</span>
+                <span class="code-label">Error code 502</span>
+            </h1>
+            <div>
+                Visit <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=dadosabertos.ibama.gov.br" target="_blank" rel="noopener noreferrer">cloudflare.com</a> for more information.
+            </div>
+            <div class="mt-3">2026-12-14 22:11:16 UTC</div>
+        </header>
+        <div class="m
+
+=== https://dadosabertos.ibama.gov.br/dados/ 502 text/html; charset=UTF-8
+<!DOCTYPE html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+<head>
+
+<title>ibama.gov.br | 502: Bad gateway</title>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="stylesheet" id="cf_styles-css" href="/cdn-cgi/styles/main.css" />
+</head>
+<body>
+<div id="cf-wrapper">
+    <div id="cf-error-details" class="p-0">
+        <header class="mx-auto pt-10 lg:pt-6 lg:px-8 w-240 lg:w-full mb-8">
+            <h1 class="inline-block sm:block sm:mb-2 font-light text-60 lg:text-4xl text-black-dark leading-tight mr-2">
+                <span class="inline-block">Bad gateway</span>
+                <span class="code-label">Error code 502</span>
+            </h1>
+            <div>
+                Visit <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_502&utm_campaign=dadosabertos.ibama.gov.br" target="_blank" rel="noopener noreferrer">cloudflare.com</a> for more information.
+            </div>
+            <div class="mt-3">2026-12-14 22:11:16 UTC</div>
+        </header>
+        <div class="m
