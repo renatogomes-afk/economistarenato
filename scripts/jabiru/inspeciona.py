@@ -1,39 +1,30 @@
 """Inspeção de fontes novas do radar (só roda em ramos jabiru-insp-*; não publica nada)."""
-import io, os, traceback, zipfile, requests
+import csv, io, os, sys, traceback, zipfile, requests
 OUT = os.path.join(os.path.dirname(__file__), "dados"); os.makedirs(OUT, exist_ok=True)
 LOG = []
 def log(*a):
     s = " ".join(str(x) for x in a); print(s, flush=True); LOG.append(s)
 UA = {"User-Agent": "Mozilla/5.0 (radar-jabiru; dados publicos)"}
-
-def olha(u, n=1500):
-    try:
-        r = requests.get(u, headers=UA, timeout=300, stream=True)
-        head = r.raw.read(3_000_000, decode_content=True); r.close()
-        log("\n===", u, "|", r.status_code, "|", r.headers.get("content-type"), "|", r.headers.get("content-length"))
-        if head[:2] == b"PK":
-            try: log("zip:", zipfile.ZipFile(io.BytesIO(head)).namelist()[:20])
-            except Exception as e: log("zip (parcial):", repr(e)[:200])
-        else: log(head[:n].decode("utf-8", "replace"))
-        return head
-    except Exception as e:
-        log("\n=== ERRO", u, repr(e)[:400])
-
+csv.field_size_limit(sys.maxsize)
 try:
-    import json
-    for pid in ("fiscalizacao-termo-de-embargo",):
-        h = olha(f"https://dadosabertos.ibama.gov.br/api/3/action/package_show?id={pid}", 300)
-        try:
-            for r in json.loads(h)["result"]["resources"]:
-                log("RECURSO |", r.get("name"), "|", r.get("format"), "|", r.get("url"), "|", r.get("last_modified"))
-                if r.get("url"): olha(r["url"], 800)
-        except Exception: log(traceback.format_exc()[-600:])
-    for u in ["https://dadosabertos.ibama.gov.br/dados/SIFISC/termo_embargo/termo_embargo/termo_embargo_csv.zip",
-              "https://dadosabertos.ibama.gov.br/dados/SIFISC/termo_embargo/termo_embargo/termo_embargo_shp.zip",
-              "https://pamgia.ibama.gov.br/server/rest/services?f=pjson",
-              "https://pamgia.ibama.gov.br/geoservicos/services/ows?service=WFS&request=GetCapabilities",
-              "https://siscom.ibama.gov.br/geoserver/publica/ows?service=WFS&request=GetCapabilities"]:
-        olha(u, 1500)
+    r = requests.get("https://dadosabertos.ibama.gov.br/dados/SIFISC/termo_embargo/termo_embargo/termo_embargo_csv.zip", headers=UA, timeout=600)
+    z = zipfile.ZipFile(io.BytesIO(r.content)); log("zip:", z.namelist())
+    nome = z.namelist()[0]
+    raw = z.read(nome)
+    for enc in ("utf-8", "latin-1"):
+        try: txt = raw.decode(enc); break
+        except UnicodeDecodeError: pass
+    log("encoding", enc, "primeira linha:", txt[:600])
+    sep = ";" if txt[:2000].count(";") > txt[:2000].count(",") else ","
+    rd = csv.DictReader(io.StringIO(txt), delimiter=sep)
+    log("colunas:", rd.fieldnames)
+    ms = [d for d in rd if (d.get("UF") or d.get("SIG_UF") or "").strip() == "MS"]
+    log("linhas MS:", len(ms))
+    for d in ms[:3]: log({k: (v[:120] if v else v) for k, v in d.items()})
+    geo = [k for k in rd.fieldnames if "GEOM" in k.upper() or "WKT" in k.upper()]
+    log("colunas de geometria:", geo, "| MS com geometria:", sum(1 for d in ms if any((d.get(k) or "").strip() for k in geo)))
+    for k in rd.fieldnames:
+        if "DAT" in k.upper(): log("datas", k, sorted({(d.get(k) or "")[:4] for d in ms})[-12:])
 except Exception:
     log(traceback.format_exc())
 finally:
