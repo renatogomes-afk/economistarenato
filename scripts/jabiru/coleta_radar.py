@@ -125,7 +125,7 @@ def mb_cobertura(m):
         if anos is None:
             anos = {ano_col(k): k for k in d if ano_col(k)}
             fim = max(anos); FONTES["mb_cobertura"]["ano"] = fim
-        ult = num(d.get(anos[fim])); ref = num(d.get(anos.get(2020)))
+        ult = num(d.get(anos[fim]))
         cid = int(num(d.get("CLASS_ID") or d.get("CLASS")))
         biomas.setdefault(g, set()).add(d.get("BIOME"))
         x = m[g]
@@ -133,7 +133,9 @@ def mb_cobertura(m):
         for nome, ids in CLASSES.items():
             if cid in ids:
                 x[nome + "_ha"] = x.get(nome + "_ha", 0) + ult
-                x[nome + "_2020_ha"] = x.get(nome + "_2020_ha", 0) + ref
+                for a in anos:  # série anual desde 2020 (ano anterior à data de corte da EUDR)
+                    if a >= 2020:
+                        k = f"{nome}_{a}_ha"; x[k] = x.get(k, 0) + num(d.get(anos[a]))
     for g, b in biomas.items():
         m[g]["biomas"] = " / ".join(sorted(x for x in b if x))
     return fim if anos else None
@@ -315,6 +317,8 @@ def main():
     linhas = sorted(m.values(), key=lambda x: x["municipio"])
     for x in linhas:
         x["veg_nativa_ha"] = sum(x.get(k + "_ha", 0) for k in ("form_florestal", "form_savanica", "outra_veg_nativa"))
+        for a in range(2020, (passos.get("cobertura") or 2020) + 1):
+            x[f"veg_nativa_{a}_ha"] = sum(x.get(f"{k}_{a}_ha", 0) for k in ("form_florestal", "form_savanica", "outra_veg_nativa"))
         x[f"mb_desm_desde{CORTE}_ha"] = x.get(f"mb_desm_prim_desde{CORTE}_ha", 0) + x.get(f"mb_desm_sec_desde{CORTE}_ha", 0)
         for k, v in list(x.items()):
             if isinstance(v, float): x[k] = round(v, 1)
