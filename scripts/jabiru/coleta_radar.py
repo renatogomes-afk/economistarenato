@@ -388,6 +388,21 @@ def asv(m):
     for cod, ha in inter.groupby("geocode")["ha"].sum().items():
         if str(cod) in m: m[str(cod)]["prodes_2021_25_autorizado_ha"] = ha
     log("PRODES 2021–25 dentro de ASV (ha):", round(inter["ha"].sum()))
+    # Autorização anterior ao desmate: validade iniciada até 31/07 do ano PRODES (o ano PRODES vai de agosto a julho)
+    ini = pd.to_datetime(sup["dt_valid_inicio"], unit="ms", errors="coerce")
+    sup5880 = sup.to_crs(5880).assign(ini=ini.values)
+    ant = []
+    for a in range(2021, 2026):
+        u = sup5880[sup5880["ini"] <= pd.Timestamp(f"{a}-07-31")]
+        if u.empty: continue
+        ua = gpd.GeoDataFrame(geometry=[u.geometry.buffer(0).union_all()], crs=5880)
+        ant.append(gpd.overlay(pr[pr["year"] == a], ua, how="intersection", keep_geom_type=True))
+    if ant:
+        ia = pd.concat(ant, ignore_index=True); ia["ha"] = ia.area / 1e4
+        for cod, ha in ia.groupby("geocode")["ha"].sum().items():
+            if str(cod) in m: m[str(cod)]["prodes_2021_25_autorizado_antes_ha"] = ha
+        log("  ...com autorização emitida antes do desmate (ha):", round(ia["ha"].sum()))
+    FONTES["asv"]["com_geometria"] = len(sup)
     return len(sup)
 
 
