@@ -65,25 +65,40 @@ def num(v):
     except (TypeError, ValueError): return 0.0
 
 
+def ano_col(k):
+    """'y2024', '2024' ou 2024 -> 2024; outra coisa -> None."""
+    k = str(k).strip().lower().lstrip("y")
+    return int(k) if k.isdigit() and len(k) == 4 else None
+
+
 def linhas_xlsx(conteudo, aba):
-    """Itera as linhas de MS numa aba de planilha do MapBiomas, como dicionários."""
+    """Itera as linhas de MS numa aba de planilha do MapBiomas, como dicionários de chaves em MAIÚSCULAS."""
     import openpyxl
     if conteudo[:2] == b"PK":
         z = zipfile.ZipFile(io.BytesIO(conteudo))
         nomes = z.namelist()
         if "[Content_Types].xml" not in nomes:  # zip que contém a planilha
             log("zip com:", nomes[:10])
-            alvo = next(n for n in nomes if n.lower().endswith(".xlsx"))
-            conteudo = z.read(alvo)
+            conteudo = z.read(next(n for n in nomes if n.lower().endswith(".xlsx")))
     wb = openpyxl.load_workbook(io.BytesIO(conteudo), read_only=True)
-    ws = wb[aba] if aba in wb.sheetnames else next(w for w in wb.worksheets if w.max_row > 1000)
-    log("aba", ws.title)
+    ws = next((wb[n] for n in wb.sheetnames if n.upper().startswith(aba)), None) or max(wb.worksheets, key=lambda w: w.max_row or 0)
+    log("aba", ws.title, "de", wb.sheetnames)
     it = ws.iter_rows(values_only=True)
-    cab = [str(c) if c is not None else "" for c in next(it)]
-    ie = cab.index("STATE")
+    for i, row in enumerate(it):  # o cabeçalho pode não estar na primeira linha
+        cab = [str(c).strip().upper() if c is not None else "" for c in row]
+        if "STATE" in cab or "ESTADO" in cab: break
+        if i > 15: raise ValueError(f"cabeçalho não encontrado em {ws.title}")
+    log("cabeçalho:", cab[:20], "...")
+    ie = cab.index("STATE") if "STATE" in cab else cab.index("ESTADO")
     for row in it:
-        if row[ie] == "Mato Grosso do Sul":
+        if str(row[ie]).strip() in ("Mato Grosso do Sul", "MS", "MATO GROSSO DO SUL"):
             yield dict(zip(cab, row))
+
+
+def geocode(d):
+    for k in ("GEOCODE", "GEOCODIGO", "CD_MUN", "MUNICIPALITY_CODE", "IBGE_CODE"):
+        if d.get(k): return str(d[k]).split(".")[0]
+    return ""
 
 
 # ---------- IBGE ----------
@@ -105,13 +120,13 @@ def mb_cobertura(m):
     r = baixa("mb_cobertura")
     anos = None; biomas = {}
     for d in linhas_xlsx(r.content, "COVERAGE"):
-        g = str(d.get("GEOCODE") or d.get("geocode") or "")
+        g = geocode(d)
         if g not in m: continue
         if anos is None:
-            anos = sorted(int(k[1:]) for k in d if k and k[0] == "y" and k[1:].isdigit())
-            FONTES["mb_cobertura"]["ano"] = anos[-1]
-        ult = num(d.get(f"y{anos[-1]}")); ref = num(d.get("y2020"))
-        cid = int(d.get("CLASS_ID") or 0)
+            anos = {ano_col(k): k for k in d if ano_col(k)}
+            fim = max(anos); FONTES["mb_cobertura"]["ano"] = fim
+        ult = num(d.get(anos[fim])); ref = num(d.get(anos.get(2020)))
+        cid = int(num(d.get("CLASS_ID") or d.get("CLASS")))
         biomas.setdefault(g, set()).add(d.get("BIOME"))
         x = m[g]
         x["area_mapeada_ha"] = x.get("area_mapeada_ha", 0) + ult
@@ -121,23 +136,24 @@ def mb_cobertura(m):
                 x[nome + "_2020_ha"] = x.get(nome + "_2020_ha", 0) + ref
     for g, b in biomas.items():
         m[g]["biomas"] = " / ".join(sorted(x for x in b if x))
-    return anos[-1] if anos else None
+    return fim if anos else None
 
 
 def mb_desmatamento(m):
     r = baixa("mb_desmatamento")
     ult = None
     for d in linhas_xlsx(r.content, "ANNUAL_DEFORESTATION"):
-        g = str(d.get("GEOCODE"))
+        g = geocode(d)
         if g not in m: continue
-        anos = sorted(int(k[1:]) for k in d if k and k[0] == "y" and k[1:].isdigit() and d[k] is not None)
+        anos = sorted(a for a in map(ano_col, d) if a and d.get(f"Y{a}", d.get(str(a))) is not None)
         ult = max(ult or 0, anos[-1])
         tipo = "prim" if "Prim" in str(d.get("TRANSITION_CLASS_NAME")) else "sec"
         for a in anos:
             if a >= CORTE:
                 k = f"mb_desm_{a}_ha"
-                m[g][k] = m[g].get(k, 0) + num(d[f"y{a}"])
-                m[g][f"mb_desm_{tipo}_desde{CORTE}_ha"] = m[g].get(f"mb_desm_{tipo}_desde{CORTE}_ha", 0) + num(d[f"y{a}"])
+                v = num(d.get(f"Y{a}", d.get(str(a))))
+                m[g][k] = m[g].get(k, 0) + v
+                m[g][f"mb_desm_{tipo}_desde{CORTE}_ha"] = m[g].get(f"mb_desm_{tipo}_desde{CORTE}_ha", 0) + v
     FONTES["mb_desmatamento"]["ano"] = ult
     return ult
 
@@ -175,8 +191,9 @@ def prodes(m):
     return ult
 
 
-# ---------- CAR (tentativa) ----------
-def car(m):
+# ---------- CAR ----------
+def sessao_car():
+    """O GeoServer do SICAR só aceita TLS antigo; esta sessão abre a exceção só para ele."""
     ctx = ssl.create_default_context()
     ctx.set_ciphers("DEFAULT@SECLEVEL=0")
     ctx.options |= getattr(ssl, "OP_LEGACY_SERVER_CONNECT", 0x4)
@@ -186,45 +203,128 @@ def car(m):
         def init_poolmanager(self, *a, **k):
             k["ssl_context"] = ctx; return super().init_poolmanager(*a, **k)
 
-    s = requests.Session(); s.mount("https://", Adapt())
-    for url in ["https://geoserver.car.gov.br/geoserver/sicar/ows?service=WFS&version=2.0.0&request=GetCapabilities",
-                "https://consultapublica.car.gov.br/publico/estados/downloads"]:
+    s = requests.Session(); s.mount("https://geoserver.car.gov.br", Adapt())
+    return s
+
+
+CAR_WFS = "https://geoserver.car.gov.br/geoserver/sicar/ows"
+
+
+def car(m):
+    import re
+    s = sessao_car()
+    cap = s.get(CAR_WFS + "?service=WFS&version=2.0.0&request=GetCapabilities", headers=UA, timeout=120)
+    cap.raise_for_status()
+    camadas = re.findall(r"<Name>([^<]+)</Name>", cap.text)
+    ms = [c for c in camadas if c.lower().endswith("_ms")]
+    log("CAR camadas MS:", ms)
+    alvo = next(c for c in ms if "imove" in c.lower())
+    desc = s.get(CAR_WFS + f"?service=WFS&version=2.0.0&request=DescribeFeatureType&typeName={alvo}", headers=UA, timeout=120).text
+    campos = [n for n, t in re.findall(r'name="([^"]+)"[^>]*type="([^"]+)"', desc) if "gml:" not in t]
+    log("CAR campos:", campos)
+    url = (CAR_WFS + f"?service=WFS&version=2.0.0&request=GetFeature&typeName={alvo}"
+           f"&outputFormat=csv&propertyName={','.join(campos)}")
+    r = s.get(url, headers=UA, timeout=900); r.raise_for_status()
+    FONTES["car"] = {"url": url, "baixado_em": HOJE, "bytes": len(r.content), "camada": alvo}
+    linhas = list(csv.DictReader(io.StringIO(r.content.decode("utf-8", "replace"))))
+    log("CAR imóveis MS:", len(linhas), "| exemplo:", linhas[0] if linhas else None)
+    low = lambda d, *ks: next((d[k] for k in d if any(x in k.lower() for x in ks)), None)
+    nomes = {x["municipio"].lower(): g for g, x in m.items()}
+    sem = 0
+    for d in linhas:
+        g = str(low(d, "cod_munic", "cd_mun", "geocod") or "").split(".")[0]
+        if g not in m: g = nomes.get(str(low(d, "municipio", "nom_munic") or "").strip().lower(), "")
+        if g not in m: sem += 1; continue
+        x = m[g]
+        x["car_imoveis"] = x.get("car_imoveis", 0) + 1
+        x["car_area_ha"] = x.get("car_area_ha", 0) + num(low(d, "num_area", "area"))
+        st = str(low(d, "status", "situacao", "ind_status") or "").upper()[:2]
+        if st: x[f"car_status_{st}"] = x.get(f"car_status_{st}", 0) + 1
+    log("CAR sem município:", sem)
+    return len(linhas)
+
+
+# ---------- Monitoramento ----------
+def checa_fontes():
+    """Checagem leve (dias sem coleta): confirma que cada fonte responde. Falha = alerta por e-mail do GitHub."""
+    erros = []
+    testes = {k: URL[k] for k in ("mb_desmatamento", "ibge_municipios", "ppm_bovinos")}
+    for ws in PRODES:
+        testes[ws] = f"https://terrabrasilis.dpi.inpe.br/geoserver/{ws}/ows?service=WFS&version=2.0.0&request=GetCapabilities"
+    for k, u in testes.items():
         try:
-            r = s.get(url, headers=UA, timeout=120)
-            log("CAR", url, r.status_code, len(r.content)); log(r.text[:1200])
+            r = requests.get(u, headers={**UA, "Range": "bytes=0-2047"}, timeout=120, stream=True)
+            log(k, r.status_code); r.close()
+            if r.status_code >= 400: erros.append(f"{k}: HTTP {r.status_code}")
         except Exception as e:
-            log("CAR falhou", url, repr(e)[:300])
+            erros.append(f"{k}: {e!r}"[:300])
+    try:
+        sessao_car().get(CAR_WFS + "?service=WFS&request=GetCapabilities", headers=UA, timeout=120).raise_for_status(); log("car ok")
+    except Exception as e:
+        erros.append(f"car: {e!r}"[:300])
+    return erros
 
 
 def main():
+    arq_meta = os.path.join(OUT, "fontes.json")
+    meta_ant = json.load(open(arq_meta)) if os.path.exists(arq_meta) else {}
+    forcar = os.environ.get("FORCAR") == "1"
+    ok_mes = meta_ant.get("situacao") == "ok" and str(meta_ant.get("gerado_em", ""))[:7] == HOJE[:7]
+    if ok_mes and not forcar:
+        log("Coleta do mês já feita em", meta_ant["gerado_em"], "- só checando as fontes.")
+        erros = checa_fontes()
+        meta_ant["ultima_checagem"] = HOJE
+        meta_ant["checagem_erros"] = erros
+        json.dump(meta_ant, open(arq_meta, "w"), ensure_ascii=False, indent=1)
+        atualiza_meta_site(meta_ant)
+        return erros
+
     m = municipios()
-    passos = {}
-    for nome, f in [("cobertura", mb_cobertura), ("desmatamento", mb_desmatamento), ("prodes", prodes)]:
+    passos, erros = {}, []
+    for nome, f in [("cobertura", mb_cobertura), ("desmatamento", mb_desmatamento), ("prodes", prodes), ("car", car)]:
         try: passos[nome] = f(m)
-        except Exception: log(f"ERRO em {nome}\n" + traceback.format_exc())
+        except Exception:
+            log(f"ERRO em {nome}\n" + traceback.format_exc()); erros.append(nome)
     for chave, campo in [("ppm_bovinos", "bovinos_cab"), ("pam_soja", "soja_ibge_ha")]:
         try:
             for g, v in sidra(chave).items():
                 if g in m: m[g][campo] = v
-        except Exception: log(f"ERRO em {chave}\n" + traceback.format_exc())
-    try: car(m)
-    except Exception: log("ERRO no CAR\n" + traceback.format_exc())
+        except Exception:
+            log(f"ERRO em {chave}\n" + traceback.format_exc()); erros.append(chave)
+
+    if erros:
+        # Não sobrescreve o último resultado bom: registra a falha e deixa a página com os dados anteriores.
+        meta_ant.update({"ultima_checagem": HOJE, "checagem_erros": erros})
+        if meta_ant: json.dump(meta_ant, open(arq_meta, "w"), ensure_ascii=False, indent=1); atualiza_meta_site(meta_ant)
+        return erros
 
     linhas = sorted(m.values(), key=lambda x: x["municipio"])
     for x in linhas:
+        x["veg_nativa_ha"] = sum(x.get(k + "_ha", 0) for k in ("form_florestal", "form_savanica", "outra_veg_nativa"))
+        x[f"mb_desm_desde{CORTE}_ha"] = x.get(f"mb_desm_prim_desde{CORTE}_ha", 0) + x.get(f"mb_desm_sec_desde{CORTE}_ha", 0)
         for k, v in list(x.items()):
             if isinstance(v, float): x[k] = round(v, 1)
-        nat = sum(x.get(k + "_ha", 0) for k in ("form_florestal", "form_savanica", "outra_veg_nativa"))
-        x["veg_nativa_ha"] = round(nat, 1)
-        x["mb_desm_desde%d_ha" % CORTE] = round(x.get(f"mb_desm_prim_desde{CORTE}_ha", 0) + x.get(f"mb_desm_sec_desde{CORTE}_ha", 0), 1)
     campos = sorted({k for x in linhas for k in x}, key=lambda k: (k not in ("geocode", "municipio", "regiao_imediata", "biomas"), k))
     with open(os.path.join(OUT, "radar_ms.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=campos); w.writeheader(); w.writerows(linhas)
-    meta = {"gerado_em": HOJE, "corte_eudr": "2020-12-31", "anos": passos, "fontes": FONTES}
-    json.dump(meta, open(os.path.join(OUT, "fontes.json"), "w"), ensure_ascii=False, indent=1)
+    meta = {"gerado_em": HOJE, "ultima_checagem": HOJE, "situacao": "ok", "checagem_erros": [],
+            "corte_eudr": "2020-12-31", "anos": passos, "fontes": FONTES}
+    json.dump(meta, open(arq_meta, "w"), ensure_ascii=False, indent=1)
     json.dump({"meta": meta, "municipios": linhas}, open(os.path.join(SITE, "radar_ms.json"), "w"), ensure_ascii=False, separators=(",", ":"))
     log("municípios:", len(linhas), "| anos:", passos)
+    return []
 
 
-try: main()
-finally: open(os.path.join(OUT, "_coleta.txt"), "w").write("\n".join(LOG))
+def atualiza_meta_site(meta):
+    p = os.path.join(SITE, "radar_ms.json")
+    if not os.path.exists(p): return
+    d = json.load(open(p)); d["meta"].update({k: meta.get(k) for k in ("ultima_checagem", "checagem_erros")})
+    json.dump(d, open(p, "w"), ensure_ascii=False, separators=(",", ":"))
+
+
+if __name__ == "__main__":
+    try: falhas = main()
+    finally: open(os.path.join(OUT, "_coleta.txt"), "w").write("\n".join(LOG))
+    if falhas:
+        print("::error::Radar EUDR: fontes com falha:", "; ".join(falhas))
+        raise SystemExit(1)
