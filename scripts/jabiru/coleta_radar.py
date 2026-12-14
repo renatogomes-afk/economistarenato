@@ -320,15 +320,18 @@ def asv(m):
     Mede quanto do desmatamento PRODES 2021–25 cai dentro de área autorizada. Só agregados por município."""
     import geopandas as gpd, pandas as pd
     campos = "objectid,nm_orgao,tipo_atividade,municipio,dt_valid_inicio,dt_valid_fim,status_autorizacao,area_pamgia_ha"
+    total = requests.get(URL["asv"], headers=UA, timeout=300,
+                         params={"where": "uf='MS'", "returnCountOnly": "true", "f": "json"}).json()["count"]
     feats, off = [], 0
-    while True:
+    while off < total:  # o servidor corta lotes grandes com geometria: avança pelo que veio, até o total
         r = requests.get(URL["asv"], headers=UA, timeout=300, params={
             "where": "uf='MS'", "outFields": campos, "returnGeometry": "true", "outSR": 4326, "f": "geojson",
-            "orderByFields": "objectid", "resultOffset": off, "resultRecordCount": 1000})
+            "orderByFields": "objectid", "resultOffset": off, "resultRecordCount": 200})
         r.raise_for_status()
         lote = r.json().get("features", [])
+        if not lote: raise RuntimeError(f"SINAFLOR parou em {off} de {total}")
         feats += lote; off += len(lote)
-        if len(lote) < 1000: break
+    log("SINAFLOR total MS (contagem do servidor):", total)
     FONTES["asv"] = {"url": URL["asv"] + "?where=uf='MS'", "baixado_em": HOJE, "registros_ms": len(feats)}
     from shapely.geometry import shape
     def geom(f):  # anéis com menos de 4 pontos (comuns no SINAFLOR) são descartados, não derrubam a coleta
@@ -346,7 +349,7 @@ def asv(m):
     log("  situação:", g["status_autorizacao"].value_counts().head(8).to_dict())
     ini = pd.to_datetime(g["dt_valid_inicio"], unit="ms", errors="coerce")
     log("  início da validade por ano:", ini.dt.year.value_counts().sort_index().to_dict())
-    sup = g[g["tipo_atividade"].str.contains("Supress", case=False, na=False)
+    sup = g[g["tipo_atividade"].str.contains("Supress|Uso Alternativo", case=False, na=False)
             & ~g["status_autorizacao"].str.contains("Cancel|Suspens|Indefer", case=False, na=False)]
     sup = sup[sup.geometry.notna() & ~sup.geometry.is_empty]
     FONTES["asv"].update({"supressao_ms": len(sup), "area_ha": round(float(sup["area_pamgia_ha"].fillna(0).sum()))})
