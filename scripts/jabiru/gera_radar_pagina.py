@@ -30,7 +30,7 @@ T = {
 <h2>Por que isso importa para a carne?</h2>
 <p>Os três municípios que lideram o desmatamento têm 3,7 milhões de cabeças, ou 21% do rebanho do estado (IBGE, 2025). O Pantanal é região de cria: o bezerro nasce lá e é engordado em outro lugar. O frigorífico enxerga a fazenda que vendeu o boi gordo, mas raramente a que vendeu o bezerro. É nessa etapa da cadeia que o risco europeu se esconde, e é ela que o radar passa a acompanhar.</p>
 <h2>O que o número não diz</h2>
-<p>Satélite mostra que a vegetação sumiu, não se a supressão era permitida. A lei brasileira autoriza desmatar parte de cada imóvel, e a EUDR exige as duas coisas: área sem desmatamento depois de 2020 e produção legal. Boa parte da vegetação perdida no Pantanal é campo e savana, não floresta no sentido estrito da regra europeia. Por isso o próximo passo do radar cruza cada polígono com as autorizações publicadas no Diário Oficial do estado.</p>
+<p>Satélite mostra que a vegetação sumiu, não se a supressão era permitida. A lei brasileira autoriza desmatar parte de cada imóvel, e a EUDR exige as duas coisas: área sem desmatamento depois de 2020 e produção legal. E nem toda vegetação perdida é floresta no sentido estrito da regra europeia: segundo o MapBiomas, só um terço do que o estado perdeu desde 2021 era formação florestal, e nos municípios do Pantanal, menos de um quarto. O resto é savana e campo. Por isso o próximo passo do radar cruza cada polígono com as autorizações publicadas no Diário Oficial do estado.</p>
 """,
     painel="Os números de hoje", fig_top="Desmatamento por município desde 2021 (PRODES), em hectares",
     tab="Os 79 municípios", busca="Buscar município", baixar="Baixar a tabela (CSV)",
@@ -40,7 +40,7 @@ T = {
     ler="""<li><b>Isto é contexto, não certificado.</b> O radar diz onde o risco se concentra. A conformidade de um lote depende do polígono da fazenda, que é a próxima etapa do serviço.</li>
 <li><b>O ano-PRODES vai de agosto a julho.</b> O ano 2021 inclui agosto a dezembro de 2020, antes da data de corte. Por isso os números superestimam um pouco o desmatamento posterior ao corte. O ano 2026 do Cerrado é preliminar, e o Pantanal e a Mata Atlântica ainda não têm 2026.</li>
 <li><b>PRODES e MapBiomas medem coisas parecidas, não iguais.</b> O MapBiomas compara mapas anuais de 30 metros e inclui a perda de vegetação secundária. A diferença entre os dois é informação, não erro.</li>
-<li><b>O CAR é autodeclarado.</b> Ele conta os imóveis inscritos e a área que o próprio dono declarou. Nem todos foram analisados pelo órgão ambiental.</li>""",
+<li><b>O CAR é autodeclarado.</b> Ele conta os imóveis rurais inscritos (cerca de 90 mil em MS). A área declarada se sobrepõe entre vizinhos e soma mais que o território do estado, e a maioria dos cadastros ainda não foi analisada pelo órgão ambiental.</li>""",
     met_t="Fontes e método",
     met="""<p>PRODES/INPE (Cerrado, Pantanal e Mata Atlântica), polígonos anuais desde 2021, atribuídos ao município pelo ponto interno de cada polígono na malha do IBGE. MapBiomas Coleção 11: cobertura e uso da terra e desmatamento anual por município. CAR/SICAR: imóveis inscritos em MS, lidos no serviço público do SFB. IBGE: Pesquisa da Pecuária Municipal (rebanho bovino) e Produção Agrícola Municipal (soja). Tudo público e gratuito. A coleta roda num robô aberto, sem intervenção manual, e o código está no repositório do site.</p>""",
     cit_t="Como citar", cit="jabiru. Radar EUDR de Mato Grosso do Sul, edição de dezembro de 2026. economistarenato.com.br/jabiru/radar",
@@ -63,7 +63,7 @@ T = {
 <h2>Why it matters for beef</h2>
 <p>The three municipalities that lead in clearing hold 3.7m head of cattle, 21% of the state's herd (IBGE, 2025). The Pantanal is breeding country: calves are born there and fattened elsewhere. Meatpackers see the farm that sold the finished steer, rarely the one that sold the calf. That is where the European risk hides in the chain, and it is what the radar will track next.</p>
 <h2>What the number does not say</h2>
-<p>Satellites show that vegetation disappeared, not whether clearing was permitted. Brazilian law allows part of each property to be cleared, and the EUDR requires both: no deforestation after 2020 and legal production. Much of what the Pantanal lost is grassland and savanna rather than forest in the regulation's strict sense. Hence the radar's next step: matching each polygon against clearing permits published in the state's official gazette.</p>
+<p>Satellites show that vegetation disappeared, not whether clearing was permitted. Brazilian law allows part of each property to be cleared, and the EUDR requires both: no deforestation after 2020 and legal production. Nor is all the lost vegetation forest in the regulation's strict sense: according to MapBiomas, only a third of what the state has lost since 2021 was forest formation, and in the Pantanal municipalities less than a quarter. The rest is savanna and grassland. Hence the radar's next step: matching each polygon against clearing permits published in the state's official gazette.</p>
 """,
     painel="Today's numbers", fig_top="Clearing by municipality since 2021 (PRODES), hectares",
     tab="All 79 municipalities", busca="Search municipality", baixar="Download the table (CSV)",
@@ -73,7 +73,7 @@ T = {
     ler="""<li><b>This is context, not certification.</b> The radar shows where risk concentrates. Whether a given shipment complies depends on the farm polygon, the service's next stage.</li>
 <li><b>The PRODES year runs from August to July.</b> Year 2021 includes August–December 2020, before the cut-off, so the figures slightly overstate post-cut-off clearing. Cerrado's 2026 figure is preliminary; Pantanal and Atlantic Forest have no 2026 data yet.</li>
 <li><b>PRODES and MapBiomas measure similar, not identical, things.</b> MapBiomas compares annual 30-metre maps and includes loss of secondary vegetation. The gap between them is information, not error.</li>
-<li><b>The CAR is self-declared.</b> It counts registered properties and the area owners declare; not all have been reviewed by the environmental agency.</li>""",
+<li><b>The CAR is self-declared.</b> It counts registered rural properties (about 90,000 in the state). Declared areas overlap between neighbours and add up to more than the state itself, and most registrations have not yet been reviewed by the environmental agency.</li>""",
     met_t="Sources and method",
     met="""<p>PRODES/INPE (Cerrado, Pantanal and Atlantic Forest), annual polygons since 2021, assigned to municipalities by each polygon's interior point on IBGE's boundaries. MapBiomas Collection 11: land cover and use, and annual deforestation by municipality. CAR/SICAR: properties registered in the state, read from the Forest Service's public endpoint. IBGE: municipal livestock (cattle herd) and crop (soy) surveys. All public and free. Collection runs on an open robot with no manual step; the code sits in the site's repository.</p>""",
     cit_t="How to cite", cit="jabiru. EUDR Radar for Mato Grosso do Sul, December 2026 edition. economistarenato.com.br/jabiru/en/radar",
