@@ -1,0 +1,39 @@
+# Radar EUDR do jabiru: coleta das fontes públicas (MapBiomas, PRODES/INPE, IBGE, CAR).
+# Roda à mão ou quando os scripts mudam no ramo jabiru-radar; grava só tabelas pequenas em scripts/jabiru/dados/.
+name: jabiru - radar EUDR (coleta)
+
+on:
+  push:
+    branches: [jabiru-radar]
+    paths: ["scripts/jabiru/**.py", ".github/workflows/jabiru-radar.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jabiru-radar
+  cancel-in-progress: false
+
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests openpyxl pandas geopandas shapely pyogrio
+      - run: |
+          for s in scripts/jabiru/inspeciona_fontes.py scripts/jabiru/coleta_radar.py; do
+            if [ -f "$s" ]; then python "$s" || true; fi
+          done
+      - name: Grava
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/jabiru/dados
+          git diff --cached --quiet || git commit -m "jabiru: coleta do radar EUDR"
+          git pull --rebase -X theirs
+          git push
