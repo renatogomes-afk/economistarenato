@@ -218,28 +218,26 @@ def car(m):
     camadas = re.findall(r"<Name>([^<]+)</Name>", cap.text)
     ms = [c for c in camadas if c.lower().endswith("_ms")]
     log("CAR camadas MS:", ms)
-    alvo = next(c for c in ms if "imove" in c.lower())
-    desc = s.get(CAR_WFS + f"?service=WFS&version=2.0.0&request=DescribeFeatureType&typeName={alvo}", headers=UA, timeout=120).text
-    campos = [n for n, t in re.findall(r'name="([^"]+)"[^>]*type="([^"]+)"', desc) if "gml:" not in t]
-    log("CAR campos:", campos)
-    url = (CAR_WFS + f"?service=WFS&version=2.0.0&request=GetFeature&typeName={alvo}"
-           f"&outputFormat=csv&propertyName={','.join(campos)}")
+    alvo = "sicar:sicar_imoveis_ms" if "sicar:sicar_imoveis_ms" in ms else next(c for c in ms if "imove" in c.lower() and "hist" not in c.lower())
+    campos = "cod_imovel,status_imovel,area,municipio,cod_municipio_ibge,tipo_imovel,m_fiscal"
+    url = CAR_WFS + f"?service=WFS&version=2.0.0&request=GetFeature&typeName={alvo}&outputFormat=csv&propertyName={campos}"
     r = s.get(url, headers=UA, timeout=900); r.raise_for_status()
     FONTES["car"] = {"url": url, "baixado_em": HOJE, "bytes": len(r.content), "camada": alvo}
     linhas = list(csv.DictReader(io.StringIO(r.content.decode("utf-8", "replace"))))
     log("CAR imóveis MS:", len(linhas), "| exemplo:", linhas[0] if linhas else None)
-    low = lambda d, *ks: next((d[k] for k in d if any(x in k.lower() for x in ks)), None)
     nomes = {x["municipio"].lower(): g for g, x in m.items()}
     sem = 0
     for d in linhas:
-        g = str(low(d, "cod_munic", "cd_mun", "geocod") or "").split(".")[0]
-        if g not in m: g = nomes.get(str(low(d, "municipio", "nom_munic") or "").strip().lower(), "")
+        g = str(d.get("cod_municipio_ibge") or "").split(".")[0]
+        if g not in m: g = nomes.get(str(d.get("municipio") or "").strip().lower(), "")
         if g not in m: sem += 1; continue
         x = m[g]
-        x["car_imoveis"] = x.get("car_imoveis", 0) + 1
-        x["car_area_ha"] = x.get("car_area_ha", 0) + num(low(d, "num_area", "area"))
-        st = str(low(d, "status", "situacao", "ind_status") or "").upper()[:2]
-        if st: x[f"car_status_{st}"] = x.get(f"car_status_{st}", 0) + 1
+        tipo = (d.get("tipo_imovel") or "").strip().upper() or "NA"
+        x[f"car_{tipo}_n"] = x.get(f"car_{tipo}_n", 0) + 1
+        if tipo == "IRU":  # imóvel rural; AST = assentamento, PCT = povos e comunidades tradicionais
+            x["car_iru_area_ha"] = x.get("car_iru_area_ha", 0) + num(d.get("area"))
+            st = (d.get("status_imovel") or "NA").strip().upper()
+            x[f"car_iru_status_{st}"] = x.get(f"car_iru_status_{st}", 0) + 1
     log("CAR sem município:", sem)
     return len(linhas)
 
