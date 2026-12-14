@@ -17,10 +17,10 @@ prodes-mata-atlantica-nb polígonos MS desde 2021 : 294
 CAR camadas MS: ['sicar:sicar_imoveis_historico_ms', 'sicar:sicar_imoveis_ms']
 ERRO em car
 Traceback (most recent call last):
-  File "/home/runner/work/economistarenato/economistarenato/scripts/jabiru/coleta_radar.py", line 289, in main
+  File "/home/runner/work/economistarenato/economistarenato/scripts/jabiru/coleta_radar.py", line 292, in main
     try: passos[nome] = f(m)
                         ^^^^
-  File "/home/runner/work/economistarenato/economistarenato/scripts/jabiru/coleta_radar.py", line 232, in car
+  File "/home/runner/work/economistarenato/economistarenato/scripts/jabiru/coleta_radar.py", line 235, in car
     if len({d["cod_imovel"] for d in linhas}) != len(linhas): raise ValueError("CAR: paginação repetiu imóveis")
                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ValueError: CAR: paginação repetiu imóveis
