@@ -9,7 +9,7 @@ on:
     - cron: "23 9 * * *"
   push:
     branches: ["jabiru-*"]
-    paths: ["scripts/jabiru/coleta_radar.py", ".github/workflows/jabiru-radar.yml"]
+    paths: ["scripts/jabiru/coleta_radar.py", "scripts/jabiru/inspeciona.py", ".github/workflows/jabiru-radar.yml"]
   workflow_dispatch:
     inputs:
       forcar:
@@ -34,7 +34,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests openpyxl geopandas pyogrio
+      - name: Inspeção de fontes novas (só em ramos jabiru-insp-*)
+        if: startsWith(github.ref_name, 'jabiru-insp')
+        run: python scripts/jabiru/inspeciona.py || true
       - name: Coleta
+        if: ${{ !startsWith(github.ref_name, 'jabiru-insp') }}
         run: python scripts/jabiru/coleta_radar.py
         env:
           FORCAR: ${{ (inputs.forcar || github.event_name == 'push') && '1' || '0' }}

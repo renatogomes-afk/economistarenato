@@ -8,7 +8,8 @@
   "cobertura": 2025,
   "desmatamento": 2025,
   "prodes": 2026,
-  "car": 90773
+  "car": 90773,
+  "embargos": 810
  },
  "fontes": {
   "ibge_municipios": {
@@ -79,6 +80,14 @@
    "bytes": 12499253,
    "camada": "sicar:sicar_imoveis_ms",
    "imoveis": 90773
+  },
+  "embargos": {
+   "url": "https://dadosabertos.ibama.gov.br/dados/SIFISC/termo_embargo/termo_embargo/termo_embargo_csv.zip",
+   "baixado_em": "2026-12-14",
+   "bytes": 47125432,
+   "registros_ms": 1848,
+   "ativos_ms": 810,
+   "ultima_data": "2026-04-29"
   },
   "ppm_bovinos": {
    "url": "https://apisidra.ibge.gov.br/values/t/3939/n6/in%20n3%2050/v/105/p/last%201/c79/2670",

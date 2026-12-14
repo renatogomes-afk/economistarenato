@@ -22,7 +22,7 @@ SITE = os.path.join(RAIZ, "site", "jabiru", "radar")
 os.makedirs(OUT, exist_ok=True); os.makedirs(SITE, exist_ok=True)
 UA = {"User-Agent": "Mozilla/5.0 (radar-jabiru; dados publicos)"}
 CORTE = 2021  # primeiro ano inteiro depois da data de corte da EUDR (31/12/2020)
-LOG, FONTES = [], {}
+LOG, FONTES, POLIS = [], {}, []  # POLIS: polígonos do PRODES desde 2021, para cruzar com os embargos
 HOJE = dt.date.today().isoformat()
 
 URL = {
@@ -32,6 +32,7 @@ URL = {
     "ibge_malha": "https://servicodados.ibge.gov.br/api/v3/malhas/estados/50?intrarregiao=municipio&formato=application/vnd.geo+json&qualidade=intermediaria",
     "ibge_area": "https://servicodados.ibge.gov.br/api/v3/malhas/estados/50/metadados",
     "ppm_bovinos": "https://apisidra.ibge.gov.br/values/t/3939/n6/in%20n3%2050/v/105/p/last%201/c79/2670",
+    "embargos": "https://dadosabertos.ibama.gov.br/dados/SIFISC/termo_embargo/termo_embargo/termo_embargo_csv.zip",
     "pam_soja": "https://apisidra.ibge.gov.br/values/t/5457/n6/in%20n3%2050/v/8331/p/last%201/c782/40124",
 }
 PRODES = {  # workspace: (rótulo, como o campo state grafa MS)
@@ -182,6 +183,7 @@ def prodes(m):
         log(ws, "polígonos MS desde", CORTE, ":", len(g))
         if g.empty: continue
         g = g.set_crs(4326, allow_override=True)
+        POLIS.append(g[["year", "geometry"]].assign(bioma=bioma))
         pts = g.copy(); pts["geometry"] = g.to_crs(5880).representative_point().to_crs(4326)
         j = gpd.sjoin(pts, malha, how="left", predicate="within")
         sem = j["geocode"].isna().sum()
@@ -260,11 +262,62 @@ def car(m):
     return len(linhas)
 
 
+# ---------- Embargos do Ibama ----------
+def embargos(m):
+    """Termos de embargo do Ibama em MS: contagem por município e quanto do desmatamento PRODES
+    desde 2021 cai dentro de área embargada. Só agregados por município (sem nomes nem CPF/CNPJ)."""
+    import sys
+    import geopandas as gpd, pandas as pd
+    from shapely import wkt
+    csv.field_size_limit(sys.maxsize)
+    r = baixa("embargos")
+    z = zipfile.ZipFile(io.BytesIO(r.content))
+    txt = z.read(z.namelist()[0]).decode("utf-8", "replace")
+    ms = [d for d in csv.DictReader(io.StringIO(txt), delimiter=";") if (d.get("UF") or "").strip() == "MS"]
+    ativos = [d for d in ms if (d.get("SIT_CANCELADO") or "").strip().upper() != "S" and not (d.get("DAT_DESEMBARGO") or "").strip()]
+    log("embargos MS:", len(ms), "| ativos:", len(ativos))
+    FONTES["embargos"].update({"registros_ms": len(ms), "ativos_ms": len(ativos),
+                               "ultima_data": max((d.get("DAT_EMBARGO") or "")[:10] for d in ms)})
+    geoms, ruins = [], 0
+    for d in ativos:
+        g = str(d.get("COD_MUNICIPIO") or "").split(".")[0]
+        ano = (d.get("DAT_EMBARGO") or "")[:4]
+        if g in m:
+            x = m[g]
+            x["ibama_embargos_ativos"] = x.get("ibama_embargos_ativos", 0) + 1
+            if ano >= str(CORTE): x[f"ibama_embargos_desde{CORTE}"] = x.get(f"ibama_embargos_desde{CORTE}", 0) + 1
+        w = (d.get("GEOM_AREA_EMBARGADA") or "").strip()
+        if w:
+            try:
+                geo = wkt.loads(w)
+                if geo.area > 0: geoms.append(geo)
+            except Exception:
+                ruins += 1
+    log("geometrias válidas:", len(geoms), "| ilegíveis:", ruins)
+    if not POLIS or not geoms: return len(ativos)
+    emb = gpd.GeoDataFrame(geometry=geoms, crs=4326).to_crs(5880)
+    emb = gpd.GeoDataFrame(geometry=[emb.geometry.buffer(0).union_all()], crs=5880)  # une sobreposições
+    pr = gpd.GeoDataFrame(pd.concat(POLIS, ignore_index=True), crs=4326)
+    pr = pr[pr["year"] <= 2025].to_crs(5880)
+    pr["geometry"] = pr.geometry.buffer(0)
+    pts = pr.copy(); pts["geometry"] = pr.representative_point()
+    malha = gpd.read_file(io.BytesIO(requests.get(URL["ibge_malha"], headers=UA, timeout=300).content))
+    col = next(c for c in malha.columns if c.lower() in ("codarea", "geocodigo", "cd_mun"))
+    malha = malha[[col, "geometry"]].rename(columns={col: "geocode"}).set_crs(4326, allow_override=True).to_crs(5880)
+    pr["geocode"] = gpd.sjoin(pts, malha, how="left", predicate="within")["geocode"].values
+    inter = gpd.overlay(pr, emb, how="intersection", keep_geom_type=True)
+    inter["ha"] = inter.area / 1e4
+    for cod, ha in inter.groupby("geocode")["ha"].sum().items():
+        if str(cod) in m: m[str(cod)]["prodes_2021_25_embargado_ha"] = ha
+    log("PRODES 2021–25 dentro de embargo (ha):", round(inter["ha"].sum()))
+    return len(ativos)
+
+
 # ---------- Monitoramento ----------
 def checa_fontes():
     """Checagem leve (dias sem coleta): confirma que cada fonte responde. Falha = alerta por e-mail do GitHub."""
     erros = []
-    testes = {k: URL[k] for k in ("mb_desmatamento", "ibge_municipios", "ppm_bovinos")}
+    testes = {k: URL[k] for k in ("mb_desmatamento", "ibge_municipios", "ppm_bovinos", "embargos")}
     for ws in PRODES:
         testes[ws] = f"https://terrabrasilis.dpi.inpe.br/geoserver/{ws}/ows?service=WFS&version=2.0.0&request=GetCapabilities"
     for k, u in testes.items():
@@ -297,7 +350,7 @@ def main():
 
     m = municipios()
     passos, erros = {}, []
-    for nome, f in [("cobertura", mb_cobertura), ("desmatamento", mb_desmatamento), ("prodes", prodes), ("car", car)]:
+    for nome, f in [("cobertura", mb_cobertura), ("desmatamento", mb_desmatamento), ("prodes", prodes), ("car", car), ("embargos", embargos)]:
         try: passos[nome] = f(m)
         except Exception:
             log(f"ERRO em {nome}\n" + traceback.format_exc()); erros.append(nome)
