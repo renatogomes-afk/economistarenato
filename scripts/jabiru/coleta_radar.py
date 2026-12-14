@@ -320,17 +320,16 @@ def asv(m):
     Mede quanto do desmatamento PRODES 2021–25 cai dentro de área autorizada. Só agregados por município."""
     import geopandas as gpd, pandas as pd
     campos = "objectid,nm_orgao,tipo_atividade,municipio,dt_valid_inicio,dt_valid_fim,status_autorizacao,area_pamgia_ha"
-    total = requests.get(URL["asv"], headers=UA, timeout=300,
-                         params={"where": "uf='MS'", "returnCountOnly": "true", "f": "json"}).json()["count"]
-    feats, off = [], 0
-    while off < total:  # o servidor corta lotes grandes com geometria: avança pelo que veio, até o total
-        r = requests.get(URL["asv"], headers=UA, timeout=300, params={
-            "where": "uf='MS'", "outFields": campos, "returnGeometry": "true", "outSR": 4326, "f": "geojson",
-            "orderByFields": "objectid", "resultOffset": off, "resultRecordCount": 200})
+    ids = sorted(requests.get(URL["asv"], headers=UA, timeout=300,
+                 params={"where": "uf='MS'", "returnIdsOnly": "true", "f": "json"}).json()["objectIds"])
+    total, feats = len(ids), []
+    for i in range(0, total, 100):  # paginação por objectid: o offset do servidor para em ~224
+        r = requests.post(URL["asv"], headers=UA, timeout=300, data={
+            "objectIds": ",".join(map(str, ids[i:i + 100])), "outFields": campos,
+            "returnGeometry": "true", "outSR": 4326, "f": "geojson"})
         r.raise_for_status()
-        lote = r.json().get("features", [])
-        if not lote: raise RuntimeError(f"SINAFLOR parou em {off} de {total}")
-        feats += lote; off += len(lote)
+        feats += r.json().get("features", [])
+    if len(feats) < 0.95 * total: raise RuntimeError(f"SINAFLOR: vieram {len(feats)} de {total}")
     log("SINAFLOR total MS (contagem do servidor):", total)
     FONTES["asv"] = {"url": URL["asv"] + "?where=uf='MS'", "baixado_em": HOJE, "registros_ms": len(feats)}
     from shapely.geometry import shape
