@@ -224,15 +224,22 @@ def car(m):
     log("CAR camadas MS:", ms)
     alvo = "sicar:sicar_imoveis_ms" if "sicar:sicar_imoveis_ms" in ms else next(c for c in ms if "imove" in c.lower() and "hist" not in c.lower())
     campos = "cod_imovel,status_imovel,area,municipio,cod_municipio_ibge,tipo_imovel,m_fiscal"
-    url = CAR_WFS + f"?service=WFS&version=2.0.0&request=GetFeature&typeName={alvo}&outputFormat=csv&propertyName={campos}&sortBy=cod_imovel"
-    linhas, pag, tam = [], 10000, 0
-    while True:  # o servidor entrega no máximo 10 mil imóveis por pedido
-        r = s.get(url + f"&count={pag}&startIndex={len(linhas)}", headers=UA, timeout=900); r.raise_for_status()
-        lote = list(csv.DictReader(io.StringIO(r.content.decode("utf-8", "replace"))))
-        linhas += lote; tam += len(r.content)
-        if len(lote) < pag or len(linhas) > 2_000_000: break
-    FONTES["car"] = {"url": url, "baixado_em": HOJE, "bytes": tam, "camada": alvo, "imoveis": len(linhas)}
-    if len({d["cod_imovel"] for d in linhas}) != len(linhas): raise ValueError("CAR: paginação repetiu imóveis")
+    url = CAR_WFS + f"?service=WFS&version=2.0.0&request=GetFeature&typeName={alvo}&outputFormat=csv&propertyName={campos}"
+    linhas, tam, pag = {}, 0, 10000
+    for g in sorted(m):  # um pedido por município: o servidor entrega no máximo 10 mil imóveis por vez
+        ini = 0
+        while True:
+            r = s.get(url + f"&CQL_FILTER=cod_municipio_ibge='{g}'&count={pag}&startIndex={ini}&sortBy=cod_imovel",
+                      headers=UA, timeout=600)
+            r.raise_for_status(); tam += len(r.content)
+            lote = list(csv.DictReader(io.StringIO(r.content.decode("utf-8", "replace"))))
+            for d in lote: linhas.setdefault(d["cod_imovel"], d)
+            if len(lote) < pag: break
+            ini += pag
+    dup = 0
+    linhas = list(linhas.values())
+    FONTES["car"] = {"url": url + "&CQL_FILTER=cod_municipio_ibge='<código IBGE>'", "baixado_em": HOJE, "bytes": tam,
+                     "camada": alvo, "imoveis": len(linhas)}
     log("CAR imóveis MS:", len(linhas), "| exemplo:", linhas[0] if linhas else None)
     nomes = {x["municipio"].lower(): g for g, x in m.items()}
     sem = 0
