@@ -30,6 +30,7 @@ SINAFLOR MS: 5451 | órgãos: {'Instituto de Meio Ambiente de Mato Grosso do Sul
   ASV válidas com polígono: 4358 | área declarada (ha): 1287513
 PRODES 2021–25 dentro de ASV (ha): 180061
   ...com autorização emitida antes do desmate (ha): 176416
+  autorizações vigentes: 2709 | área (ha): 733367 | ainda não desmatada no PRODES (ha): 681841
 ppm_bovinos: 24,343 bytes
 pam_soja: 26,873 bytes
 municípios: 79 | anos: {'cobertura': 2025, 'desmatamento': 2025, 'prodes': 2026, 'car': 90773, 'embargos': 810, 'asv': 4358}
