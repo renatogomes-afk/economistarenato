@@ -21,6 +21,15 @@ embargos: 47,125,432 bytes
 embargos MS: 1848 | ativos: 810
 geometrias válidas: 294 | ilegíveis: 0
 PRODES 2021–25 dentro de embargo (ha): 1823
+SINAFLOR com geometria: 4358 de 5451
+SINAFLOR total MS (contagem do servidor): 5451
+SINAFLOR MS: 5451 | órgãos: {'Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul': 5431, 'Coordenação de Licenciamento Ambiental de Mineração e Pesquisa Sísmica Terrestre': 10, 'Coordenação de Licenciamento Ambiental de Transportes': 7, 'Serviço de Regularização Ambiental': 2, 'Secretaria Municipal de Meio Ambiente de Inocência / MS': 1}
+  tipos: {'Uso Alternativo do Solo': 5366, 'Autorização de Supressão de Vegetação - ASV': 85}
+  situação: {'Autorização Emitida': 5451}
+  início da validade por ano: {2018: 8, 2019: 24, 2020: 523, 2021: 929, 2022: 624, 2023: 536, 2024: 668, 2025: 1006, 2026: 1133}
+  ASV válidas com polígono: 4358 | área declarada (ha): 1287513
+PRODES 2021–25 dentro de ASV (ha): 180061
+  ...com autorização emitida antes do desmate (ha): 176416
 ppm_bovinos: 24,343 bytes
 pam_soja: 26,873 bytes
-municípios: 79 | anos: {'cobertura': 2025, 'desmatamento': 2025, 'prodes': 2026, 'car': 90773, 'embargos': 810}
+municípios: 79 | anos: {'cobertura': 2025, 'desmatamento': 2025, 'prodes': 2026, 'car': 90773, 'embargos': 810, 'asv': 4358}
