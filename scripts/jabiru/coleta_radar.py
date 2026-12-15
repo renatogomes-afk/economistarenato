@@ -403,6 +403,30 @@ def asv(m):
             if str(cod) in m: m[str(cod)]["prodes_2021_25_autorizado_antes_ha"] = ha
         log("  ...com autorização emitida antes do desmate (ha):", round(ia["ha"].sum()))
     FONTES["asv"]["com_geometria"] = len(sup)
+    # Estoque: área com autorização ainda válida que o PRODES (2021 em diante) não viu desmatada = desmate legal à frente
+    fim = pd.to_datetime(sup["dt_valid_fim"], unit="ms", errors="coerce")
+    vig = sup5880[(fim >= pd.Timestamp(HOJE)).values].copy()
+    if not vig.empty:
+        vpt = vig.copy(); vpt["geometry"] = vig.representative_point()
+        vig["geocode"] = gpd.sjoin(vpt, malha, how="left", predicate="within")["geocode"].values
+        vig["geometry"] = vig.geometry.buffer(0)
+        vd = vig.dissolve("geocode").reset_index()[["geocode", "geometry"]]
+        todo = gpd.GeoDataFrame(pd.concat(POLIS, ignore_index=True), crs=4326).to_crs(5880)
+        todo = gpd.GeoDataFrame(geometry=[todo.geometry.buffer(0).union_all()], crs=5880)
+        resto = gpd.overlay(vd, todo, how="difference", keep_geom_type=True)
+        for cod, a in zip(vd["geocode"], vd.area / 1e4):
+            if str(cod) in m: m[str(cod)]["asv_vigente_ha"] = a
+        for cod, a in zip(resto["geocode"], resto.area / 1e4):
+            if str(cod) in m: m[str(cod)]["asv_estoque_ha"] = a
+        FONTES["asv"].update({"vigentes": len(vig), "vigente_ha": round(float(vd.area.sum() / 1e4)), "estoque_ha": round(float(resto.area.sum() / 1e4))})
+        log("  autorizações vigentes:", len(vig), "| área (ha):", round(vd.area.sum() / 1e4), "| ainda não desmatada no PRODES (ha):", round(resto.area.sum() / 1e4))
+    # Tabela agregada (sem CAR nem nomes) para análise sem nova coleta
+    ag = pd.DataFrame({"municipio": g["municipio"], "tipo": g["tipo_atividade"], "orgao": g["nm_orgao"],
+                       "ano_inicio": pd.to_datetime(g["dt_valid_inicio"], unit="ms", errors="coerce").dt.year,
+                       "ano_fim": pd.to_datetime(g["dt_valid_fim"], unit="ms", errors="coerce").dt.year,
+                       "tem_poligono": g.geometry.notna(), "area_ha": g["area_pamgia_ha"]})
+    ag.groupby(["municipio", "tipo", "orgao", "ano_inicio", "ano_fim", "tem_poligono"], dropna=False)["area_ha"].agg(["count", "sum"]).reset_index() \
+      .to_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dados", "asv_agregado.csv"), index=False)
     return len(sup)
 
 
