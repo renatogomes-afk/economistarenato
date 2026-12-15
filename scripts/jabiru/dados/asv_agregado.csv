@@ -1,0 +1,963 @@
+municipio,tipo,orgao,ano_inicio,ano_fim,tem_poligono,count,sum
+AGUA CLARA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2018,2022.0,True,1,3769.2263908389746
+AGUA CLARA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2019,2023.0,True,1,164.7223551543653
+AGUA CLARA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,2,616.3815410334371
+AGUA CLARA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,4,252.38513522703545
+AGUA CLARA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,2,7365.8217652471585
+AGUA CLARA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,2,765.024476140969
+AGUA CLARA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,4,564.6949307084942
+AGUA CLARA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,4,831.1644163257724
+AGUA CLARA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,3,5511.455760433504
+AGUA CLARA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,9,9511.369569814113
+AGUA CLARA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,4,2401.9628860561993
+AGUA CLARA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,16,8785.88153470503
+AGUA CLARA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,1,831.5086280000943
+AGUA CLARA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,16,19548.64256584067
+AGUA CLARA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,2,1363.9612384246159
+AGUA CLARA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,3,1287.5292530861118
+ALCINOPOLIS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2018,2022.0,False,1,1882.963497846004
+ALCINOPOLIS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2019,2023.0,True,2,3960.7317924666804
+ALCINOPOLIS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,1,550.1310537093798
+ALCINOPOLIS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,3,680.1832191656072
+ALCINOPOLIS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,1,50.58945748361647
+ALCINOPOLIS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,15,1712.1444580223654
+ALCINOPOLIS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,4,204.9216346782619
+ALCINOPOLIS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,10,981.1464830168557
+ALCINOPOLIS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,1,26.07947576748914
+ALCINOPOLIS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,7,458.713480321536
+ALCINOPOLIS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,5,1388.3147514736934
+ALCINOPOLIS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,1,40.06878912477763
+ALCINOPOLIS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,14,2320.026637624265
+ALCINOPOLIS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,2,1112.5443365021254
+ALCINOPOLIS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,12,1934.517278102284
+ALCINOPOLIS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,3,116.87835226515466
+AMAMBAI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,2,67.7543199283398
+AMAMBAI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,2,89.27472028653274
+AMAMBAI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,1,0.11506549986235332
+AMAMBAI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,1,0.0932463202218496
+AMAMBAI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,1,1042.1534177562835
+AMAMBAI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,3,664.9440185391088
+AMAMBAI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,1,0.039232034818083045
+AMAMBAI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,4,3032.9660347531517
+AMAMBAI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,1,169.1703246543648
+AMAMBAI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,1,1.0395556118599605
+ANASTACIO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,6,8183.931131813946
+ANASTACIO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2024.0,True,1,117.47312262607221
+ANASTACIO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,9,2807.3576895750434
+ANASTACIO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,20,2720.138101081529
+ANASTACIO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,5,783.4920447689034
+ANASTACIO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,11,1459.0493845866922
+ANASTACIO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2023.0,True,1,0.00881611457595136
+ANASTACIO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,11,1103.29537206581
+ANASTACIO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,2,177.03872860568805
+ANASTACIO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,11,4950.1792986804485
+ANASTACIO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,1,6.004168433864415
+ANASTACIO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,8,1449.8231415695016
+ANASTACIO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,3,278.8955549472203
+ANASTACIO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,5,60.37696960245372
+ANASTACIO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,3,1111.7708544371912
+ANAURILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,3,361.8988210652557
+ANAURILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,7,2867.0398326250893
+ANAURILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,4,3474.05903887089
+ANAURILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,1,124.86886076582687
+ANAURILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,3,206.74648845752574
+ANAURILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2027.0,True,1,573.803934288606
+ANAURILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,2,1387.1392574395895
+ANAURILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,12,7991.27001418168
+ANAURILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2026.0,True,1,827.7029778629485
+ANAURILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,1,27.962436201272585
+ANAURILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,7,3033.505242274565
+ANAURILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,1,57.327236035890316
+ANAURILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,5,2217.0624935696464
+ANAURILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,1,1166.4009368205395
+ANGELICA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,2,583.3398345531875
+ANGELICA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,1,131.6377659364502
+ANGELICA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,1,1.2252186249108519
+ANGELICA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,4,292.178401071607
+ANGELICA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,4,344.9987268392882
+ANGELICA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,2,152.66354725889428
+ANGELICA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,1,71.01903207162312
+ANGELICA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,9,914.0029540223692
+ANGELICA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,3,118.64133928791202
+ANTONIO JOAO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,1,296.09581176608305
+ANTONIO JOAO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,4,3964.1999803075432
+ANTONIO JOAO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,4,916.8357611408167
+ANTONIO JOAO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,4,121.32860435144093
+ANTONIO JOAO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,1,0.00874303604727611
+ANTONIO JOAO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,2,664.2220270606874
+ANTONIO JOAO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,2,56.768864260240775
+ANTONIO JOAO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,2,1332.0066333101765
+ANTONIO JOAO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,1,1.5248302253307775
+APARECIDA DO TABOADO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,2,183.4931047528994
+APARECIDA DO TABOADO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,5,281.27726342600647
+APARECIDA DO TABOADO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,1,0.00886751469054725
+APARECIDA DO TABOADO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,1,293.02911813884367
+APARECIDA DO TABOADO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,4,810.2036066696295
+APARECIDA DO TABOADO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,4,146.46502532907897
+APARECIDA DO TABOADO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,20,2115.109115187845
+APARECIDA DO TABOADO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,5,1096.2915138907206
+APARECIDA DO TABOADO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,16,2675.279739546639
+APARECIDA DO TABOADO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2029.0,False,1,721.4699169641762
+APARECIDA DO TABOADO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2029.0,True,2,546.0788439525411
+APARECIDA DO TABOADO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,2,228.85102928492918
+APARECIDA DO TABOADO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,5,1284.5602292276847
+AQUIDAUANA,Autorização de Supressão de Vegetação - ASV,Coordenação de Licenciamento Ambiental de Transportes,2026,2029.0,True,1,29.581376020974265
+AQUIDAUANA,Autorização de Supressão de Vegetação - ASV,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,2,998.8056124252607
+AQUIDAUANA,Autorização de Supressão de Vegetação - ASV,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,4,2884.852662009441
+AQUIDAUANA,Autorização de Supressão de Vegetação - ASV,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,8,4835.402051224421
+AQUIDAUANA,Autorização de Supressão de Vegetação - ASV,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,2,1103.2072020791331
+AQUIDAUANA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2018,2022.0,False,1,1176.5446869791153
+AQUIDAUANA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2018,2022.0,True,1,148.5420444202921
+AQUIDAUANA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2019,2023.0,True,1,4.72499645973891
+AQUIDAUANA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2021.0,True,1,743.3224682038796
+AQUIDAUANA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,6,28974.589004975925
+AQUIDAUANA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,20,26412.273320361746
+AQUIDAUANA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2021.0,True,1,898.1963578584247
+AQUIDAUANA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,11,5652.2713715915925
+AQUIDAUANA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,33,13440.068762062187
+AQUIDAUANA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,9,1309.5027922758825
+AQUIDAUANA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,19,7697.94762796396
+AQUIDAUANA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,4,328.51955287648536
+AQUIDAUANA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,21,5741.973745251407
+AQUIDAUANA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,2,369.2675201341864
+AQUIDAUANA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,13,952.0804180437141
+AQUIDAUANA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,5,3902.1471696482245
+AQUIDAUANA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,23,3391.9860809200677
+AQUIDAUANA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,2,258.00096984475994
+AQUIDAUANA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,16,4267.820484756134
+AQUIDAUANA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2029.0,True,1,48.00976198717021
+AQUIDAUANA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,6,1259.3161778565131
+ARAL MOREIRA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,1,23.796773401773475
+ARAL MOREIRA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,1,34.35837152297284
+ARAL MOREIRA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,1,28.999304880009884
+ARAL MOREIRA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,2,88.89976637231648
+BANDEIRANTES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,1,110.22069149545496
+BANDEIRANTES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,11,2848.6172119644775
+BANDEIRANTES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,2,47.07790763888575
+BANDEIRANTES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,15,1220.9241810152382
+BANDEIRANTES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2023.0,True,1,12.731317446645239
+BANDEIRANTES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,4,277.79661314191407
+BANDEIRANTES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,13,1541.9610659882317
+BANDEIRANTES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,4,109.32326696796645
+BANDEIRANTES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,18,463.0653778014903
+BANDEIRANTES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2027.0,True,1,1441.0539051316073
+BANDEIRANTES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,6,276.80320187624034
+BANDEIRANTES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,11,1256.3695829919886
+BANDEIRANTES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,3,66.35138115295617
+BANDEIRANTES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,18,1618.896784849065
+BANDEIRANTES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,2,1681.7106743230695
+BANDEIRANTES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,9,596.5110020087866
+BANDEIRANTES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,1,49.920588967258254
+BATAGUASSU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,2,446.21049222217096
+BATAGUASSU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,1,66.68650522330277
+BATAGUASSU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,8,674.8215258586558
+BATAGUASSU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,1,10.034235744095104
+BATAGUASSU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,1,136.59158569891363
+BATAGUASSU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,1,84.31925129757263
+BATAGUASSU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,1,931.1221555894341
+BATAGUASSU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,4,1935.8047476146758
+BATAGUASSU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,2,1586.4492681057186
+BATAGUASSU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,6,474.54668465463
+BATAGUASSU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,2,44.57212157797825
+BATAGUASSU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,6,2475.1775409423585
+BATAYPORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,1,47.91561139709167
+BATAYPORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,4,922.8213980007739
+BATAYPORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,1,21.55758040425917
+BATAYPORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,1,13.449197384563089
+BATAYPORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,1,390.18843887307213
+BATAYPORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,2,282.5600175744478
+BATAYPORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,3,459.79762710268636
+BATAYPORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,5,575.0540635453996
+BATAYPORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,1,624.9150361322519
+BELA VISTA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2019,2023.0,False,2,1855.7203945872166
+BELA VISTA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,3,3507.7753888494867
+BELA VISTA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,11,5956.437949454175
+BELA VISTA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2022.0,True,1,528.2975732998768
+BELA VISTA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,10,758.1961535545169
+BELA VISTA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,30,2683.8120107357026
+BELA VISTA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,10,2483.796264497069
+BELA VISTA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,1,0.008746734398929402
+BELA VISTA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,12,1555.6557160302048
+BELA VISTA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,2,132.01384360733314
+BELA VISTA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,10,5444.728927176389
+BELA VISTA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2025.0,True,1,164.5592945973936
+BELA VISTA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,9,4681.135252258166
+BELA VISTA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,13,5620.4291144273275
+BELA VISTA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2026.0,False,1,1034.6827472455495
+BELA VISTA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,1,1017.4599267543165
+BELA VISTA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,11,4902.3423690254685
+BELA VISTA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2028.0,True,1,274.5366179674502
+BELA VISTA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2029.0,True,1,2958.7383551008675
+BELA VISTA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,1,162.83301951272298
+BELA VISTA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,2,138.771814914694
+BODOQUENA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,3,21835.06839281463
+BODOQUENA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,9,24449.097971845702
+BODOQUENA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,10,1876.043970999732
+BODOQUENA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2024.0,False,1,368.86570813384077
+BODOQUENA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,1,307.94468137920705
+BODOQUENA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,5,1494.4810943411112
+BODOQUENA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,3,0.35907802816964396
+BODOQUENA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,7,876.0605968786923
+BODOQUENA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,2,492.6602852658436
+BODOQUENA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,5,1141.8227467467889
+BODOQUENA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,3,999.3072025349234
+BODOQUENA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,8,3401.1128954616233
+BODOQUENA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,5,736.7978861584279
+BODOQUENA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,3,415.6442844504781
+BONITO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,3,728.0699524807337
+BONITO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,23,3980.745238536563
+BONITO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2021.0,True,1,1350.7782645208342
+BONITO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,17,2843.298365773639
+BONITO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,41,6098.959410518193
+BONITO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2024.0,False,1,36.06498028340796
+BONITO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,6,599.5334056237717
+BONITO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,20,4607.259411550907
+BONITO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,4,493.47925187089334
+BONITO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,26,1121.5321559559025
+BONITO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,4,622.1437026055296
+BONITO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,26,1748.6610621378604
+BONITO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2028.0,True,1,16.298001599630247
+BONITO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,7,1181.6308169901872
+BONITO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,23,4230.258295837421
+BONITO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2026.0,False,1,261.6025073902216
+BONITO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,5,934.3735159761908
+BONITO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,14,1856.5471914757584
+BONITO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2029.0,False,1,113.64036394825503
+BONITO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,2,22.020931653280947
+BONITO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,5,753.8395410517876
+BRASILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,4,1878.9386669470186
+BRASILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,2,450.03607382162807
+BRASILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,1,113.72793285866864
+BRASILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,2,200.37033630300073
+BRASILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,1,803.4149411897909
+BRASILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,6,1140.5188063376243
+BRASILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,2,141.9698427218843
+BRASILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,14,3919.7099094779896
+BRASILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,7,2435.601031066717
+BRASILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,4,3027.775214295682
+CAARAPO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,1,569.652946659137
+CAARAPO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,1,123.88942949856398
+CAARAPO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,3,0.3805788793163374
+CAARAPO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,5,165.1095347983383
+CAARAPO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,2,6.898147576966229
+CAMAPUA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2018,2022.0,False,1,191.44616450753423
+CAMAPUA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2019,2023.0,True,2,1487.3810328245
+CAMAPUA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,1,71.96546889612193
+CAMAPUA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,5,2025.2364833640445
+CAMAPUA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2024.0,False,1,71.96546889612193
+CAMAPUA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,5,401.1130674232511
+CAMAPUA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,13,1760.3711806694205
+CAMAPUA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,6,1086.3343634609118
+CAMAPUA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,9,2930.3583342561396
+CAMAPUA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,1,68.81890328702426
+CAMAPUA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,20,1793.5265489758515
+CAMAPUA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,2,125.46819585468273
+CAMAPUA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,17,1879.9370099913192
+CAMAPUA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,3,182.15627785756232
+CAMAPUA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,19,2544.3724233857606
+CAMAPUA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,4,2972.5269227396407
+CAMAPUA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,14,2357.5477864999452
+CAMAPUA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,2,299.00500943398606
+CAMAPUA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,3,924.0138486650586
+CAMPO GRANDE,Autorização de Supressão de Vegetação - ASV,Coordenação de Licenciamento Ambiental de Transportes,2025,2027.0,True,2,6011.96043216471
+CAMPO GRANDE,Autorização de Supressão de Vegetação - ASV,Coordenação de Licenciamento Ambiental de Transportes,2026,2028.0,True,3,13.84880194620957
+CAMPO GRANDE,Autorização de Supressão de Vegetação - ASV,Coordenação de Licenciamento Ambiental de Transportes,2026,2031.0,True,1,3.8368345282987844
+CAMPO GRANDE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,4,89.09497338127365
+CAMPO GRANDE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,15,2919.693716479978
+CAMPO GRANDE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,7,387.648699644005
+CAMPO GRANDE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,22,1725.72905972906
+CAMPO GRANDE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,7,1059.9529376902785
+CAMPO GRANDE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,14,738.184340849476
+CAMPO GRANDE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,10,680.4663990893866
+CAMPO GRANDE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,19,2730.9200044790177
+CAMPO GRANDE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,4,210.70018764506398
+CAMPO GRANDE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,15,3106.2563919104746
+CAMPO GRANDE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2026.0,True,1,93.14409465389677
+CAMPO GRANDE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,5,430.719277101304
+CAMPO GRANDE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,36,8211.156299909193
+CAMPO GRANDE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2026.0,True,1,1949.7321949507025
+CAMPO GRANDE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,9,11033.419679192968
+CAMPO GRANDE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,23,2956.31582909208
+CAMPO GRANDE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,4,390.93339339284086
+CARACOL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2021.0,True,1,69.46398224971364
+CARACOL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,5,419.7776176201806
+CARACOL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,3,584.7437031242531
+CARACOL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,15,3092.181477506066
+CARACOL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,2,98.03311620306388
+CARACOL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,10,533.6908324131061
+CARACOL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,1,0.008771780654066242
+CARACOL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,7,3081.736991238935
+CARACOL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,2,101.02762238664661
+CARACOL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,3,712.4769962045236
+CARACOL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,9,2078.594382378242
+CARACOL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,2,2232.497034633894
+CARACOL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,6,2352.1155595856135
+CARACOL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,1,109.97000579257207
+CASSILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2019,2023.0,True,1,7.911147444584943
+CASSILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,5,1407.0900227463094
+CASSILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2024.0,True,1,183.95264014548812
+CASSILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,1,0.3239766821551654
+CASSILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,9,714.8602935191407
+CASSILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,5,262.35612678757525
+CASSILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,2,13.342063448665192
+CASSILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,10,7703.117568146759
+CASSILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,2,1035.9953127729539
+CASSILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,13,5409.711655591164
+CASSILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,6,3179.8469551512044
+CASSILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,12,6356.190566226002
+CASSILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2029.0,True,1,247.70922499141204
+CASSILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,2,982.0225012656265
+CASSILANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,9,3655.746528092089
+CHAPADAO DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,2,150.89488148071405
+CHAPADAO DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,7,1713.4275929237222
+CHAPADAO DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,1,80.25196895366888
+CHAPADAO DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,2,1177.4691259922702
+CHAPADAO DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,2,80.37784413535252
+CHAPADAO DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,2,1012.5574636351151
+CHAPADAO DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,1,38.38641275190413
+CHAPADAO DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,3,527.6380227869397
+CHAPADAO DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,1,58.432994821464035
+CHAPADAO DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,6,1065.0223306086652
+CHAPADAO DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,10,2235.5909332529977
+CHAPADAO DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,1,25.83187979604406
+CHAPADAO DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,4,2254.569810134078
+CHAPADAO DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,3,359.43476766830014
+CHAPADAO DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,1,1164.5050509992532
+CORGUINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,2,188.48152466830248
+CORGUINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,4,187.74714524237314
+CORGUINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,2,333.70380949445644
+CORGUINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,11,1605.6555103753103
+CORGUINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,4,332.366149723279
+CORGUINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,12,3485.673886957512
+CORGUINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,4,374.9505537693493
+CORGUINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,11,334.5661940223193
+CORGUINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,1,7.670658688516605
+CORGUINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,2,424.4350338918863
+CORGUINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2026.0,True,1,44.799664592182204
+CORGUINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,1,5.175276779016608
+CORGUINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,9,614.2995126862538
+CORGUINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,4,438.7330843251353
+CORGUINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,11,1284.2863261921536
+CORGUINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,2,2.0129938869290047
+CORGUINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,3,471.0792231401915
+CORONEL SAPUCAIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,1,127.82899514394347
+CORUMBA,Autorização de Supressão de Vegetação - ASV,Coordenação de Licenciamento Ambiental de Mineração e Pesquisa Sísmica Terrestre,2020,,True,3,51.6730947212194
+CORUMBA,Autorização de Supressão de Vegetação - ASV,Coordenação de Licenciamento Ambiental de Mineração e Pesquisa Sísmica Terrestre,2021,2024.0,True,1,0.30624294769949045
+CORUMBA,Autorização de Supressão de Vegetação - ASV,Coordenação de Licenciamento Ambiental de Mineração e Pesquisa Sísmica Terrestre,2021,2025.0,True,1,31.451353933314874
+CORUMBA,Autorização de Supressão de Vegetação - ASV,Coordenação de Licenciamento Ambiental de Mineração e Pesquisa Sísmica Terrestre,2022,2025.0,True,3,41.36324957651557
+CORUMBA,Autorização de Supressão de Vegetação - ASV,Coordenação de Licenciamento Ambiental de Mineração e Pesquisa Sísmica Terrestre,2023,2026.0,True,2,33.851392522891125
+CORUMBA,Autorização de Supressão de Vegetação - ASV,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,3,2475.97450797294
+CORUMBA,Autorização de Supressão de Vegetação - ASV,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,12,9768.129882282388
+CORUMBA,Autorização de Supressão de Vegetação - ASV,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,4,2594.1938709784104
+CORUMBA,Autorização de Supressão de Vegetação - ASV,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,14,10140.794691313096
+CORUMBA,Autorização de Supressão de Vegetação - ASV,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,2,1733.035126642114
+CORUMBA,Autorização de Supressão de Vegetação - ASV,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,10,7827.062018107366
+CORUMBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2019,2023.0,True,2,3682.6907445872857
+CORUMBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,4,4420.464381269584
+CORUMBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,21,35567.56950931838
+CORUMBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2022.0,True,1,15424.755072217802
+CORUMBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,12,9862.823172525641
+CORUMBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,42,38530.931532437025
+CORUMBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,18,10658.804343210599
+CORUMBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,49,37413.247544169346
+CORUMBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,6,770.6836166385674
+CORUMBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,31,10817.870926858843
+CORUMBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,9,410.1717761350945
+CORUMBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,2,2478.5613123232574
+CORUMBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,22,7223.613983005163
+CORUMBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,5,824.4056509831514
+CORUMBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,10,6636.048309598192
+CORUMBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,2,592.2766874536823
+CORUMBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,15,3280.2396639844123
+COSTA RICA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2023.0,False,1,2373.5015823724334
+COSTA RICA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,5,621.1942507555184
+COSTA RICA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,1,18.614356379205176
+COSTA RICA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,18,1594.8453715327698
+COSTA RICA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,2,595.189919877294
+COSTA RICA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,9,896.4939566849549
+COSTA RICA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,1,54.77265223133529
+COSTA RICA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,7,1138.81860837006
+COSTA RICA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,3,543.4069175469363
+COSTA RICA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,9,868.9697385695358
+COSTA RICA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,5,157.40465718658942
+COSTA RICA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,17,2386.5247231361477
+COSTA RICA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,5,795.8184353306028
+COSTA RICA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,10,1476.6036404279266
+COSTA RICA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,3,147.76436802367937
+COXIM,Autorização de Supressão de Vegetação - ASV,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,1,995.2471202115723
+COXIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2019,2023.0,True,3,253.81190966806233
+COXIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,2,500.46759699531754
+COXIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,10,1747.2025531483314
+COXIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,9,2852.694806906706
+COXIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,33,4990.970663969303
+COXIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,5,360.3897480479365
+COXIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,29,11139.139846703169
+COXIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,1,85.49403947072027
+COXIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,12,1941.2657945093297
+COXIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,3,298.0050493825721
+COXIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,7,4591.282120557198
+COXIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2027.0,True,1,91.21095286484021
+COXIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,4,401.5454120328699
+COXIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,19,2817.0224614128592
+COXIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,10,268.87049705523884
+COXIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,4,547.9100472395132
+DEODAPOLIS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,1,35.01056721419096
+DEODAPOLIS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,2,113.56069613167568
+DEODAPOLIS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,2,178.85789755653394
+DEODAPOLIS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,4,197.8489613213099
+DEODAPOLIS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,3,201.19892514555517
+DEODAPOLIS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,1,13.64225751921907
+DOIS IRMAOS DO BURITI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,3,1255.6697273156856
+DOIS IRMAOS DO BURITI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,5,1808.1333788780282
+DOIS IRMAOS DO BURITI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,3,151.74849881729438
+DOIS IRMAOS DO BURITI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,12,1665.41817850179
+DOIS IRMAOS DO BURITI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,2,0.01763554358924739
+DOIS IRMAOS DO BURITI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,8,447.2127933577315
+DOIS IRMAOS DO BURITI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,6,640.2456956269187
+DOIS IRMAOS DO BURITI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,2,203.56455117080534
+DOIS IRMAOS DO BURITI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,3,384.76718244119843
+DOIS IRMAOS DO BURITI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,9,855.2769307199077
+DOIS IRMAOS DO BURITI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,2,4.065445222276519
+DOIS IRMAOS DO BURITI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,8,164.3690407909061
+DOIS IRMAOS DO BURITI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,1,394.5778058067095
+DOIS IRMAOS DO BURITI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,3,634.0579604611007
+DOURADINA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,1,26.064189194927387
+DOURADINA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,1,0.8229437468599529
+DOURADINA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,1,0.4293904662382789
+DOURADINA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,3,10.296424376952391
+DOURADOS,Autorização de Supressão de Vegetação - ASV,Serviço de Regularização Ambiental,2021,2022.0,True,1,17.85531700056349
+DOURADOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,3,6.216485634974254
+DOURADOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,6,27.167744461452926
+DOURADOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,1,1.6776677434101002
+DOURADOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,2,0.7244969830832212
+DOURADOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,1,0.3809754609159002
+DOURADOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,1,0.7981137214405928
+DOURADOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,4,2.2002072686386818
+DOURADOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,3,15.211572737467586
+DOURADOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,3,27.52830922260835
+DOURADOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,1,1.8552040250052384
+DOURADOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,9,262.2567302645807
+DOURADOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,3,96.54988138646115
+DOURADOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,6,36.07469484663497
+DOURADOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,4,30.83562185567601
+FATIMA DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,1,5.986566537746042
+FIGUEIRAO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2019,2023.0,True,1,129.1659414150823
+FIGUEIRAO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,13,2049.435222181246
+FIGUEIRAO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,4,91.2146148508908
+FIGUEIRAO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,18,2110.755734393138
+FIGUEIRAO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,1,21.691596248268947
+FIGUEIRAO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,9,2373.2595257787716
+FIGUEIRAO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,2,372.244170430336
+FIGUEIRAO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,12,1291.416326848346
+FIGUEIRAO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,2,22.83504671770496
+FIGUEIRAO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,10,1620.2228121163917
+FIGUEIRAO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,3,440.35525377301354
+FIGUEIRAO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,12,1871.868632863943
+FIGUEIRAO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,5,1085.4761205840941
+FIGUEIRAO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,8,510.54211119669895
+FIGUEIRAO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2029.0,True,1,1.1105254595290404
+FIGUEIRAO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,4,161.31287262757078
+GLORIA DE DOURADOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,1,14.984358192443848
+GLORIA DE DOURADOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,1,313.2877190675767
+GLORIA DE DOURADOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,1,6.075969347964415
+GLORIA DE DOURADOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,1,130.42650874123427
+GLORIA DE DOURADOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,2,38.3373088709753
+GLORIA DE DOURADOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,4,166.50642030964974
+GLORIA DE DOURADOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,3,231.90904000945972
+GLORIA DE DOURADOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,1,4.588020508522541
+GLORIA DE DOURADOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,1,42.28268870087159
+GUIA LOPES DA LAGUNA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,1,375.87472536846997
+GUIA LOPES DA LAGUNA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,5,2315.273527135639
+GUIA LOPES DA LAGUNA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,2,51.678108074104884
+GUIA LOPES DA LAGUNA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,5,120.11311272272141
+GUIA LOPES DA LAGUNA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,1,40.451589937873926
+GUIA LOPES DA LAGUNA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,9,1798.2817457995102
+GUIA LOPES DA LAGUNA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,3,137.76856701096767
+GUIA LOPES DA LAGUNA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,8,309.7131466585066
+GUIA LOPES DA LAGUNA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2026.0,True,1,16.016225186495856
+GUIA LOPES DA LAGUNA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,1,581.3051499946744
+GUIA LOPES DA LAGUNA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,9,475.5317659697516
+GUIA LOPES DA LAGUNA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,3,274.40986981193845
+GUIA LOPES DA LAGUNA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,10,3266.955713021939
+GUIA LOPES DA LAGUNA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,3,855.8627997744554
+IGUATEMI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2018,2022.0,True,1,3650.8707965310955
+IGUATEMI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,1,770.9253030218316
+IGUATEMI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,1,0.008676063122041524
+IGUATEMI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,1,264.5545228875717
+IGUATEMI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,1,7.259294176964461
+IGUATEMI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,1,1866.9787207664122
+IGUATEMI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,1,75.77457244394738
+IGUATEMI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,4,1017.3553414615982
+IGUATEMI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,1,0.6977501060804352
+IGUATEMI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,3,240.62557940343032
+INOCENCIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2019,2023.0,True,3,384.23554911726376
+INOCENCIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,6,2037.8882957854485
+INOCENCIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,3,104.19270293800446
+INOCENCIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,6,425.10081547678476
+INOCENCIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,1,7.744362040448095
+INOCENCIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,2,21.286903474277405
+INOCENCIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,2,130.50215609845532
+INOCENCIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,5,185.960382149368
+INOCENCIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,1,233.3846963248853
+INOCENCIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,19,5983.16527503385
+INOCENCIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,9,3754.4480699506357
+INOCENCIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,35,9532.868995777591
+INOCENCIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,12,7036.234309099751
+INOCENCIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,30,24501.329100858813
+INOCENCIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,1,18.87673071686702
+INOCENCIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,9,4158.519729495896
+INOCENCIA,Uso Alternativo do Solo,Secretaria Municipal de Meio Ambiente de Inocência / MS,2026,2027.0,True,1,19.800178925517436
+ITAPORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,2,134.8118679864859
+ITAPORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,2,1.0890012174758827
+ITAPORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,1,0.21777902802741483
+ITAQUIRAI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,1,28.41298153574699
+ITAQUIRAI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,2,445.60121224257136
+ITAQUIRAI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,1,589.2372163965508
+ITAQUIRAI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,2,32.68504259652853
+IVINHEMA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,3,791.123519772171
+IVINHEMA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,3,19.634729008608698
+IVINHEMA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,1,0.3372578624754911
+IVINHEMA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,1,7.28115247197221
+IVINHEMA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,8,277.77573321351787
+IVINHEMA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,2,214.0783122036849
+IVINHEMA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,15,4967.844777419844
+IVINHEMA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,9,482.7845789770113
+IVINHEMA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,1,322.45361845424276
+IVINHEMA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,2,21.888266542039812
+JAPORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,1,0.9162667119710277
+JARAGUARI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2018,2022.0,False,1,100.92401708181967
+JARAGUARI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,9,1432.5880241747514
+JARAGUARI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2022.0,True,1,3279.630300363407
+JARAGUARI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2024.0,True,1,872.351180345859
+JARAGUARI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,6,221.7492100615682
+JARAGUARI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,10,206.10116027099832
+JARAGUARI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,1,445.39422985938927
+JARAGUARI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,15,1015.577439395116
+JARAGUARI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,8,769.9364861429002
+JARAGUARI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,4,489.97057922834347
+JARAGUARI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,21,1339.071246737847
+JARAGUARI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,3,1189.377214170657
+JARAGUARI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,18,1003.9873963777252
+JARAGUARI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,3,123.39771470240032
+JARAGUARI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,10,1313.6446921406764
+JARAGUARI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,9,726.7984009351994
+JARDIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,2,14.808911812378481
+JARDIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,3,532.83171834601
+JARDIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,4,526.225279658484
+JARDIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,8,797.9603631273811
+JARDIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,2,94.33418183733464
+JARDIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,2,626.3226960279808
+JARDIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,4,358.77186166359735
+JARDIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,5,1268.3197603306855
+JARDIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,3,756.5931822898635
+JARDIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,4,247.8369940641553
+JARDIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,5,583.9830406731874
+JARDIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,5,565.3129814446411
+JARDIM,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,1,98.9660718821921
+JATEI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,2,1352.8896931022703
+JATEI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,1,91.99871727520473
+JATEI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,1,65.2529978637039
+JATEI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,2,205.2747575723548
+JATEI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,4,234.4076752121731
+JATEI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,2,129.5762893869761
+JATEI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,1,192.83082534330393
+JATEI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,1,6.62673277887702
+JATEI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,5,3310.759259383998
+JUTI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,1,708.5790316336231
+JUTI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,1,0.008700359856849537
+JUTI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,2,64.30857345246969
+JUTI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,1,192.2282264248112
+JUTI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,4,503.951818066065
+JUTI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,1,15.5682880052478
+LADARIO,Autorização de Supressão de Vegetação - ASV,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,1,332.35117989866177
+LADARIO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,1,0.4023618030540645
+LADARIO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,1,337.78284723560887
+LADARIO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,2,429.91234345998566
+LADARIO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,3,601.292557739288
+LADARIO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,3,0.026744412423926407
+LADARIO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,1,11.118619478232315
+LADARIO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,3,18.27592126694993
+LADARIO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,4,354.6910546963386
+LADARIO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,2,11.350792732883722
+LAGUNA CARAPA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,1,40.763353446809646
+LAGUNA CARAPA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,1,160.20770748934495
+LAGUNA CARAPA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,2,6.566486120388005
+LAGUNA CARAPA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,1,0.4110045418385416
+MARACAJU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2023.0,True,1,357.01769285134316
+MARACAJU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,1,284.90488149382367
+MARACAJU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,6,341.39544037843643
+MARACAJU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,3,952.6421723094744
+MARACAJU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,10,2059.8748695897884
+MARACAJU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,1,36.44106295502856
+MARACAJU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,5,416.57263522432277
+MARACAJU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,1,2158.7799520477133
+MARACAJU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,1,1.5961758485738042
+MARACAJU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,2,7.394688860347168
+MARACAJU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,5,474.34168952186445
+MARACAJU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,3,1074.6534311340147
+MARACAJU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,7,1378.9230401398288
+MARACAJU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,2,1080.6370621878277
+MARACAJU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,8,639.2740852202643
+MARACAJU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,1,436.596845693478
+MIRANDA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2019,2023.0,False,1,50.03969599940465
+MIRANDA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2019,2023.0,True,1,51.733661021979884
+MIRANDA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2021.0,False,1,15623.22695932358
+MIRANDA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,2,605.2761944535505
+MIRANDA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,7,2307.5708807159426
+MIRANDA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,11,3758.037904566094
+MIRANDA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,2,288.7413092900942
+MIRANDA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,8,979.9750473971937
+MIRANDA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,2,6.343828632389428
+MIRANDA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,8,891.9764835788355
+MIRANDA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,2,50.111608292651646
+MIRANDA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,4,607.3050146369841
+MIRANDA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,2,804.4226261164816
+MIRANDA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,7,130.65670842497786
+MIRANDA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,2,69.14430991149703
+MIRANDA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,12,5543.476358769733
+MIRANDA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,3,1582.1988225056057
+MUNDO NOVO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,1,3.6721396616846325
+MUNDO NOVO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,3,1.2657596575848584
+NAVIRAI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,1,3.991448501725239
+NAVIRAI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,2,67.35491662942076
+NAVIRAI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,6,3502.0619510323563
+NAVIRAI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,3,1371.5797857753903
+NAVIRAI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,2,271.5393943115103
+NAVIRAI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,1,76.26000375365778
+NAVIRAI,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,2,914.8910779936848
+NIOAQUE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2018,2022.0,True,1,361.0246523912605
+NIOAQUE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,6,2818.6790908299527
+NIOAQUE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,7,1381.3286414160568
+NIOAQUE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,6,600.1818889868077
+NIOAQUE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,29,3684.870141140644
+NIOAQUE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,2,0.032853063036251844
+NIOAQUE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,12,2906.268301557848
+NIOAQUE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,3,1554.3009669901812
+NIOAQUE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,7,647.0915407271905
+NIOAQUE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2027.0,True,1,23.144563405054505
+NIOAQUE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,2,49.38892117886008
+NIOAQUE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,7,2240.1394775602766
+NIOAQUE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,4,1059.2980044582562
+NIOAQUE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,7,885.5850160964764
+NIOAQUE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,3,759.857572453189
+NIOAQUE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,7,1569.6720615180332
+NIOAQUE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2028.0,True,1,460.9000348265026
+NIOAQUE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,3,2097.440216884701
+NIOAQUE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,3,343.1071948236424
+NOVA ALVORADA DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,1,1585.926191935276
+NOVA ALVORADA DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,5,2663.862882731134
+NOVA ALVORADA DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,1,0.08954455456398427
+NOVA ALVORADA DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,13,267.5111138429842
+NOVA ALVORADA DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,2,313.78335816827035
+NOVA ALVORADA DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,5,430.7856423101991
+NOVA ALVORADA DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,4,550.7198562400322
+NOVA ALVORADA DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,1,3172.373218431018
+NOVA ALVORADA DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,10,1681.2640437966327
+NOVA ALVORADA DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,14,4114.661047860548
+NOVA ALVORADA DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,3,2930.456766604971
+NOVA ALVORADA DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,11,5517.412131990135
+NOVA ALVORADA DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,1,101.89051068965769
+NOVA ALVORADA DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,1,0.7521406248895451
+NOVA ANDRADINA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,5,947.5646111750358
+NOVA ANDRADINA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,11,3543.254345228289
+NOVA ANDRADINA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2024.0,True,1,188.0657026408773
+NOVA ANDRADINA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,2,46.30523237782405
+NOVA ANDRADINA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,9,8848.755973507868
+NOVA ANDRADINA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,2,301.5403742198526
+NOVA ANDRADINA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,2,224.6251167748333
+NOVA ANDRADINA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,1,0.09130485694156959
+NOVA ANDRADINA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,7,390.8074553014484
+NOVA ANDRADINA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,3,4151.190340674861
+NOVA ANDRADINA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,14,5800.97742668215
+NOVA ANDRADINA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,1,82.20329671959344
+NOVA ANDRADINA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,15,5642.40752153141
+NOVA ANDRADINA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,5,1360.4349447507325
+NOVA ANDRADINA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,17,5628.5209979683395
+NOVA ANDRADINA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,1,402.53326599949776
+NOVO HORIZONTE DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,1,0.09021013037050143
+NOVO HORIZONTE DO SUL,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,1,1149.4637266112504
+PARAISO DAS AGUAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,3,153.9533942073627
+PARAISO DAS AGUAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,6,1424.1905826864854
+PARAISO DAS AGUAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,4,2906.538175634236
+PARAISO DAS AGUAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,7,1257.7301695911392
+PARAISO DAS AGUAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,2,505.3305110799931
+PARAISO DAS AGUAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,5,1357.0358299226368
+PARAISO DAS AGUAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,2,88.73292178363272
+PARAISO DAS AGUAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,4,671.5163262564463
+PARAISO DAS AGUAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,2,4.591415418393247
+PARAISO DAS AGUAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,10,4105.699791347713
+PARAISO DAS AGUAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,1,146.26916361736076
+PARAISO DAS AGUAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,4,421.2667299018966
+PARAISO DAS AGUAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,5,3586.168534201409
+PARAISO DAS AGUAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,19,10894.864198133111
+PARAISO DAS AGUAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,3,5177.788801362908
+PARAISO DAS AGUAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,3,2380.187807753887
+PARANAIBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,2,93.7202254985236
+PARANAIBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,4,219.80152551807197
+PARANAIBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,3,0.941926692837892
+PARANAIBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,2,330.03727372399715
+PARANAIBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,1,0.008901783228246495
+PARANAIBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,4,785.5791625204417
+PARANAIBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,8,2541.6559584256484
+PARANAIBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,31,3857.709447254006
+PARANAIBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2028.0,False,1,320.88831135918696
+PARANAIBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2028.0,True,1,320.88831135918696
+PARANAIBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,8,1443.1509925459995
+PARANAIBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,23,6845.1600106904525
+PARANAIBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,8,2351.940383696957
+PARANAIBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,21,5239.5795333956
+PARANAIBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2028.0,True,1,117.01535539140345
+PARANAIBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2029.0,True,1,1365.4738047957621
+PARANAIBA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,4,825.1896467892104
+PARANHOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,1,349.7028097554173
+PEDRO GOMES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,2,1002.8838116558412
+PEDRO GOMES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,6,1702.9545108069385
+PEDRO GOMES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,4,610.7858094654572
+PEDRO GOMES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,18,3706.263981199341
+PEDRO GOMES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2022.0,False,1,3726.231113490415
+PEDRO GOMES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,1,57.57264047579751
+PEDRO GOMES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,9,1535.4313565193063
+PEDRO GOMES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,3,87.5818422681034
+PEDRO GOMES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,12,564.8527529314915
+PEDRO GOMES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,3,1031.2169941486538
+PEDRO GOMES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,12,1447.0136556097593
+PEDRO GOMES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,6,946.7332617783354
+PEDRO GOMES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,14,1975.8389318200857
+PEDRO GOMES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,3,495.50818073860995
+PEDRO GOMES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,11,2450.139078762968
+PEDRO GOMES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,3,230.74930380659023
+PEDRO GOMES,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,7,1128.5540271958528
+PONTA PORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,1,999.4499234751169
+PONTA PORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,6,449.4056752836587
+PONTA PORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,12,1101.1351881629487
+PONTA PORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,2,154.12356553657483
+PONTA PORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,2,216.42656432685934
+PONTA PORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,9,711.6440643626783
+PONTA PORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,1,22.403444789757195
+PONTA PORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,6,475.64786222191407
+PONTA PORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,4,296.87437321536163
+PONTA PORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,2,87.22567493489548
+PONTA PORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,4,417.7382740848711
+PONTA PORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,1,450.26776630702716
+PORTO MURTINHO,Autorização de Supressão de Vegetação - ASV,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,1,208.189028750118
+PORTO MURTINHO,Autorização de Supressão de Vegetação - ASV,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,1,1000.1168178490781
+PORTO MURTINHO,Autorização de Supressão de Vegetação - ASV,Serviço de Regularização Ambiental,2023,2024.0,True,1,675.1562877614147
+PORTO MURTINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2019,2023.0,True,1,494.0305903391566
+PORTO MURTINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,5,2180.9967030058506
+PORTO MURTINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,15,29010.382952427823
+PORTO MURTINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,6,32682.125644469295
+PORTO MURTINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,31,11982.03648603644
+PORTO MURTINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2024.0,True,1,592.87913920213
+PORTO MURTINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,8,4420.286681478486
+PORTO MURTINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,15,5008.648732483749
+PORTO MURTINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,1,0.008771894160564989
+PORTO MURTINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,20,8379.930470161686
+PORTO MURTINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,1,2086.280229138985
+PORTO MURTINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,5,971.64948747434
+PORTO MURTINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2027.0,True,1,948.5899059258513
+PORTO MURTINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2028.0,True,1,485.5017172352514
+PORTO MURTINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,3,286.1620600158718
+PORTO MURTINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,19,5090.246757888303
+PORTO MURTINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2026.0,True,1,333.3330814285538
+PORTO MURTINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,4,1937.9298159085606
+PORTO MURTINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,5,249.61809077318594
+PORTO MURTINHO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,6,1831.5052150133529
+RIBAS DO RIO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,5,877.3805049103219
+RIBAS DO RIO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,17,10644.136917334654
+RIBAS DO RIO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,6,1770.8216241694813
+RIBAS DO RIO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,18,2156.661843715589
+RIBAS DO RIO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,6,860.2500547492973
+RIBAS DO RIO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,16,1774.8293592864482
+RIBAS DO RIO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,8,277.53961976392503
+RIBAS DO RIO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,16,2431.2531272321576
+RIBAS DO RIO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,9,2839.3777403625263
+RIBAS DO RIO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,29,9669.296589250993
+RIBAS DO RIO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2026.0,True,1,348.21086252959657
+RIBAS DO RIO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,13,4266.448409300077
+RIBAS DO RIO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,46,30037.674721380525
+RIBAS DO RIO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,14,9257.755621784267
+RIBAS DO RIO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,34,18625.02882729745
+RIBAS DO RIO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2028.0,True,2,3424.456864552152
+RIBAS DO RIO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,4,1129.3540452431023
+RIBAS DO RIO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,14,14589.01411744103
+RIO BRILHANTE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,1,9.554126940220835
+RIO BRILHANTE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,2,16.081906418190137
+RIO BRILHANTE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,2,206.51185234167994
+RIO BRILHANTE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,4,2.221869556117462
+RIO BRILHANTE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,1,0.030050365172221608
+RIO BRILHANTE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,3,24.637314761398212
+RIO BRILHANTE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,1,372.34856915579235
+RIO BRILHANTE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,5,12.592085074192628
+RIO NEGRO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,1,14.108763298892486
+RIO NEGRO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,7,782.1165827012608
+RIO NEGRO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,1,706.8954947771549
+RIO NEGRO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,7,714.0063886828957
+RIO NEGRO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,1,17.76673061339138
+RIO NEGRO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,5,263.2304119314547
+RIO NEGRO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,1,0.008887660582480021
+RIO NEGRO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,5,531.1690162518461
+RIO NEGRO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,2,363.63364488612297
+RIO NEGRO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,9,1398.7701974522943
+RIO NEGRO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2026.0,True,1,124.26625270835395
+RIO NEGRO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,2,250.08962773526568
+RIO NEGRO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,6,2679.340835287498
+RIO NEGRO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,3,776.2416268108966
+RIO NEGRO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,8,1125.3174939378157
+RIO NEGRO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,1,95.46070405080341
+RIO NEGRO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,1,99.27971998401335
+RIO VERDE DE MATO GROSSO,Autorização de Supressão de Vegetação - ASV,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,1,464.04856973520265
+RIO VERDE DE MATO GROSSO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2019,2023.0,True,1,472.59976997009034
+RIO VERDE DE MATO GROSSO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,2,104.65346088531433
+RIO VERDE DE MATO GROSSO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,11,3068.3985721933345
+RIO VERDE DE MATO GROSSO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,12,1056.7845414578596
+RIO VERDE DE MATO GROSSO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,34,4641.586085073853
+RIO VERDE DE MATO GROSSO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,9,4399.302767447437
+RIO VERDE DE MATO GROSSO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,21,5615.054949760098
+RIO VERDE DE MATO GROSSO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,5,1000.672162953331
+RIO VERDE DE MATO GROSSO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,25,5927.820594466911
+RIO VERDE DE MATO GROSSO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,3,265.4308625680741
+RIO VERDE DE MATO GROSSO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,9,5088.080657334636
+RIO VERDE DE MATO GROSSO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2026.0,True,2,532.9997590638233
+RIO VERDE DE MATO GROSSO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2027.0,True,1,999.992156384902
+RIO VERDE DE MATO GROSSO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,2,66.52471812445032
+RIO VERDE DE MATO GROSSO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,24,3884.3583896963023
+RIO VERDE DE MATO GROSSO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,1,3.079279246868601
+RIO VERDE DE MATO GROSSO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,14,5321.593749228555
+RIO VERDE DE MATO GROSSO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,3,253.24304772607536
+RIO VERDE DE MATO GROSSO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,3,2671.3138393090303
+ROCHEDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2019,2023.0,False,1,907.0717653931275
+ROCHEDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,3,108.30584916203233
+ROCHEDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,5,556.8016522924277
+ROCHEDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,4,195.90049922906687
+ROCHEDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,23,1352.2518554280082
+ROCHEDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,2,23.104503695148498
+ROCHEDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,11,437.71280519713906
+ROCHEDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,2,25.675261909554877
+ROCHEDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,4,696.0666631561146
+ROCHEDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,1,15.809425981646775
+ROCHEDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,3,67.17816437492857
+ROCHEDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,2,97.97551388395061
+ROCHEDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,5,98.83288628995136
+ROCHEDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,11,741.5148149938115
+ROCHEDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,1,197.61075497879312
+SANTA RITA DO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,3,947.7559444934601
+SANTA RITA DO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,2,3476.8115336707524
+SANTA RITA DO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,1,410.8131123548554
+SANTA RITA DO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,1,145.31178046763526
+SANTA RITA DO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,4,182.87195857531344
+SANTA RITA DO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,18,8513.154458083487
+SANTA RITA DO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2027.0,True,1,271.9715977217761
+SANTA RITA DO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,3,4304.400866432775
+SANTA RITA DO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,20,9636.29808046357
+SANTA RITA DO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,5,2057.134414563822
+SANTA RITA DO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,12,5325.247855785705
+SANTA RITA DO PARDO,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,3,319.2218455994595
+SAO GABRIEL DO OESTE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,2,336.49436442712476
+SAO GABRIEL DO OESTE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,5,357.16126914945244
+SAO GABRIEL DO OESTE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,2,526.7925768239106
+SAO GABRIEL DO OESTE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,18,2080.203707662015
+SAO GABRIEL DO OESTE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,4,457.57229185448955
+SAO GABRIEL DO OESTE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,21,1927.1532842137547
+SAO GABRIEL DO OESTE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,1,19.374408318575906
+SAO GABRIEL DO OESTE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,6,453.14934051835166
+SAO GABRIEL DO OESTE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,2,510.6883673967383
+SAO GABRIEL DO OESTE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,13,1785.8372983798922
+SAO GABRIEL DO OESTE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,5,590.1617889403186
+SAO GABRIEL DO OESTE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,13,1726.344424953657
+SAO GABRIEL DO OESTE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,3,169.64715956576936
+SAO GABRIEL DO OESTE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,7,483.5953760891682
+SAO GABRIEL DO OESTE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2028.0,True,1,139.89099902621174
+SAO GABRIEL DO OESTE,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,4,594.998101443121
+SELVIRIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,1,628.6149803837753
+SELVIRIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,6,3574.816392259986
+SELVIRIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,1,0.008848515697871335
+SELVIRIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,5,1139.1166310583912
+SELVIRIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,4,1914.3939028351906
+SELVIRIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2025.0,True,1,1910.6502586069696
+SELVIRIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,1,6.769136244941037
+SELVIRIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,3,1309.7076701372146
+SELVIRIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,4,2058.0758583892552
+SELVIRIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,16,4574.113141185052
+SELVIRIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,1,409.4051440261299
+SELVIRIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,7,2284.7136079378597
+SELVIRIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,2,215.00347831203945
+SETE QUEDAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,2,247.5100863850781
+SETE QUEDAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,1,0.008628288403060288
+SETE QUEDAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,1,13.249563795541588
+SETE QUEDAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,3,536.7263706805763
+SETE QUEDAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,1,0.16672558026852785
+SIDROLANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,3,59.69050358804268
+SIDROLANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,6,679.6069420969825
+SIDROLANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,4,131.3814086386315
+SIDROLANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,22,2106.6550916718293
+SIDROLANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,3,150.51820700814716
+SIDROLANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,15,1106.9746124142082
+SIDROLANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,1,16.91319807015434
+SIDROLANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,2,2.4523234225961845
+SIDROLANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,5,380.78438133437317
+SIDROLANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,3,465.8405936354478
+SIDROLANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,1,2669.0840520914167
+SIDROLANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,8,377.63632017867695
+SIDROLANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,6,510.4119816503728
+SIDROLANDIA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,3,144.12192219201248
+SONORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,7,9140.733142126617
+SONORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,1,79.43996245480322
+SONORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,1,276.4920328606232
+SONORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,6,2639.7586140398857
+SONORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,2,159.11442418948744
+SONORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,9,4309.510031026589
+SONORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,3,2741.149039110626
+SONORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,3,348.6622873841187
+SONORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,5,3408.6558917024645
+SONORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,6,2115.488906070329
+SONORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,1,970.9488688170027
+SONORA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,2,124.61209097570486
+TACURU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,3,1.2267569158685772
+TACURU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,1,0.36107158186659216
+TACURU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,1,1053.8536215674606
+TACURU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,1,158.4928677155404
+TACURU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,1,1.968620552476868
+TACURU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,3,1209.8055766217858
+TACURU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,1,939.9898826702416
+TACURU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,1,1020.9281897487398
+TACURU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,1,334.04243461125475
+TAQUARUSSU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2019,2023.0,True,1,0.008724937329115346
+TAQUARUSSU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,1,23.337595056843757
+TAQUARUSSU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,1,0.3267997257429524
+TAQUARUSSU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,1,269.0853748058373
+TAQUARUSSU,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,1,201.13952516048653
+TERENOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,6,405.92931729112615
+TERENOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,14,6289.342843972539
+TERENOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,4,277.6869114853779
+TERENOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,15,1718.050641161694
+TERENOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,1,334.7922335366722
+TERENOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,20,1525.09596020572
+TERENOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,4,73.87311712530216
+TERENOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,8,417.91786513846864
+TERENOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,3,171.91085946288416
+TERENOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,18,2593.4545387010085
+TERENOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,4,9669.001804028107
+TERENOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,16,1124.098550410038
+TERENOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,4,351.40659440720395
+TERENOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,7,497.43535193684664
+TERENOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,1,0.20553413103632628
+TERENOS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,6,374.1681771640835
+TRES LAGOAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,False,2,127.99983672918555
+TRES LAGOAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2020,2024.0,True,2,665.5792385949409
+TRES LAGOAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2023.0,True,3,343.82246992583714
+TRES LAGOAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,False,2,71.68275165299326
+TRES LAGOAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2021,2025.0,True,11,692.8329352930499
+TRES LAGOAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,False,1,40.41755974497517
+TRES LAGOAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2022,2026.0,True,8,592.4936094221481
+TRES LAGOAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,False,1,1422.1546717356593
+TRES LAGOAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2023,2027.0,True,2,32.877467511308545
+TRES LAGOAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,False,3,163.34457473074394
+TRES LAGOAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,25,10004.38724719561
+TRES LAGOAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,False,12,6655.769034496955
+TRES LAGOAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,28,25988.80292791162
+TRES LAGOAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,False,9,2733.6045434929015
+TRES LAGOAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2027.0,True,29,11833.562924112935
+TRES LAGOAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,False,4,846.1352297932025
+TRES LAGOAS,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2026,2030.0,True,7,1863.4279030566386
+VICENTINA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2024,2028.0,True,1,0.7819985581232002
+VICENTINA,Uso Alternativo do Solo,Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul,2025,2029.0,True,1,76.21827978484352
