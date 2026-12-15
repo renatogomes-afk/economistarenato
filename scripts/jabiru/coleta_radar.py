@@ -407,17 +407,11 @@ def asv(m):
     fim = pd.to_datetime(sup["dt_valid_fim"], unit="ms", errors="coerce")
     vig = sup5880[(fim >= pd.Timestamp(HOJE)).values].copy()
     if not vig.empty:
-        vpt = vig.copy(); vpt["geometry"] = vig.representative_point()
-        vig["geocode"] = gpd.sjoin(vpt, malha, how="left", predicate="within")["geocode"].values
-        vig["geometry"] = vig.geometry.buffer(0)
-        vd = vig.dissolve("geocode").reset_index()[["geocode", "geometry"]]
+        vd = gpd.GeoDataFrame(geometry=[vig.geometry.buffer(0).union_all()], crs=5880)
         todo = gpd.GeoDataFrame(pd.concat(POLIS, ignore_index=True), crs=4326).to_crs(5880)
         todo = gpd.GeoDataFrame(geometry=[todo.geometry.buffer(0).union_all()], crs=5880)
         resto = gpd.overlay(vd, todo, how="difference", keep_geom_type=True)
-        for cod, a in zip(vd["geocode"], vd.area / 1e4):
-            if str(cod) in m: m[str(cod)]["asv_vigente_ha"] = a
-        for cod, a in zip(resto["geocode"], resto.area / 1e4):
-            if str(cod) in m: m[str(cod)]["asv_estoque_ha"] = a
+        # Decisão de 14/12/2026: no repositório (público) só o total do estado; o detalhe por município/área é produto exclusivo
         FONTES["asv"].update({"vigentes": len(vig), "vigente_ha": round(float(vd.area.sum() / 1e4)), "estoque_ha": round(float(resto.area.sum() / 1e4))})
         log("  autorizações vigentes:", len(vig), "| área (ha):", round(vd.area.sum() / 1e4), "| ainda não desmatada no PRODES (ha):", round(resto.area.sum() / 1e4))
     # Tabela agregada (sem CAR nem nomes) para análise sem nova coleta
