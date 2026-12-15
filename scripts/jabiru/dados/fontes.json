@@ -78,7 +78,7 @@
   "car": {
    "url": "https://geoserver.car.gov.br/geoserver/sicar/ows?service=WFS&version=2.0.0&request=GetFeature&typeName=sicar:sicar_imoveis_ms&outputFormat=csv&propertyName=cod_imovel,status_imovel,area,municipio,cod_municipio_ibge,tipo_imovel,m_fiscal&CQL_FILTER=cod_municipio_ibge='<código IBGE>'",
    "baixado_em": "2026-12-14",
-   "bytes": 12499254,
+   "bytes": 12499255,
    "camada": "sicar:sicar_imoveis_ms",
    "imoveis": 90773
   },
@@ -95,7 +95,8 @@
    "baixado_em": "2026-12-14",
    "registros_ms": 5451,
    "supressao_ms": 4358,
-   "area_ha": 1287513
+   "area_ha": 1287513,
+   "com_geometria": 4358
   },
   "ppm_bovinos": {
    "url": "https://apisidra.ibge.gov.br/values/t/3939/n6/in%20n3%2050/v/105/p/last%201/c79/2670",
