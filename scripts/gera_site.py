@@ -205,18 +205,34 @@ def chave_data(ed):
 
 # ------------------------------------------------------------------ páginas
 def pagina_inicio():
-    """Capa: só a marca e o lugar (14/12/2026, estratégia do site em reformulação). As outras páginas saem do ar
-    no deploy (pages.yml publica só a capa); os links voltam aqui quando a nova estratégia estiver pronta."""
-    rel = ""
-    corpo = f"""
-<main class="capa-enigma">
-  <a class="capa-marca" href="./" aria-label="Renato W. Gomes, economista">{MARCA_TAG}</a>
-  <p class="capa-rodape">Campo Grande · MS</p>
+    """Capa: só o logo, sem links (decisão de 16/12/2026). O domínio é de testes; as páginas vivem em /builder, /tech etc."""
+    html = """<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Renato W. Gomes</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 52 52%27%3E%3Crect x=%272%27 y=%2728%27 width=%2711%27 height=%2724%27 fill=%27%230b5a6e%27/%3E%3Crect x=%2715%27 y=%2718%27 width=%2711%27 height=%2734%27 fill=%27%230b5a6e%27/%3E%3Crect x=%2728%27 y=%276%27 width=%2711%27 height=%2746%27 fill=%27%230b5a6e%27/%3E%3Crect x=%2741%27 y=%2722%27 width=%2711%27 height=%2730%27 fill=%27%23d9572b%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1c21);--ink:light-dark(#10262c,#eaf3f5);--red:light-dark(#d9572b,#ff8a5c);--slate:light-dark(#0b5a6e,#6fc3d6)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);display:grid;place-items:center}
+.capa{display:flex;flex-direction:column;align-items:center;gap:22px;padding:24px}
+.capa svg{width:clamp(96px,18vw,150px);height:auto}
+.capa h1{margin:0;font:700 clamp(28px,4.4vw,44px)/1.05 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.01em}
+</style>
+</head>
+<body>
+<main class="capa">
+  <svg viewBox="0 0 52 52" aria-hidden="true"><rect x="2" y="28" width="11" height="24" fill="var(--slate)"/><rect x="15" y="18" width="11" height="34" fill="var(--slate)"/><rect x="28" y="6" width="11" height="46" fill="var(--slate)"/><rect x="41" y="22" width="11" height="30" fill="var(--red)"/></svg>
+  <h1>Renato W. Gomes</h1>
 </main>
 </body>
 </html>
 """
-    escreve("", cabeca("Renato W. Gomes, economista", "Renato W. Gomes, economista (CORECON-MS 1297). Campo Grande, MS.", "", rel) + corpo)
+    escreve("", html)
 
 
 def edicoes_de(cid):

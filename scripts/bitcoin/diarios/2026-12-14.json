@@ -1,0 +1,210 @@
+{
+ "data": "2026-12-14",
+ "parcial": false,
+ "gerado_em": "2026-12-15 02:45 UTC",
+ "domingo": "2026-12-13",
+ "btc_usd": {
+  "fech": 45702.56,
+  "alta": 48001.9,
+  "baixa": 45000.0,
+  "ontem": 47568.4,
+  "domingo": 47568.4,
+  "alta_semana": 48001.9,
+  "baixa_semana": 45000.0
+ },
+ "votos_domingo": 2,
+ "votos_agora": 2,
+ "estrategias": [
+  {
+   "nome": "Média de 40 semanas",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": true,
+   "acionada_usd": null,
+   "ordem": {
+    "tipo": "compra",
+    "nivel_usd": 70790.39
+   }
+  },
+  {
+   "nome": "Cruzamento 10 x 40 semanas",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "IFR semanal (30/70)",
+   "domingo": true,
+   "agora": true,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Rompimento 20 semanas",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": true,
+   "acionada_usd": null,
+   "ordem": {
+    "tipo": "compra",
+    "nivel_usd": 86507.11
+   }
+  },
+  {
+   "nome": "MACD semanal",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Topos e fundos (Dow)",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": true,
+   "acionada_usd": null,
+   "ordem": {
+    "tipo": "compra",
+    "nivel_usd": 86507.11
+   }
+  },
+  {
+   "nome": "Faixas de percentis 52 semanas",
+   "domingo": true,
+   "agora": true,
+   "mudou": false,
+   "book": true,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Consenso 7 x 0",
+   "domingo": true,
+   "agora": true,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Consenso 6 x 1",
+   "domingo": true,
+   "agora": true,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Consenso 5 x 2",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Consenso 4 x 3",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  }
+ ],
+ "abertura": {
+  "hora_utc": "2026-12-14 16:23 UTC",
+  "hora_cuiaba": "12h23",
+  "btc_usd": 47087.48,
+  "alta": 48001.9,
+  "baixa": 46564.96,
+  "votos": 2,
+  "acionadas": []
+ },
+ "mercado": {
+  "variaveis": [
+   {
+    "rotulo": "S&P 500",
+    "simbolo": "^GSPC",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 6984.580078125,
+    "anterior": 7066.169921875
+   },
+   {
+    "rotulo": "Nasdaq",
+    "simbolo": "^IXIC",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 23308.75,
+    "anterior": 23587.9609375
+   },
+   {
+    "rotulo": "Dólar (DXY)",
+    "simbolo": "DX-Y.NYB",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 105.94000244140625,
+    "anterior": 105.51000213623047
+   },
+   {
+    "rotulo": "Ouro",
+    "simbolo": "GC=F",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 3712.10009765625,
+    "anterior": 3743.699951171875
+   },
+   {
+    "rotulo": "Juro de 10 anos dos EUA",
+    "simbolo": "^TNX",
+    "unidade": "pb",
+    "aberto": true,
+    "valor": 4.859000205993652,
+    "anterior": 4.882999897003174
+   },
+   {
+    "rotulo": "VIX (medo na bolsa)",
+    "simbolo": "^VIX",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 24.610000610351562,
+    "anterior": 23.25
+   },
+   {
+    "rotulo": "Ether (ETH)",
+    "simbolo": "ETH-USD",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 1383.44,
+    "anterior": 1469.06
+   }
+  ],
+  "erros": [
+   "rss: HTTPError"
+  ],
+  "medo_ganancia": {
+   "valor": 6,
+   "classe": "medo extremo"
+  }
+ },
+ "consideracoes": [
+  "O bitcoin caiu 3,9% no dia, entre US$ 45.000 e US$ 48.002.",
+  "Até o boletim de abertura (12h23 em Cuiabá) o bitcoin caía 1,0%; dali ao fechamento, caiu mais 2,9%. A maior parte do movimento veio na sessão americana, depois da abertura de Nova York.",
+  "O bitcoin acompanhou as bolsas americanas: a Nasdaq caiu 1,2%.",
+  "O índice do dólar (DXY) subiu 0,4%. Dólar forte costuma pesar sobre o bitcoin.",
+  "O índice Fear & Greed do cripto marcava 6 de 100 (medo extremo)."
+ ]
+}

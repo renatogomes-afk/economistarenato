@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Renato W. Gomes | Development finance for Florida builders</title>
+<meta name="claude:search" content="A one-page consulting website for a fractional CFO serving small Florida real estate developers. It shows current condo market figures, an illustrative cash and loan scenario chart for a 60-unit condo project, the services offered and the consultant's background. Clean layout in deep teal and coral with bold sans-serif headlines.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 52 52%27%3E%3Crect x=%272%27 y=%2728%27 width=%2711%27 height=%2724%27 fill=%27%230b5a6e%27/%3E%3Crect x=%2715%27 y=%2718%27 width=%2711%27 height=%2734%27 fill=%27%230b5a6e%27/%3E%3Crect x=%2728%27 y=%276%27 width=%2711%27 height=%2746%27 fill=%27%230b5a6e%27/%3E%3Crect x=%2741%27 y=%2722%27 width=%2711%27 height=%2730%27 fill=%27%23d9572b%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Inter+Tight:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1c21);--ink:light-dark(#10262c,#eaf3f5);--mute:light-dark(#555c61,#a7b3ba);--red:light-dark(#d9572b,#ff8a5c);--slate:light-dark(#0b5a6e,#6fc3d6);--panel:light-dark(#e8f2f4,#132a30);--rule:light-dark(#d2e0e3,#24414a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--mute)}}
+a{color:var(--slate)}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:14px}
+h3{font-size:21px;margin-bottom:6px}
+p{max-width:68ch}
+.top{border-bottom:1px solid var(--rule);background:var(--bg)}
+.top .w{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;text-decoration:none;color:var(--ink)}
+.tab{flex:none}
+.brand small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+nav a{color:var(--ink);text-decoration:none;padding:10px 0}
+nav a:hover,nav a:focus-visible{color:var(--red)}
+@media(min-width:900px){.top{position:sticky;top:0;z-index:5}}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;padding-block:48px 56px;align-items:center}
+@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:19px;color:var(--mute);margin:18px 0 24px}
+.btn{display:inline-block;background:var(--red);color:#fff;font-weight:600;text-decoration:none;padding:13px 22px;min-height:44px}
+.btn:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.fig{background:var(--panel);padding:22px 22px 16px}
+.fig h3{font-size:19px}
+.fig .sub{font-size:14px;color:var(--mute);margin:0 0 16px}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;margin:10px 0}
+.row .l{font-size:14px;font-weight:600}
+.track{position:relative;height:44px}
+.bar{position:absolute;left:0;height:18px;display:flex;align-items:center;font-size:13px;color:#fff;padding-left:6px;white-space:nowrap}
+.bar.loan{top:0;background:var(--slate)}
+.bar.sell{top:22px;background:var(--ink);color:var(--bg)}
+.mat{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--red)}
+.axis{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;font-size:13px;color:var(--mute)}
+.axis div{position:relative;height:18px}
+.axis span{position:absolute;transform:translateX(-50%)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:12px}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.note{font-size:13px;color:var(--mute)}
+section{padding-block:56px;border-top:1px solid var(--rule)}
+.band{background:var(--panel)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin:24px 0 8px;border-top:2px solid var(--ink)}
+.kpi{padding:16px 16px 16px 0;border-bottom:1px solid var(--rule)}
+.kpi b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:40px;line-height:1.05}
+.kpi span{font-size:14px;color:var(--mute)}
+.kpi em{font-style:normal;color:var(--red);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;margin-top:24px}
+.svc{border-top:2px solid var(--red);padding-top:14px}
+.svc p{font-size:16px;margin:6px 0}
+.svc .who{font-size:14px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:16px 0}
+th,td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.bad{color:var(--red);font-weight:600}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+.about ul{padding-left:18px;margin:8px 0}.about li{margin:6px 0}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:26px 0 8px;counter-reset:ph}
+@media(max-width:760px){.phases{grid-template-columns:minmax(0,1fr)}}
+.ph{position:relative;padding:18px 22px 18px 0;border-top:6px solid var(--slate)}
+.ph:nth-child(2){border-top-color:color-mix(in srgb,var(--slate) 60%,var(--bg))}
+.ph:last-child{border-top-color:var(--red)}
+.ph .when{font-size:13px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.ph h3{margin:4px 0 8px}
+.ph ul{margin:0;padding-left:18px;font-size:15px}.ph li{margin:4px 0}
+.ph .you{font-size:14px;color:var(--mute);margin-top:10px}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:18px 0 8px}
+.ind{background:var(--bg);border:1px solid var(--rule);border-left:6px solid var(--g);padding:12px 14px}
+.ind b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:26px;line-height:1.1}
+.ind span{font-size:14px;color:var(--mute)}
+.ind small{display:block;font-size:13px;margin-top:4px;font-weight:600;color:var(--g)}
+.ok{--g:light-dark(#1d7a4a,#5fd39a)}.watch{--g:light-dark(#a86a00,#f0b440)}.act{--g:var(--red)}
+.ind summary{list-style:none;cursor:pointer}.ind summary::-webkit-details-marker{display:none}
+.ind summary:focus-visible{outline:3px solid var(--slate);outline-offset:3px}
+.ind .more{display:block;font-style:normal;font-size:13px;color:var(--slate);margin-top:8px;text-decoration:underline}
+.ind[open]{grid-column:1/-1}.ind[open] .more{display:none}
+.parts{border-top:1px solid var(--rule);margin-top:12px;padding-top:10px}
+.parts .cap{font-size:14px;font-weight:600;margin:0 0 6px}
+.parts ol{list-style:none;margin:0;padding:0;counter-reset:pt}
+.parts li{display:grid;grid-template-columns:minmax(0,1.4fr) 8.5em minmax(0,1fr);gap:4px 14px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule);font-size:15px;counter-increment:pt}
+.parts .pl::before{content:counter(pt)". ";color:var(--mute)}
+.parts .pv{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.parts .pb{position:relative;height:12px;background:var(--panel)}
+.parts .pb i{position:absolute;left:0;top:0;height:12px;background:var(--g)}
+.parts .pb i.c{top:4px;height:4px;background:var(--ink)}
+.parts .foot{font-size:14px;color:var(--mute);margin:10px 0 0;max-width:none}
+@media(max-width:600px){.parts li{grid-template-columns:minmax(0,1fr) auto}.parts .pb{grid-column:1/-1}}
+.tl{display:block;width:100%;min-width:760px;height:auto;margin:14px 0 6px;font-family:Inter,system-ui,sans-serif}
+.tl-ph{fill:#fff;font-size:14px;font-weight:600}.tl-lab{fill:var(--ink);font-size:13px}.tl-lab.b{font-weight:600}
+.tl-small{fill:var(--mute);font-size:12px;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}@media(prefers-color-scheme:dark){.tl-small{stroke:#0c1c21}}:root[data-theme=light] .tl-small{stroke:#fff}.tl-num{fill:#fff;font-size:12px;font-weight:700}
+.tl-cash{font-size:12px;line-height:1.3;color:var(--mute);padding-top:2px}
+.ind .num{float:right;width:24px;height:24px;border-radius:50%;background:var(--g);color:#fff;font-style:normal;font-weight:700;font-size:13px;display:grid;place-items:center;margin-left:8px}
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;margin:16px 0 0;border-top:2px solid var(--ink)}
+.cal div{padding:12px 14px 12px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.cal b{display:block;font-size:13px;color:var(--red)}
+.dgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:24px}
+@media(max-width:980px){.dgs{grid-template-columns:minmax(0,1fr)}}
+.dg h3{border-top:3px solid var(--ink);padding-top:10px;font-size:17px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.dq{list-style:none;margin:0;padding:0}
+.dq li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.qn{width:28px;height:28px;border-radius:50%;background:var(--slate);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.dq h4{font-family:"Inter Tight",Inter,sans-serif;font-size:19px;line-height:1.2;margin:2px 0 6px}
+.dq .why{font-size:14px;color:var(--mute);margin:0 0 6px}
+.dq .get{font-size:15px;margin:0}
+.dd summary{list-style:none;cursor:pointer}.dd summary::-webkit-details-marker{display:none}
+.dd summary:focus-visible{outline:3px solid var(--slate);outline-offset:3px}
+.dd .more{display:inline-block;font-style:normal;font-size:13px;color:var(--slate);margin-top:6px;text-decoration:underline}
+.dd[open] .more{display:none}
+.sol{background:var(--panel);padding:12px 14px;margin-top:10px}
+.sol .cap{font-size:13px;font-weight:600;margin:0 0 6px}
+.sb{list-style:none;margin:0;padding:0}
+.sb li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:6px 0;border-bottom:1px solid var(--rule);font-size:13px}
+.sb .pv{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.sb .pb{grid-column:1/-1;height:8px;background:var(--bg)}
+.sb .pb i{display:block;height:8px}
+.sol .b{background:var(--slate)}.sol .g{background:light-dark(#1d7a4a,#5fd39a)}.sol .y{background:light-dark(#a86a00,#f0b440)}.sol .r{background:var(--red)}
+.sol .foot{font-size:13px;color:var(--mute);margin:8px 0 0}
+.srow{margin:8px 0}.srow .pl{display:block;font-size:13px;font-weight:600;margin-bottom:3px}
+.strk{display:flex;height:22px;width:100%}.sleg{display:block;font-size:12px;color:var(--mute);margin-top:3px}
+.sg{display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;overflow:hidden;white-space:nowrap;border-right:2px solid var(--panel);padding:0 3px}
+footer{border-top:2px solid var(--ink);padding:28px 0 60px;font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.bar{transition:width .4s}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="w">
+    <a class="brand" href="#top"><svg class="tab" viewBox="0 0 52 52" width="34" height="34" aria-hidden="true"><rect x="2" y="28" width="11" height="24" fill="var(--slate)"/><rect x="15" y="18" width="11" height="34" fill="var(--slate)"/><rect x="28" y="6" width="11" height="46" fill="var(--slate)"/><rect x="41" y="22" width="11" height="30" fill="var(--red)"/></svg><span>Renato W. Gomes<small>Development finance for Florida builders</small></span></a>
+    <nav>
+      <a href="#market">Market</a><a href="#case">Case study</a><a href="#problems">Problems</a><a href="#decisions">Decisions</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#cpas">For CPAs</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="w">
+    <div>
+      <h1>Know how long your cash lasts before your lender asks.</h1>
+      <p class="lead">I build and run the numbers for small Florida developers with one to five projects: cash flow by project, sales-pace scenarios, lender and investor packages. Fractional CFO work, at a fraction of a full-time hire.</p>
+      <a class="btn" href="#contact">Send me one project's pro forma</a>
+      <p class="note" style="margin-top:12px">I return a cash diagnostic with three scenarios within one week.</p>
+    </div>
+    <figure class="fig" style="margin:0" aria-label="Illustrative chart: months until the construction loan is repaid and until the last unit closes, for three sales-pace scenarios, compared with a loan maturity at month 24.">
+      <h3>At 1.5 sales a month, the loan outlives its maturity</h3>
+      <p class="sub">Illustrative 60-unit condo, 18-month build, loan maturing at month 24</p>
+      <div id="chart"></div>
+      <div class="axis"><span></span><div id="ticks"></div></div>
+      <div class="key"><span><i style="background:var(--slate)"></i>Loan fully repaid</span><span><i style="background:var(--ink)"></i>Last unit closes</span><span><i style="background:var(--red)"></i>Loan maturity</span></div>
+      <p class="note">Sample numbers for illustration, not a real project. Assumptions in the case study below.</p>
+    </figure>
+  </div>
+</div>
+
+<main>
+<section id="market" class="band">
+  <div class="w">
+    <h2>The Florida condo cycle has turned</h2>
+    <p>Inventory is building, sales are slowing, and the assumptions in pro formas written two years ago no longer hold. Insurance and property tax are moving too.</p>
+    <div class="kpis">
+      <div class="kpi"><b>8.0</b><span>Months of condo supply statewide, October 2026 <em>(up from 7.7)</em></span></div>
+      <div class="kpi"><b>61,983</b><span>Condos and townhouses listed for sale, October 2026</span></div>
+      <div class="kpi"><b>−11.9%</b><span>Pending condo sales vs. October 2025</span></div>
+      <div class="kpi"><b>$250K</b><span>Non-school homestead exemption from 2028 under Amendment 3 ($150K in 2027)</span></div>
+    </div>
+    <p class="note">Sources: <a href="https://www.floridarealtors.org/news-media/news-articles/2026/11/florida-condo-sales-dip-october-stay-ahead-2025">Florida Realtors, November 2026</a>; <a href="https://cbs12.com/news/local/florida-amendment-3-what-a-yes-or-no-vote-means-for-homeowners-and-local-services">CBS12 on Amendment 3</a>.</p>
+  </div>
+</section>
+
+<section id="case">
+  <div class="w">
+    <h2>Case study: one project, three sales paces</h2>
+    <p>A hypothetical 60-unit condo in the Tampa Bay area. Average price $450,000, total cost $21.6 million, construction loan for 65% of cost at 9%, 18-month build, loan maturing at month 24. 24 units (40%) are presold and close at completion; each closing repays $405,000 of the loan. Selling costs are 6% of price. After completion, each unsold unit costs $1,200 a month (association dues, tax, insurance) plus $40,000 a month of overhead and marketing. The stress case also cuts prices on unsold units by 7%.</p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Scenario</th><th>Units sold per month after completion</th><th>Loan repaid (month)</th><th>Last unit closes (month)</th><th>Carrying cost after completion</th><th>Developer profit</th><th>Return on equity</th></tr></thead>
+        <tbody id="tbl"></tbody>
+      </table>
+    </div>
+    <p>What it shows: presales protect the loan but not the equity. In the stress case the lender is still owed money after maturity, which means an extension fee or a refinancing conversation, and the developer's profit falls by about two-thirds, from $3.3 million to $1.1 million. A monthly model shows that gap months ahead, while there is still time to adjust pricing, release equity or talk to the bank.</p>
+    <p class="note">Illustrative model with simplified assumptions: interest during construction is inside total cost; after completion, interest accrues monthly on the outstanding balance, plus the holding costs above. A real engagement uses the project's own budget, draw schedule, loan terms and sales data.</p>
+  </div>
+</section>
+
+<section id="problems">
+  <div class="w">
+    <h2>What is squeezing small developers now</h2>
+    <div class="cols">
+      <div class="svc"><h3>Costs moved after the budget closed</h3><p>Construction input prices rose 8.9% in the year to August 2026, with steel up 23% and aluminum up 27%. 55% of contractors delayed, cancelled or scaled back a project in six months.</p><p class="who"><a href="https://www.agc.org/news/2026/09/10/construction-input-costs-climb-89-between-august-2025-and-august-2026-association-survey-finds-war">AGC, September 2026</a></p></div>
+      <div class="svc"><h3>Draws stall on paperwork</h3><p>Slow and disputed payments cost U.S. construction an estimated $437 billion a year. One missing lien waiver can hold up the contractor's pay application, your draw and the lender's funding.</p><p class="who"><a href="https://www.mannpublications.com/mannreport/2026/12/01/slow-payments-cost-u-s-construction-an-estimated-437-billion-a-year-rabbet-report-finds/">Rabbet report, December 2026</a></p></div>
+      <div class="svc"><h3>Lenders are pickier, and insurance is part of the price</h3><p>Lenders are stress-testing construction loans. Their insurance requirements can cost more than the rate difference: one Miami developer chose a lender with flexible insurance terms and saved $600 to $700 per unit.</p><p class="who"><a href="https://commercialobserver.com/2026/09/rates-construction-costs-development-financing/">Commercial Observer, September 2026</a>; <a href="https://www.bisnow.com/news/south-florida/capital-markets/developers-skip-out-on-lenders-not-willing-to-budge-on-insurance-policies-132289">Bisnow, December 2025</a></p></div>
+      <div class="svc"><h3>Labor shortages turn into carrying costs</h3><p>42% of contractors blame worker shortages for project delays, and 42% in the South report effects of immigration enforcement. Every month of delay adds interest and holding costs.</p><p class="who"><a href="https://www.agc.org/news/2026/09/03/construction-workforce-shortages-remain-acute-despite-soft-market-conditions-data-centers-strain">AGC, September 2026</a></p></div>
+    </div>
+    <p class="note" style="margin-top:18px">In a survey of 505 owners and developers, only 24% said they had the right skills for financial controls and reporting (<a href="https://www.bisnow.com/news/national/construction-development/most-construction-projects-over-budget-idc-survey-finds-109849">IDC for Procore, 2021</a>).</p>
+  </div>
+</section>
+
+<section id="decisions">
+  <div class="w">
+    <h2>Ten decisions I help you make</h2>
+    <p>The dashboard is the tool. What you pay for is a better answer to the questions that decide whether a project makes money in today's Florida market. Click any question to see what the answer looks like, using the 60-unit condo from the case study.</p>
+    <div class="dgs"><div class="dg"><h3>Before you build</h3><ol class="dq"><li><span class="qn">1</span><details class="dd"><summary><h4>Do the numbers still work at today's costs?</h4><p class="why">Input prices rose 8.9% in a year, steel 23%. <a href="https://www.agc.org/news/2026/09/10/construction-input-costs-climb-89-between-august-2025-and-august-2026-association-survey-finds-war">AGC</a></p><p class="get"><b>You get:</b> Your pro forma re-run at current costs and rates, with the price or scope that makes it work.</p><em class="more">See an example</em></summary><div class="sol"><p class="cap">Profit on the 60-unit case, before and after today's costs</p><ol class="sb"><li><span class="pl">Profit in the original pro forma</span><span class="pv">$3.34M</span><span class="pb"><i class="b" style="width:100%"></i></span></li><li><span class="pl">Hard costs up 8.9%</span><span class="pv">−$1.34M</span><span class="pb"><i class="r" style="width:40%"></i></span></li><li><span class="pl">Prices up 3% on unsold units</span><span class="pv">+$0.49M</span><span class="pb"><i class="g" style="width:15%"></i></span></li><li><span class="pl">Value engineering on finishes</span><span class="pv">+$0.45M</span><span class="pb"><i class="g" style="width:13%"></i></span></li><li><span class="pl">Profit with today's costs, after fixes</span><span class="pv">$2.94M</span><span class="pb"><i class="b" style="width:88%"></i></span></li></ol><p class="foot">Without the fixes, profit falls to $2.0M. The decision: which mix of price and scope restores the margin, and whether the lender's ratios still pass.</p></div></details></li><li><span class="qn">2</span><details class="dd"><summary><h4>Which lender's offer is really the cheapest?</h4><p class="why">Insurance terms can cost more than the rate gap: $600 to $700 per unit in one Miami deal. <a href="https://www.bisnow.com/news/south-florida/capital-markets/developers-skip-out-on-lenders-not-willing-to-budge-on-insurance-policies-132289">Bisnow</a></p><p class="get"><b>You get:</b> Term sheets compared on all-in cost: rate, fees, insurance, guarantees and extension terms.</p><em class="more">See an example</em></summary><div class="sol"><p class="cap">Three term sheets on the same $14M loan, all-in cost over 24 months</p><ol class="sb"><li><span class="pl">Lender A: 9.0%, 1% fee, standard insurance</span><span class="pv">$1.44M</span><span class="pb"><i class="g" style="width:89%"></i></span></li><li><span class="pl">Lender B: 8.5%, 1.5% fee, stricter insurance (+$650/unit/yr)</span><span class="pv">$1.47M</span><span class="pb"><i class="y" style="width:91%"></i></span></li><li><span class="pl">Lender C: 10.5%, 1% fee, 50% guarantee</span><span class="pv">$1.62M</span><span class="pb"><i class="r" style="width:100%"></i></span></li></ol><p class="foot">The lowest rate is not the cheapest loan. Interest on the average balance, fees and the extra insurance the lender requires, side by side.</p></div></details></li><li><span class="qn">3</span><details class="dd"><summary><h4>How much personal guarantee should I give?</h4><p class="why">Lenders are stress-testing construction loans. <a href="https://commercialobserver.com/2026/09/rates-construction-costs-development-financing/">Commercial Observer</a></p><p class="get"><b>You get:</b> Options priced side by side: partial or burn-off guarantee, more equity, a different lender.</p><em class="more">See an example</em></summary><div class="sol"><p class="cap">Personal guarantee exposure vs what it costs to reduce it</p><ol class="sb"><li><span class="pl">Full repayment guarantee</span><span class="pv">$14.0M at risk</span><span class="pb"><i class="r" style="width:100%"></i></span></li><li><span class="pl">Partial guarantee, 50%</span><span class="pv">$7.0M · +0.50 pt rate</span><span class="pb"><i class="y" style="width:50%"></i></span></li><li><span class="pl">Burns off at completion</span><span class="pv">$14M → $0 · +0.25 pt</span><span class="pb"><i class="y" style="width:36%"></i></span></li><li><span class="pl">More equity, loan at 55% of cost</span><span class="pv">$11.9M · +$2.2M equity</span><span class="pb"><i class="y" style="width:85%"></i></span></li><li><span class="pl">Completion guarantee only, bond from contractor</span><span class="pv">Completion risk · +$0.35M</span><span class="pb"><i class="g" style="width:14%"></i></span></li></ol><p class="foot">Each option priced in dollars, so the owner trades guarantee for cost knowingly. Figures illustrative.</p></div></details></li></ol></div><div class="dg"><h3>While you build</h3><ol class="dq"><li><span class="qn">4</span><details class="dd"><summary><h4>Why is my draw taking so long?</h4><p class="why">Slow and disputed payments cost U.S. construction $437 billion a year. <a href="https://www.mannpublications.com/mannreport/2026/12/01/slow-payments-cost-u-s-construction-an-estimated-437-billion-a-year-rabbet-report-finds/">Rabbet</a></p><p class="get"><b>You get:</b> A draw package that matches the inspector, the title update and the lien waivers on the first try.</p><em class="more">See an example</em></summary><div class="sol"><p class="cap">Days from draw request to funding</p><div class="srow"><span class="pl">Before: 30 days</span><div class="strk"><span class="sg y" style="width:23.3%">7d</span><span class="sg r" style="width:26.7%">8d</span><span class="sg r" style="width:20.0%">6d</span><span class="sg y" style="width:30.0%">9d</span></div><span class="sleg">Inspector visit (7d) → Missing lien waivers (8d) → Resubmit (6d) → Title update and funding (9d)</span></div><div class="srow"><span class="pl">After: 12 days</span><div class="strk"><span class="sg g" style="width:13.3%">4d</span><span class="sg g" style="width:10.0%">3d</span><span class="sg g" style="width:16.7%">5d</span></div><span class="sleg">Inspector (4d) → Title update (3d) → Funding (5d)</span></div><p class="foot">30 days down to 12: waivers collected before submission, billing matched to the inspector's report, title update ordered on day one. Illustrative.</p></div></details></li><li><span class="qn">5</span><details class="dd"><summary><h4>Is my contractor billing ahead of the work?</h4><p class="why">Only 24% of owners and developers say they have the skills for financial controls. <a href="https://www.bisnow.com/news/national/construction-development/most-construction-projects-over-budget-idc-survey-finds-109849">IDC for Procore</a></p><p class="get"><b>You get:</b> Billing checked line by line against progress before you approve it.</p><em class="more">See an example</em></summary><div class="sol"><p class="cap">This month's pay application vs inspector's progress, by package</p><ol class="sb"><li><span class="pl">Structure: billed 92%, built 85%</span><span class="pv">Hold $0.36M</span><span class="pb"><i class="r" style="width:100%"></i></span></li><li><span class="pl">MEP: billed 48%, built 38%</span><span class="pv">Hold $0.35M</span><span class="pb"><i class="r" style="width:97%"></i></span></li><li><span class="pl">Envelope: billed 40%, built 30%</span><span class="pv">Hold $0.26M</span><span class="pb"><i class="y" style="width:72%"></i></span></li><li><span class="pl">Sitework: billed 100%, built 100%</span><span class="pv">OK</span><span class="pb"><i class="g" style="width:6%"></i></span></li><li><span class="pl">Interiors: billed 12%, built 10%</span><span class="pv">Hold $0.07M</span><span class="pb"><i class="g" style="width:19%"></i></span></li></ol><p class="foot">About $1.0M billed ahead of the work. Approve what is built, hold the rest until progress catches up.</p></div></details></li><li><span class="qn">6</span><details class="dd"><summary><h4>Will my contingency last until completion?</h4><p class="why">Ground-up projects usually carry about 5%; 25% of projects on one platform overrun. <a href="https://rabbet.com/blog/real-estate-development-how-much-contingency-do-i-need">Rabbet</a></p><p class="get"><b>You get:</b> Contingency tracked by use, with a forecast to completion and an early warning.</p><em class="more">See an example</em></summary><div class="sol"><p class="cap">Contingency used by month, against the $820k available</p><ol class="sb"><li><span class="pl">Month 3</span><span class="pv">$80k</span><span class="pb"><i class="g" style="width:9%"></i></span></li><li><span class="pl">Month 6</span><span class="pv">$210k</span><span class="pb"><i class="g" style="width:24%"></i></span></li><li><span class="pl">Month 9</span><span class="pv">$380k</span><span class="pb"><i class="y" style="width:44%"></i></span></li><li><span class="pl">Month 12 (today)</span><span class="pv">$510k</span><span class="pb"><i class="y" style="width:59%"></i></span></li><li><span class="pl">Month 18 at the current pace</span><span class="pv">$870k: short by $50k</span><span class="pb"><i class="r" style="width:100%"></i></span></li></ol><p class="foot">At the current burn the contingency runs out around month 17. The early warning is the point: six months to re-scope, not six days.</p></div></details></li><li><span class="qn">7</span><details class="dd"><summary><h4>What does each month of delay cost me?</h4><p class="why">42% of contractors blame labor shortages for delays. <a href="https://www.agc.org/news/2026/09/03/construction-workforce-shortages-remain-acute-despite-soft-market-conditions-data-centers-strain">AGC</a></p><p class="get"><b>You get:</b> The cost of a month: interest, holding costs, insurance, and the effect on your maturity date.</p><em class="more">See an example</em></summary><div class="sol"><p class="cap">What one more month of construction costs</p><ol class="sb"><li><span class="pl">Interest on the drawn loan</span><span class="pv">$65k</span><span class="pb"><i class="r" style="width:100%"></i></span></li><li><span class="pl">Overhead: team, office, accounting</span><span class="pv">$40k</span><span class="pb"><i class="y" style="width:62%"></i></span></li><li><span class="pl">Builder's risk insurance</span><span class="pv">$25k</span><span class="pb"><i class="y" style="width:38%"></i></span></li><li><span class="pl">Property tax accrual</span><span class="pv">$10k</span><span class="pb"><i class="y" style="width:15%"></i></span></li><li><span class="pl">Price escalation on unbought materials</span><span class="pv">$30k</span><span class="pb"><i class="y" style="width:46%"></i></span></li></ol><p class="foot">About $170k a month, and each month of delay moves loan payoff one month closer to the maturity date.</p></div></details></li><li><span class="qn">8</span><details class="dd"><summary><h4>How much of my buyers' deposits can I use?</h4><p class="why">Above 10% of the price can fund construction only if the contract allows, and never interest or marketing. <a href="https://www.flsenate.gov/Laws/Statutes/2025/718.202">Florida Statutes 718.202</a></p><p class="get"><b>You get:</b> Deposits reconciled to contracts, with what can legally be used and when.</p><em class="more">See an example</em></summary><div class="sol"><p class="cap">$2.2M of buyer deposits: what each part can pay for</p><ol class="sb"><li><span class="pl">First 10% of price: escrow until closing</span><span class="pv">$1.08M · locked</span><span class="pb"><i class="r" style="width:100%"></i></span></li><li><span class="pl">Above 10%: construction costs, if the contract allows</span><span class="pv">$1.08M · usable</span><span class="pb"><i class="g" style="width:100%"></i></span></li><li><span class="pl">Interest, loan costs, marketing, salaries</span><span class="pv">Never</span><span class="pb"><i class="r" style="width:37%"></i></span></li><li><span class="pl">Refunds on 2 cancellations</span><span class="pv">−$0.09M</span><span class="pb"><i class="y" style="width:8%"></i></span></li><li><span class="pl">Escrow interest</span><span class="pv">+$0.03M</span><span class="pb"><i class="g" style="width:3%"></i></span></li></ol><p class="foot">Under Florida Statutes 718.202, using deposits wrongly makes contracts voidable by buyers. Reconciled monthly to the escrow statement.</p></div></details></li></ol></div><div class="dg"><h3>When you sell or refinance</h3><ol class="dq"><li><span class="qn">9</span><details class="dd"><summary><h4>Cut prices, hold, sell in bulk or rent?</h4><p class="why">Florida condo supply is at 8 months; pending sales fell 11.9% in October. <a href="https://www.floridarealtors.org/news-media/news-articles/2026/11/florida-condo-sales-dip-october-stay-ahead-2025">Florida Realtors</a></p><p class="get"><b>You get:</b> Each exit modeled on cash, loan payoff and investor return, so the choice is a number, not a guess.</p><em class="more">See an example</em></summary><div class="sol"><p class="cap">Four exits for the 36 unsold units: profit, and the month the loan is repaid</p><ol class="sb"><li><span class="pl">Hold price, slow sales · repaid month 22</span><span class="pv">$2.9M</span><span class="pb"><i class="y" style="width:100%"></i></span></li><li><span class="pl">Cut price 5% to speed sales · repaid month 20</span><span class="pv">$2.6M</span><span class="pb"><i class="g" style="width:90%"></i></span></li><li><span class="pl">Bulk sale of 12 units at 20% off · repaid month 19</span><span class="pv">$2.2M</span><span class="pb"><i class="g" style="width:76%"></i></span></li><li><span class="pl">Rent unsold units, refinance · repaid month 24</span><span class="pv">$2.7M + rents</span><span class="pb"><i class="y" style="width:93%"></i></span></li></ol><p class="foot">Highest profit is not always the best answer: the faster exits leave more room before the month-24 maturity. Illustrative.</p></div></details></li><li><span class="qn">10</span><details class="dd"><summary><h4>Extend or refinance before the loan matures?</h4><p class="why">13 South Florida development sites were in foreclosure or bankruptcy in late 2025, mostly financed by private lenders. <a href="https://therealdeal.com/miami/2025/12/01/a-slew-of-south-florida-dev-sites-are-in-distress/">The Real Deal</a></p><p class="get"><b>You get:</b> A refinancing package and an extension case ready months before maturity, not weeks.</p><em class="more">See an example</em></summary><div class="sol"><p class="cap">Loan matures in month 24: cost of each way out, if sales run 6 months late</p><ol class="sb"><li><span class="pl">Extension option: 0.5% fee, rate +1 pt for 6 months</span><span class="pv">$0.13M</span><span class="pb"><i class="g" style="width:14%"></i></span></li><li><span class="pl">New bridge loan: 2% fee, 11% rate</span><span class="pv">$0.41M</span><span class="pb"><i class="y" style="width:46%"></i></span></li><li><span class="pl">Default interest if nothing is agreed (above 20%)</span><span class="pv">$0.90M+</span><span class="pb"><i class="r" style="width:100%"></i></span></li></ol><p class="foot">The extension is cheap only if you qualify for it: most require the loan to be in balance and no default. That is why the case is built months before maturity.</p></div></details></li></ol></div></div>
+  </div>
+</section>
+
+<section id="services" class="band">
+  <div class="w">
+    <h2>Services</h2>
+    <p>I work with your CPA and your lender. Your CPA keeps the books and files the taxes; I look forward: cash, scenarios, lenders and decisions.</p>
+    <div class="cols">
+      <div class="svc">
+        <h3>1. Cash diagnostic</h3>
+        <p>One project, two weeks, fixed fee. Your pro forma rebuilt as a monthly cash model: cost to complete, buyer deposits and what they can legally fund, three sales-pace scenarios, and the cost of each month of delay, tested against your loan terms.</p>
+        <p class="who"><b>Result:</b> you know how many months you have and the ten moves that buy more. Where to start, before a lender meeting or a slow sales quarter.</p>
+      </div>
+      <div class="svc">
+        <h3>2. Fractional CFO</h3>
+        <p>Monthly. Budget-to-actual and cost to complete by project, the draw package checked before it goes to the lender, covenant tracking, and the investor update, ready to send.</p>
+        <p class="who"><b>Result:</b> draws approved without back-and-forth, no surprises for your lender, three decisions on your desk each month. For one to five active projects and no full-time finance lead.</p>
+      </div>
+      <div class="svc">
+        <h3>3. Financing and refinancing</h3>
+        <p>Lender package, side-by-side comparison of term sheets including the insurance each lender requires, and extension or refinancing models when the schedule slips.</p>
+        <p class="who"><b>Result:</b> the cheapest money on terms you can live with, and extensions negotiated before the lender has leverage. Per transaction.</p>
+      </div>
+      <div class="svc">
+        <h3>4. Foreign investor returns</h3>
+        <p>Net return to Brazilian and Latin American investors under each ownership structure, with Florida transfer taxes and U.S. and home-country taxes in the model. U.S. tax assumptions reviewed by a partner CPA.</p>
+        <p class="who"><b>Result:</b> investors see what they actually take home, before they commit. In English, Portuguese and Spanish.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="w">
+    <h2>How it works</h2>
+    <p>You send documents you already have. You get a clear view of your cash every week and a short list of decisions every month. Your time: about two hours a month plus one meeting.</p>
+    <div class="phases">
+      <div class="ph">
+        <div class="when">Weeks 1–2 · fixed fee</div>
+        <h3>Cash diagnostic</h3>
+        <ul><li>Your project rebuilt as a monthly cash model</li><li>Base, slow-sales and stress scenarios</li><li>How many months of cash you have, and when the lender becomes a problem</li><li>Ten actions, ranked, each with an owner</li></ul>
+        <p class="you">You send: budget, schedule, loan agreement, last three draws, bank statements, sales contracts.</p>
+      </div>
+      <div class="ph">
+        <div class="when">Month 1</div>
+        <h3>Setup</h3>
+        <ul><li>Weekly cash report and dashboard built around your project</li><li>First draw package and lender report</li><li>Monthly calendar agreed with you, your CPA and your lender</li></ul>
+        <p class="you">You give: read-only access to bank and construction software. Never passwords by email.</p>
+      </div>
+      <div class="ph">
+        <div class="when">Every month</div>
+        <h3>Fractional CFO</h3>
+        <ul><li>13-week cash forecast, updated every Monday</li><li>Budget-to-actual and cost to complete</li><li>Lender package checked before it goes out</li><li>Quarterly investor update, in English or Portuguese</li></ul>
+        <p class="you">You get: one page every week, one report and one 45-minute meeting every month.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:40px">Where each indicator sits in the project</h3>
+    <p class="note">The same 60-unit condo, from land to sell-out. Cash goes out first (equity, then loan draws) and comes back only at closings. Each numbered indicator below watches one stretch of that path.</p>
+    <div class="scroll"><svg class="tl" viewBox="0 0 1100 515" role="img" aria-label="Development timeline from land purchase to sell-out, with the loan balance and the period each of the eight indicators watches"><line x1="388.3" x2="388.3" y1="120" y2="489" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3"/><line x1="665.0" x2="665.0" y1="120" y2="489" stroke="var(--red)" stroke-width="2" stroke-dasharray=""/><line x1="803.3" x2="803.3" y1="120" y2="489" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3"/><line x1="941.7" x2="941.7" y1="120" y2="489" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3"/><rect x="250.0" y="10" width="136.3" height="30" fill="color-mix(in srgb,var(--slate) 35%,var(--bg))"/><text x="258.0" y="30" class="tl-ph">Land and permits</text><foreignObject x="250.0" y="44" width="132.3" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="tl-cash">Equity pays land, design, permits</div></foreignObject><rect x="388.3" y="10" width="413.0" height="30" fill="var(--slate)"/><text x="396.3" y="30" class="tl-ph">Construction</text><foreignObject x="388.3" y="44" width="409.0" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="tl-cash">Loan draws pay the builder; interest paid from the reserve</div></foreignObject><rect x="803.3" y="10" width="90.2" height="30" fill="color-mix(in srgb,var(--red) 70%,var(--bg))"/><text x="811.3" y="30" class="tl-ph">Closings</text><foreignObject x="803.3" y="44" width="86.2" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="tl-cash">Closings repay the loan</div></foreignObject><rect x="895.6" y="10" width="182.4" height="30" fill="var(--red)"/><text x="903.6" y="30" class="tl-ph">Sell-out</text><foreignObject x="895.6" y="44" width="178.4" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="tl-cash">Sales proceeds go to investors</div></foreignObject><text x="238" y="30" text-anchor="end" class="tl-lab b">Development stage</text><text x="238" y="62" text-anchor="end" class="tl-lab">Cash flow</text><rect x="319.2" y="88" width="484.2" height="8" fill="color-mix(in srgb,var(--ink) 25%,var(--bg))"/><text x="319.2" y="110" class="tl-small">Presales: buyers sign and put deposits in escrow</text><polygon points="388.3,215 388.3,215.0 411.4,213.1 434.4,211.1 457.5,208.6 480.6,205.4 503.6,202.1 526.7,198.9 549.7,195.7 572.8,191.9 595.8,188.0 618.9,184.1 641.9,180.3 665.0,175.8 688.1,170.0 711.1,162.9 734.2,154.6 757.2,145.6 780.3,135.3 803.3,125.0 826.4,144.3 849.4,163.6 872.5,186.1 895.6,215.0 895.6,215" fill="color-mix(in srgb,var(--slate) 18%,var(--bg))" stroke="var(--slate)" stroke-width="2"/><text x="238" y="175" text-anchor="end" class="tl-lab">Loan balance</text><text x="809.3" y="129" class="tl-small">$14.0M at completion</text><text x="659.0" y="169.8" text-anchor="end" class="tl-small">$6.1M today</text><line x1="250.0" x2="250.0" y1="215" y2="220" stroke="var(--mute)"/><text x="250.0" y="235" text-anchor="middle" class="tl-small">Month -6</text><line x1="388.3" x2="388.3" y1="215" y2="220" stroke="var(--mute)"/><text x="388.3" y="235" text-anchor="middle" class="tl-small">Month 0</text><line x1="526.7" x2="526.7" y1="215" y2="220" stroke="var(--mute)"/><text x="526.7" y="235" text-anchor="middle" class="tl-small">6</text><line x1="665.0" x2="665.0" y1="215" y2="220" stroke="var(--mute)"/><text x="665.0" y="235" text-anchor="middle" class="tl-small">12</text><line x1="803.3" x2="803.3" y1="215" y2="220" stroke="var(--mute)"/><text x="803.3" y="235" text-anchor="middle" class="tl-small">18</text><line x1="941.7" x2="941.7" y1="215" y2="220" stroke="var(--mute)"/><text x="941.7" y="235" text-anchor="middle" class="tl-small">24</text><line x1="1080.0" x2="1080.0" y1="215" y2="220" stroke="var(--mute)"/><text x="1080.0" y="235" text-anchor="middle" class="tl-small">30</text><line x1="250" x2="1080" y1="215" y2="215" stroke="var(--mute)"/><g class="act"><circle cx="14" cy="259" r="10" fill="var(--g)"/><text x="14" y="263" text-anchor="middle" class="tl-num">1</text><text x="32" y="264" class="tl-lab b">Cash runway</text><rect x="665.0" y="253" width="161.4" height="12" fill="var(--g)" opacity="0.35"/><rect x="665.0" y="253" width="69.2" height="12" fill="var(--g)" opacity="1"/><text x="834.4" y="264" class="tl-small">7 months base, 3 stressed</text></g><g class="act"><circle cx="14" cy="289" r="10" fill="var(--g)"/><text x="14" y="293" text-anchor="middle" class="tl-num">2</text><text x="32" y="294" class="tl-lab b">Cost to complete vs loan</text><rect x="665.0" y="283" width="138.3" height="12" fill="var(--g)" opacity="1"/><text x="811.3" y="294" class="tl-small">$0.5M short of finishing</text></g><g class="act"><circle cx="14" cy="319" r="10" fill="var(--g)"/><text x="14" y="323" text-anchor="middle" class="tl-num">3</text><text x="32" y="324" class="tl-lab b">Presales vs pace</text><rect x="319.2" y="313" width="345.8" height="12" fill="var(--g)" opacity="1"/><line x1="665.0" x2="895.6" y1="319" y2="319" stroke="var(--g)" stroke-width="3" stroke-dasharray="4 4"/><text x="903.6" y="324" class="tl-small">30 needed by now</text></g><g class="watch"><circle cx="14" cy="349" r="10" fill="var(--g)"/><text x="14" y="353" text-anchor="middle" class="tl-num">4</text><text x="32" y="354" class="tl-lab b">Budget spent vs work done</text><rect x="388.3" y="343" width="276.7" height="12" fill="var(--g)" opacity="1"/><text x="673.0" y="354" class="tl-small">61% spent, 55% built</text></g><g class="watch"><circle cx="14" cy="379" r="10" fill="var(--g)"/><text x="14" y="383" text-anchor="middle" class="tl-num">5</text><text x="32" y="384" class="tl-lab b">Contingency</text><rect x="388.3" y="373" width="415.0" height="12" fill="var(--g)" opacity="1"/><text x="811.3" y="384" class="tl-small">38% left, 6 months to go</text></g><g class="watch"><circle cx="14" cy="409" r="10" fill="var(--g)"/><text x="14" y="413" text-anchor="middle" class="tl-num">6</text><text x="32" y="414" class="tl-lab b">Interest reserve</text><rect x="388.3" y="403" width="391.9" height="12" fill="var(--g)" opacity="1"/><text x="788.3" y="414" class="tl-small">runs out month 17</text></g><g class="ok"><circle cx="14" cy="439" r="10" fill="var(--g)"/><text x="14" y="443" text-anchor="middle" class="tl-num">7</text><text x="32" y="444" class="tl-lab b">Loan maturity</text><rect x="665.0" y="433" width="276.7" height="12" fill="var(--g)" opacity="1"/><text x="949.7" y="444" class="tl-small">2 months of slack</text></g><g class="ok"><circle cx="14" cy="469" r="10" fill="var(--g)"/><text x="14" y="473" text-anchor="middle" class="tl-num">8</text><text x="32" y="474" class="tl-lab b">Buyer deposits</text><rect x="319.2" y="463" width="576.4" height="12" fill="var(--g)" opacity="1"/><text x="903.6" y="474" class="tl-small">in escrow until closing</text></g><text x="665.0" y="505" text-anchor="middle" class="tl-small" style="fill:var(--red);font-weight:600">Today · month 12</text><text x="388.3" y="505" text-anchor="middle" class="tl-small">Loan closes</text><text x="803.3" y="505" text-anchor="middle" class="tl-small">Completion</text><text x="941.7" y="505" text-anchor="middle" class="tl-small">Maturity</text></svg></div>
+    <h3 style="margin-top:40px">What you see every Monday</h3>
+    <p class="note">Illustrative dashboard for the 60-unit condo in the case study, month 12 of construction. Each indicator has a written limit; red means a decision this month.</p>
+    <p class="note">Click any indicator to see the five parts behind it.</p>
+    <div class="dash">
+      <details class="ind act"><summary><i class="num">1</i><b>7 / 3 months</b><span>Cash runway, base / stress</span><small>Act: below 4 months in stress</small><em class="more">See the 5 parts</em></summary>
+        <div class="parts"><p class="cap">Monthly cash burn not covered by the loan, base case</p><ol><li><span class="pl">Overhead (team, office, accounting)</span><span class="pv">$40k</span><span class="pb"><i style="width:89%"></i></span></li><li><span class="pl">Sales and marketing</span><span class="pv">$30k</span><span class="pb"><i style="width:67%"></i></span></li><li><span class="pl">Insurance premiums</span><span class="pv">$25k</span><span class="pb"><i style="width:56%"></i></span></li><li><span class="pl">Property tax accrual</span><span class="pv">$10k</span><span class="pb"><i style="width:22%"></i></span></li><li><span class="pl">Cost overrun not funded by the loan</span><span class="pv">$45k</span><span class="pb"><i style="width:100%"></i></span></li></ol><p class="foot">Burn $150k/month. Available cash $1.05M ($650k in bank + $400k callable equity) ÷ $150k = 7 months. Stress adds $200k/month (interest after the reserve runs out, slower closings): $1.05M ÷ $350k = 3 months.</p></div></details>
+      <details class="ind act"><summary><i class="num">2</i><b>$8.4M vs $7.9M</b><span>Cost to complete vs undrawn loan</span><small>Act: $0.5M gap to fund</small><em class="more">See the 5 parts</em></summary>
+        <div class="parts"><p class="cap">What is left to pay until completion</p><ol><li><span class="pl">Hard costs remaining</span><span class="pv">$5.9M</span><span class="pb"><i style="width:100%"></i></span></li><li><span class="pl">Retainage owed to contractors</span><span class="pv">$0.7M</span><span class="pb"><i style="width:12%"></i></span></li><li><span class="pl">Soft costs remaining (design, permits, legal)</span><span class="pv">$0.9M</span><span class="pb"><i style="width:15%"></i></span></li><li><span class="pl">Interest and fees to completion</span><span class="pv">$0.5M</span><span class="pb"><i style="width:8%"></i></span></li><li><span class="pl">Change orders pending approval</span><span class="pv">$0.4M</span><span class="pb"><i style="width:7%"></i></span></li></ol><p class="foot">Total $8.4M. Loan of $14.0M, $6.1M drawn, $7.9M left: a $0.5M gap to fund with equity, contingency or cuts.</p></div></details>
+      <details class="ind act"><summary><i class="num">3</i><b>24 of 30</b><span>Presales vs pace needed to repay on time</span><small>Act: 6 sales behind</small><em class="more">See the 5 parts</em></summary>
+        <div class="parts"><p class="cap">Sales funnel since launch</p><ol><li><span class="pl">Qualified leads</span><span class="pv">410</span><span class="pb"><i style="width:100%"></i></span></li><li><span class="pl">Site or model visits</span><span class="pv">96</span><span class="pb"><i style="width:76%"></i></span></li><li><span class="pl">Reservations</span><span class="pv">31</span><span class="pb"><i style="width:57%"></i></span></li><li><span class="pl">Contracts signed</span><span class="pv">26</span><span class="pb"><i style="width:54%"></i></span></li><li><span class="pl">Net of 2 cancellations</span><span class="pv">24</span><span class="pb"><i style="width:53%"></i></span></li></ol><p class="foot">The loan is repaid from closings. To repay by month 22, the model needs 30 contracts by month 12 and 2.5 a month after that. Visit-to-contract is 27%: the gap is traffic, not closing.</p></div></details>
+      <details class="ind watch"><summary><i class="num">4</i><b>61% vs 55%</b><span>Budget spent vs work complete</span><small>Watch: spending ahead of progress</small><em class="more">See the 5 parts</em></summary>
+        <div class="parts"><p class="cap">By construction package: % of budget spent (bar) / % of work complete (thin line)</p><ol><li><span class="pl">Sitework and foundation (15% of budget)</span><span class="pv">100% / 100%</span><span class="pb"><i style="width:100%"></i><i class="c" style="width:100%"></i></span></li><li><span class="pl">Structure (30%)</span><span class="pv">92% / 85%</span><span class="pb"><i style="width:92%"></i><i class="c" style="width:85%"></i></span></li><li><span class="pl">MEP: mechanical, electrical, plumbing (20%)</span><span class="pv">48% / 38%</span><span class="pb"><i style="width:48%"></i><i class="c" style="width:38%"></i></span></li><li><span class="pl">Envelope and windows (15%)</span><span class="pv">40% / 30%</span><span class="pb"><i style="width:40%"></i><i class="c" style="width:30%"></i></span></li><li><span class="pl">Interiors (20%)</span><span class="pv">12% / 10%</span><span class="pb"><i style="width:12%"></i><i class="c" style="width:10%"></i></span></li></ol><p class="foot">Weighted: 61% spent, 55% complete. Structure and MEP explain most of the gap: check billing against the inspector's report before approving the next draw.</p></div></details>
+      <details class="ind watch"><summary><i class="num">5</i><b>$310k · 38%</b><span>Contingency left</span><small>Watch: under 40%</small><em class="more">See the 5 parts</em></summary>
+        <div class="parts"><p class="cap">Where the $820k contingency went</p><ol><li><span class="pl">Steel price increase</span><span class="pv">−$180k</span><span class="pb"><i style="width:100%"></i></span></li><li><span class="pl">Foundation redesign</span><span class="pv">−$120k</span><span class="pb"><i style="width:67%"></i></span></li><li><span class="pl">Permit and inspection delays</span><span class="pv">−$90k</span><span class="pb"><i style="width:50%"></i></span></li><li><span class="pl">Window supplier switch</span><span class="pv">−$70k</span><span class="pb"><i style="width:39%"></i></span></li><li><span class="pl">Insurance premium increase</span><span class="pv">−$50k</span><span class="pb"><i style="width:28%"></i></span></li></ol><p class="foot">Used $510k of $820k: $310k left (38%) with 6 months of construction to go, when MEP and interiors carry most of the risk.</p></div></details>
+      <details class="ind watch"><summary><i class="num">6</i><b>5 months</b><span>Interest reserve left</span><small>Watch: under 6 months</small><em class="more">See the 5 parts</em></summary>
+        <div class="parts"><p class="cap">Projected interest paid from the $300k reserve, by month</p><ol><li><span class="pl">Month 13</span><span class="pv">$52k</span><span class="pb"><i style="width:80%"></i></span></li><li><span class="pl">Month 14</span><span class="pv">$57k</span><span class="pb"><i style="width:88%"></i></span></li><li><span class="pl">Month 15</span><span class="pv">$61k</span><span class="pb"><i style="width:94%"></i></span></li><li><span class="pl">Month 16</span><span class="pv">$65k</span><span class="pb"><i style="width:100%"></i></span></li><li><span class="pl">Month 17</span><span class="pv">$65k</span><span class="pb"><i style="width:100%"></i></span></li></ol><p class="foot">Interest grows with each draw (9% on the drawn balance). The reserve runs out in month 17, one month before completion: from then on, interest comes out of cash.</p></div></details>
+      <details class="ind ok"><summary><i class="num">7</i><b>12 months</b><span>To loan maturity</span><small>OK</small><em class="more">See the 5 parts</em></summary>
+        <div class="parts"><p class="cap">Key dates, in months from loan closing</p><ol><li><span class="pl">Today</span><span class="pv">Month 12</span><span class="pb"><i style="width:50%"></i></span></li><li><span class="pl">Construction complete</span><span class="pv">Month 18</span><span class="pb"><i style="width:75%"></i></span></li><li><span class="pl">First closings repay the loan</span><span class="pv">Month 19</span><span class="pb"><i style="width:79%"></i></span></li><li><span class="pl">Loan fully repaid (slow-sales case)</span><span class="pv">Month 22</span><span class="pb"><i style="width:92%"></i></span></li><li><span class="pl">Maturity; 6-month extension option for a fee</span><span class="pv">Month 24</span><span class="pb"><i style="width:100%"></i></span></li></ol><p class="foot">Two months of slack in the slow case. In the stress case the loan is repaid in month 26: the extension would be needed, so its terms should be checked now.</p></div></details>
+      <details class="ind ok"><summary><i class="num">8</i><b>$2.2M</b><span>Buyer deposits in escrow, reconciled to contracts</span><small>OK</small><em class="more">See the 5 parts</em></summary>
+        <div class="parts"><p class="cap">Deposit balance, reconciled to the 24 signed contracts</p><ol><li><span class="pl">10% at signing (26 contracts)</span><span class="pv">+$1.17M</span><span class="pb"><i style="width:100%"></i></span></li><li><span class="pl">Second 10% at top-off (24 contracts)</span><span class="pv">+$1.08M</span><span class="pb"><i style="width:92%"></i></span></li><li><span class="pl">Refunds on 2 cancellations</span><span class="pv">−$0.09M</span><span class="pb"><i style="width:8%"></i></span></li><li><span class="pl">Escrow interest</span><span class="pv">+$0.03M</span><span class="pb"><i style="width:3%"></i></span></li><li><span class="pl">Used for construction</span><span class="pv">$0</span><span class="pb"><i style="width:0%"></i></span></li></ol><p class="foot">Balance $2.19M, matching the escrow statement. Florida law sets when deposits above 10% may fund construction, if the contract allows (FS 718.202); this project has not used them.</p></div></details>
+    </div>
+
+    <h3 style="margin-top:40px">The monthly rhythm</h3>
+    <div class="cal">
+      <div><b>Every Monday</b>Cash forecast and dashboard</div>
+      <div><b>Day 5</b>Statements, draw and books received</div>
+      <div><b>Day 8</b>Budget-to-actual, cost to complete</div>
+      <div><b>Day 10</b>Lender package ready</div>
+      <div><b>Day 15</b>45-minute meeting: three decisions</div>
+      <div><b>Quarterly</b>Scenarios refreshed, investor update</div>
+    </div>
+  </div>
+</section>
+
+<section id="cpas">
+  <div class="w">
+    <h2>For CPA firms</h2>
+    <p>Your developer clients need forward-looking cash and lender work that does not fit a tax and accounting engagement. I handle that part and send the books, the taxes and the attest work back to you. Referral and co-delivery arrangements available.</p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="w about">
+    <div>
+      <h2>About</h2>
+      <p>I am an economist with 15 years in investment banking, asset management and corporate finance advisory. I have built valuation and M&amp;A models, restructured debt for a hospital, and set up FP&amp;A and dashboards for mid-sized companies.</p>
+      <ul>
+        <li>Economics, FGV EPGE (Brazil)</li>
+        <li>BTG Pactual, asset management (2011–2013) and private banking (2013–2015)</li>
+        <li>Partner at WGSA since 2015: sell-side M&amp;A, valuation, debt restructuring, FP&amp;A</li>
+        <li>English, Portuguese and Spanish</li>
+      </ul>
+    </div>
+    <div>
+      <h2>How I work</h2>
+      <p>I am based in Brazil, at most one hour from Eastern Time, so we work in the same business day. Weekly video calls, shared files, and visits to Florida for key meetings.</p>
+      <p>I am not a U.S. CPA, attorney or appraiser, and I do not sign tax returns, audits or appraisals. U.S. tax matters are reviewed by your CPA or a partner CPA.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="band">
+  <div class="w">
+    <h2>Start with one project</h2>
+    <p>Send the pro forma and the current budget of one project. Within a week you get a monthly cash model, three scenarios and a short list of what to watch. If it is useful, we talk about what comes next.</p>
+    <p class="note">Contact details to be added before launch.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <p>Market data: <a href="https://www.floridarealtors.org/news-media/news-articles/2026/11/florida-condo-sales-dip-october-stay-ahead-2025">Florida Realtors</a>, <a href="https://cbs12.com/news/local/florida-amendment-3-what-a-yes-or-no-vote-means-for-homeowners-and-local-services">CBS12</a>, accessed December 2026. The case study is illustrative and uses hypothetical numbers.</p>
+    <p>Financial analysis only. Not tax, legal, appraisal or investment advice.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const units=60, price=450000, cost=21.6e6, loan0=0.65*cost, eq=cost-loan0, rate=0.09/12, pre=24, repay=405000, sellCost=0.06, done=18, maturity=24, maxM=44;
+  const sc=[
+    {n:'Base',pace:6,cut:0},
+    {n:'Slow',pace:3,cut:0},
+    {n:'Stress',pace:1.5,cut:0.07}
+  ];
+  const fmt=v=>'$'+(v/1e6).toFixed(2)+'M';
+  const run=s=>{
+    let bal=loan0, sold=0, rev=0, interest=0, m=done, repaidAt=null, last=null, carry=0;
+    const close=(k,p)=>{for(let i=0;i<k&&sold<units;i++){sold++;const net=p*(1-sellCost);rev+=net;const r=Math.min(bal,repay);bal-=r;}};
+    close(pre,price);
+    if(bal<=0&&repaidAt===null)repaidAt=m;
+    while(sold<units){
+      m++;
+      interest+=bal*rate+(units-sold)*1200+40000;
+      carry+=s.pace;const k=Math.floor(carry);carry-=k;
+      close(k,price*(1-s.cut));
+      if(bal<=0&&repaidAt===null)repaidAt=m;
+    }
+    last=m;
+    const profit=rev-cost-interest;
+    return {...s,repaidAt,last,interest,profit,roe:profit/eq};
+  };
+  const res=sc.map(run);
+  const pct=v=>(v/maxM*100).toFixed(1)+'%';
+  document.getElementById('chart').innerHTML=res.map(r=>`<div class="row"><div class="l">${r.n}</div><div class="track"><div class="bar loan" style="width:${pct(r.repaidAt)}">${r.repaidAt}</div><div class="bar sell" style="width:${pct(r.last)}">${r.last}</div><div class="mat" style="left:${pct(maturity)}"></div></div></div>`).join('');
+  document.getElementById('ticks').innerHTML=[0,12,18,24,36,44].map(t=>`<span style="left:${pct(t)}">${t===44?'month 44':t}</span>`).join('');
+  document.getElementById('tbl').innerHTML=res.map(r=>`<tr><td>${r.n}${r.cut?' (prices −7%)':''}</td><td>${r.pace}</td><td class="${r.repaidAt>maturity?'bad':''}">${r.repaidAt}</td><td>${r.last}</td><td>${fmt(r.interest)}</td><td>${fmt(r.profit)}</td><td>${(r.roe*100).toFixed(0)}%</td></tr>`).join('');
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body>
+</html>
