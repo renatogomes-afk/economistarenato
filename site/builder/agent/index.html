@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Build a development pro forma by answering one question at a time: costs, schedule, loan, sales and the cash your project needs.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Renato W. Gomes">
+<meta property="og:title" content="Pro forma agent | Renato W. Gomes">
+<meta property="og:description" content="Build a development pro forma by answering one question at a time.">
+<meta property="og:url" content="https://economistarenato.com.br/builder/agent/">
+<meta property="og:image" content="https://economistarenato.com.br/assets/og/builder.png">
+<link rel="icon" href="/favicon.ico">
+<title>Pro forma agent</title>
+<meta name="claude:search" content="A conversational pro forma builder for small real estate development projects. You chat with an agent that asks about the site, land, construction costs, schedule, team, loan and sales, and a development pro forma with cash flow chart, sources and uses, returns and a sensitivity table builds live beside the chat. Similar to a development feasibility model or construction loan underwriting spreadsheet, run as an interview.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1519);--ink:light-dark(#10232a,#e6eff1);--mute:light-dark(#566a71,#93a8ae);
+--line:light-dark(#dbe5e8,#1f3540);--card:light-dark(#ffffff,#0f1f25);--soft:light-dark(#eef5f7,#12262d);
+--teal:#0b5a6e;--teal2:light-dark(#0b5a6e,#4fa3b8);--tealL:light-dark(#9cc9d4,#2c6c7c);--coral:#d9572b;--coral2:light-dark(#c24a20,#f0805a);
+--me:light-dark(#0b5a6e,#13495a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.scroll{overflow-x:auto}
+header{background:var(--teal);color:#fff;display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
+header .brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+header b{font-size:18px;font-weight:600;letter-spacing:-.01em}
+header span.sub{opacity:.8;font-size:15px}
+header button{background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:8px;padding:8px 12px;min-height:40px;font-size:14px}
+header button:hover{background:rgba(255,255,255,.12)}
+.pill{font-size:13px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.14)}
+.pill i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f3c26b;margin-right:6px}
+.pill.ai i{background:#7fe0b0}
+.tabs{display:none}
+main{flex:1;display:grid;grid-template-columns:minmax(340px,430px) minmax(0,1fr);min-height:0}
+#chatPane{display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0;background:var(--soft)}
+#log{flex:1;overflow-y:auto;padding:18px 16px 8px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:92%;padding:11px 14px;border-radius:14px;white-space:pre-wrap;font-size:15.5px}
+.m.a{background:var(--card);border:1px solid var(--line);align-self:flex-start;border-top-left-radius:4px}
+.m.u{background:var(--me);color:#fff;align-self:flex-end;border-top-right-radius:4px}
+.m.think{color:var(--mute)}
+.chg{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--mute);white-space:normal}
+.chg div{display:flex;gap:6px;justify-content:space-between}
+.chg em{font-style:normal;color:var(--ink);font-weight:500}
+#chips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 16px 8px}
+#chips button{border:1px solid var(--teal2);color:var(--teal2);background:var(--card);border-radius:99px;padding:8px 12px;font-size:14px;min-height:40px}
+#f{display:flex;gap:8px;padding:10px 16px 6px;align-items:flex-end}
+#msg{flex:1;resize:none;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px;font-size:16px;min-height:48px;max-height:160px}
+#f button{border:0;border-radius:12px;min-height:48px;padding:0 16px;font-weight:600}
+#send{background:var(--coral);color:#fff}
+#stop{background:var(--line)}
+.fine{font-size:13px;color:var(--mute);padding:0 16px 12px;margin:0}
+#modelPane{overflow-y:auto;padding:18px 22px 40px}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+#phases{display:flex;gap:6px;flex-wrap:wrap}
+#phases span{font-size:13px;padding:5px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+#phases span.done{background:var(--teal);border-color:var(--teal);color:#fff}
+#phases span.on{border-color:var(--coral);color:var(--coral2);font-weight:600}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.08;margin:0;font-weight:600;letter-spacing:-.02em}
+h1 small{display:block;font-size:16px;font-weight:400;color:var(--mute);letter-spacing:0;margin-top:6px}
+h2{font-size:18px;margin:0 0 10px;font-weight:600}
+#kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.k{background:var(--card);padding:12px 14px}
+.k p{margin:0;font-size:13px;color:var(--mute)}
+.k strong{display:block;font-size:24px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.k.hl strong{color:var(--coral2)}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
+.cap{font-size:13px;color:var(--mute);margin:8px 0 0}
+#cf{width:100%;display:block}
+.su{display:grid;gap:12px}
+.su .row{display:grid;grid-template-columns:80px 1fr;gap:10px;align-items:center}
+.bar{display:flex;height:34px;border-radius:6px;overflow:hidden}
+.bar div{display:flex;align-items:center;padding:0 6px;font-size:12px;color:#fff;white-space:nowrap;overflow:hidden}
+.keys{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:6px}
+.keys i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--mute)}
+#sens td.base{outline:2px solid var(--ink);outline-offset:-2px;font-weight:700}
+.grp{margin-top:14px}
+.grp h3{font-size:14px;margin:0 0 4px;color:var(--teal2);font-weight:600}
+.as{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.as button.v{background:none;border:1px solid transparent;border-radius:6px;padding:6px 8px;min-height:36px;font-weight:600;text-align:right}
+.as button.v:hover{border-color:var(--line)}
+.as .need{color:var(--coral2);font-weight:500}
+.as input,.as select{width:9em;border:1px solid var(--teal2);border-radius:6px;padding:6px 8px;font-size:16px;background:var(--card)}
+.src{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.src.user,.src.edited{background:var(--teal);color:#fff}
+.src.assumed,.src.default{background:light-dark(#fbe3d9,#3a1f15);color:var(--coral2)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.acts button{border:1px solid var(--teal2);background:var(--card);color:var(--teal2);border-radius:10px;padding:10px 14px;min-height:44px;font-weight:600}
+.acts button.p{background:var(--teal);color:#fff;border-color:var(--teal)}
+#note{font-size:14px;color:var(--mute)}
+.empty{border:2px dashed var(--line);border-radius:12px;padding:28px;color:var(--mute);text-align:center}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+@media(max-width:860px){
+ main{display:block;flex:1;overflow:hidden;position:relative}
+ #chatPane,#modelPane{position:absolute;inset:0}
+ #chatPane{border:0}
+ body.show-model #chatPane{display:none}
+ body:not(.show-model) #modelPane{display:none}
+ .tabs{display:flex;border-bottom:1px solid var(--line);background:var(--card)}
+ .tabs button{flex:1;border:0;background:none;padding:12px;min-height:46px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
+ .tabs button.on{color:var(--ink);border-bottom-color:var(--coral)}
+ .tabs .dot::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--coral);margin-left:6px;vertical-align:2px}
+ #modelPane{padding:14px 14px 40px}
+ header span.sub{display:none}
+}
+@media(max-width:600px){table{font-size:13px}#kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.k strong{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">
+  <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="14" width="5" height="14" fill="#9cd3e0"/><rect x="9" y="8" width="5" height="20" fill="#cde8ef"/><rect x="16" y="3" width="5" height="25" fill="#fff"/><rect x="23" y="11" width="5" height="17" fill="#d9572b"/></svg>
+  <a href="/builder/" style="color:#fff;text-decoration:none"><b>Renato W. Gomes</b></a><span class="sub">Pro forma agent for Florida builders</span>
+ </div>
+ <span id="mode" class="pill"><i></i>Connecting…</span>
+ <button id="sampleBtn" type="button">Sample deal</button>
+ <button id="resetBtn" type="button">Start over</button>
+</header>
+<nav class="tabs"><button id="tabChat" class="on" type="button">Conversation</button><button id="tabModel" type="button">Pro forma</button></nav>
+<main>
+ <section id="chatPane" aria-label="Conversation">
+  <div id="log" aria-live="polite"></div>
+  <div id="chips"></div>
+  <form id="f">
+   <textarea id="msg" rows="1" placeholder="Type your answer…" aria-label="Your message"></textarea>
+   <button id="stop" type="button" hidden>Stop</button>
+   <button id="send" type="submit">Send</button>
+  </form>
+  <p class="fine">Prototype. Numbers are estimates for discussion. Before any pro forma goes to a lender or investor, Renato W. Gomes reviews and validates it.</p>
+ </section>
+ <section id="modelPane" aria-label="Pro forma">
+  <div class="wrap">
+   <div id="phases"></div>
+   <h1 id="title">Your pro forma builds here as we talk<small id="subtitle">Answer the agent's questions on the left. Every number you give, or that the agent assumes, appears below with its source.</small></h1>
+   <div id="kpis"></div>
+   <div class="card"><h2>Cash flow and capital need, by month</h2><svg id="cf" role="img" aria-label="Monthly cash flow chart"></svg><p class="cap" id="cfcap">Dark bars: monthly spending, including interest. Light bars: sales or rental proceeds. Coral line: cumulative cash position of the project. Its low point is the most money out at once, funded by equity first and then the construction loan.</p></div>
+   <div class="two">
+    <div class="card"><h2>Sources and uses</h2><div id="su" class="su"></div></div>
+    <div class="card"><h2>Sensitivity: margin on cost</h2><div class="scroll"><table id="sens"></table></div><p class="cap" id="senscap">Rows change hard cost, columns change sale price. The outlined cell is your base case. Coral cells fall below a 15% margin on cost, a common rule of thumb for small for-sale projects.</p></div>
+   </div>
+   <div class="card"><h2>Assumptions</h2><p class="cap" style="margin:0">Tap any value to change it. Badges show where each number came from.</p><div id="asm"></div></div>
+   <div class="acts"><button class="p" id="reviewBtn" type="button">Ask the agent for a full review</button><button id="copyBtn" type="button">Copy summary for Renato's review</button><span id="note"></span></div>
+  </div>
+ </section>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const F=[
+ {k:'name',l:'Project name',t:'text',g:'site'},
+ {k:'location',l:'Location (city, county)',t:'text',g:'site',req:1},
+ {k:'product',l:'Product',t:'choice',g:'site',d:'for-sale',req:1},
+ {k:'units',l:'Units',t:'int',g:'site',req:1},
+ {k:'unitSf',l:'Avg unit size (net sellable)',t:'sf',g:'site',req:1},
+ {k:'efficiency',l:'Building efficiency (net / gross)',t:'pct',g:'site',d:.85},
+ {k:'land',l:'Land price',t:'usd',g:'land',req:1},
+ {k:'landClosing',l:'Land closing costs',t:'pct',g:'land',d:.02},
+ {k:'hardPsf',l:'Hard cost per gross sf',t:'psf',g:'cost',req:1},
+ {k:'softPct',l:'Soft costs (% of hard)',t:'pct',g:'cost',d:.15},
+ {k:'contPct',l:'Contingency (% of hard)',t:'pct',g:'cost',d:.05},
+ {k:'impactPerUnit',l:'Impact and permit fees per unit',t:'usd',g:'cost',d:12000},
+ {k:'insurancePct',l:"Builder's risk insurance (% of hard)",t:'pct',g:'cost',d:.012},
+ {k:'millage',l:'Property tax rate on land',t:'pct',g:'cost',d:.018},
+ {k:'predevMo',l:'Predevelopment (permits, design)',t:'mo',g:'sched',d:6},
+ {k:'buildMo',l:'Construction',t:'mo',g:'sched',d:14},
+ {k:'sellMo',l:'Sell-out or lease-up',t:'mo',g:'sched',d:9},
+ {k:'staff',l:'Developer team on the project',t:'int',g:'team',d:1},
+ {k:'staffCost',l:'Cost per person per month',t:'usd',g:'team',d:8000},
+ {k:'ltc',l:'Loan-to-cost',t:'pct',g:'fin',d:.65},
+ {k:'rate',l:'Interest rate',t:'pct',g:'fin',d:.095},
+ {k:'loanFee',l:'Loan fees',t:'pct',g:'fin',d:.01},
+ {k:'pricePerUnit',l:'Sale price per unit',t:'usd',g:'rev',only:'for-sale',req:1},
+ {k:'presalePct',l:'Units presold, closing at completion',t:'pct',g:'rev',only:'for-sale',d:.3},
+ {k:'sellCostPct',l:'Selling and closing costs',t:'pct',g:'rev',only:'for-sale',d:.06},
+ {k:'rent',l:'Monthly rent per unit',t:'usd',g:'rev',only:'rental',req:1},
+ {k:'opexPct',l:'Operating expenses (% of rent)',t:'pct',g:'rev',only:'rental',d:.40},
+ {k:'capRate',l:'Exit cap rate',t:'pct',g:'rev',only:'rental',d:.06}
+];
+const FK=Object.fromEntries(F.map(f=>[f.k,f]));
+const G=[['site','Site'],['land','Land'],['cost','Costs'],['sched','Schedule'],['team','Team'],['fin','Financing'],['rev','Revenue'],['review','Review']];
+const GN={site:'Site and product',land:'Land',cost:'Costs',sched:'Schedule',team:'Team overhead',fin:'Financing',rev:'Revenue and exit'};
+const SRC={user:'you',edited:'you, edited',assumed:'agent benchmark',default:'default',sample:'sample'};
+
+const SAMPLE={name:'Sample: Lakeland townhomes',location:'Lakeland, Polk County',product:'for-sale',units:16,unitSf:1600,efficiency:.85,land:540000,landClosing:.02,hardPsf:165,softPct:.15,contPct:.05,impactPerUnit:14000,insurancePct:.012,millage:.018,predevMo:6,buildMo:14,sellMo:9,staff:1,staffCost:8000,ltc:.65,rate:.095,loanFee:.01,pricePerUnit:559000,presalePct:.3,sellCostPct:.06};
+
+const GREET="Hi, I'm the pro forma agent. I'll ask about your project one step at a time and build the development pro forma on the right as we go: costs, schedule, loan, sales, and how much cash the project needs.\n\nYou can answer in English or Portuguese, and \"I don't know\" is a fine answer. I'll suggest a benchmark and flag it for checking.\n\nTo start: where is the project, and what are you building?";
+const GREET_G="Hi, I'm the pro forma agent. I'll ask about your project one question at a time and build the development pro forma on the right as we go: costs, schedule, loan, sales, and how much cash the project needs.\n\nIf you don't know a number, type \"default\" and I'll use a placeholder you can change later. Or load the sample deal to see a finished pro forma first.";
+const CHIPS0=['16 townhomes for sale in Lakeland','A 24-unit rental building in Ocala','Load the sample deal'];
+
+let S, R=null, sample=null, mode='wait', ctl=null, busy=false, modeReady, modeOk;
+modeReady=new Promise(r=>modeOk=r);
+
+/* ---------- formatting ---------- */
+const money=x=>{if(x==null||!isFinite(x))return '—';const a=Math.abs(x),s=x<0?'-':'';return a>=1e6?s+'$'+(a/1e6).toFixed(a>=1e7?1:2)+'M':a>=1e4?s+'$'+Math.round(a/1e3)+'k':s+'$'+Math.round(a).toLocaleString('en-US')};
+const pct=(x,d=1)=>x==null||!isFinite(x)?'—':(x*100).toFixed(d)+'%';
+function fmt(k,v){const t=FK[k].t;if(v==null||v==='')return null;
+ switch(t){case 'usd':return '$'+Math.round(+v).toLocaleString('en-US');case 'pct':return +(v*100).toFixed(2)+'%';case 'sf':return Math.round(+v).toLocaleString('en-US')+' sf';case 'psf':return '$'+(+v).toLocaleString('en-US')+'/sf';case 'mo':return v+' mo';case 'int':return String(Math.round(+v));case 'choice':return v==='rental'?'Rental (build to rent)':'For sale';default:return String(v)}}
+function parseNum(s){s=String(s).toLowerCase().replace(/,/g,'');const m=s.match(/-?\$?\s*(\d+(?:\.\d+)?)\s*(k|mil|m|mm|million|%)?/);if(!m)return NaN;let n=+m[1];const u=m[2];if(u==='k'||u==='mil')n*=1e3;else if(u&&/^m/.test(u))n*=1e6;return n}
+function coerce(k,v){const t=FK[k].t;
+ if(t==='text')return String(v).slice(0,120);
+ if(t==='choice')return /rent|lease|alug|btr/i.test(String(v))?'rental':'for-sale';
+ let n=typeof v==='number'?v:parseNum(v);if(!isFinite(n))return null;
+ if(t==='pct'&&n>1)n/=100;
+ if(t==='int'||t==='mo')n=Math.max(0,Math.round(n));
+ return n}
+
+/* ---------- state ---------- */
+const fresh=()=>({a:{},src:{},log:[{r:'a',t:GREET}],turns:[],chips:CHIPS0,gq:null,draft:''});
+const val=k=>S.a[k]!=null?S.a[k]:FK[k].d;
+const prod=()=>val('product')||'for-sale';
+const vis=f=>!f.only||f.only===prod();
+const missing=()=>F.filter(f=>f.req&&vis(f)&&f.k!=='location'&&f.k!=='product'&&S.a[f.k]==null).map(f=>f.k);
+
+/* ---------- model ---------- */
+function calc(m={h:1,p:1}){
+ const v=k=>+val(k)||0, rental=prod()==='rental';
+ const U=v('units'),net=U*v('unitSf'),gross=net/(v('efficiency')||.85);
+ const hard=gross*v('hardPsf')*m.h,cont=hard*v('contPct'),soft=hard*v('softPct'),imp=U*v('impactPerUnit'),ins=hard*v('insurancePct');
+ const P=Math.round(v('predevMo')),B=Math.max(1,Math.round(v('buildMo'))),Sm=Math.max(1,Math.round(v('sellMo')));
+ const C=P+B,N=C+Sm+1,z=()=>Array(N).fill(0);
+ const land=z(),hc=z(),sc=z(),oth=z(),rev=z();
+ land[0]=v('land')*(1+v('landClosing'));
+ if(P>0)for(let i=1;i<=P;i++)sc[i]+=soft*.3/P;else sc[0]+=soft*.3;
+ const w=[...Array(B)].map((_,i)=>Math.sin(Math.PI*(i+.5)/B)),sw=w.reduce((a,b)=>a+b,0);
+ for(let i=0;i<B;i++){const t=P+1+i;hc[t]+=(hard+cont)*w[i]/sw;sc[t]+=soft*.7/B;oth[t]+=ins/B}
+ oth[P]+=imp;
+ for(let t=1;t<=C;t++)oth[t]+=v('land')*v('millage')/12;
+ for(let t=1;t<N;t++)oth[t]+=v('staff')*v('staffCost');
+ let gdv=0,noi=0;
+ if(!rental){const price=v('pricePerUnit')*m.p,pre=Math.min(1,v('presalePct')),k=1-v('sellCostPct');gdv=U*price;
+  rev[C+1]+=gdv*pre*k;for(let i=1;i<=Sm;i++)rev[C+i]+=gdv*(1-pre)/Sm*k}
+ else{const rent=v('rent')*m.p,op=1-v('opexPct');noi=U*rent*12*.95*op;
+  for(let i=1;i<=Sm;i++)rev[C+i]+=U*rent*(i/Sm)*.95*op;gdv=v('capRate')>0?noi/v('capRate'):0;rev[C+Sm]+=gdv*.98}
+ const base=land.map((x,i)=>x+hc[i]+sc[i]+oth[i]),baseT=base.reduce((a,b)=>a+b,0);
+ let intT=0,o;
+ for(let it=0;it<6;it++){
+  const L=v('ltc')*(baseT+intT)/(1-v('ltc')*v('loanFee')),fee=L*v('loanFee'),eqNeed=Math.max(0,baseT+intT+fee-L);
+  let bal=0,eqC=0,drawn=0;const eq=z(),dist=z(),intr=z(),balA=z(),cost=z();
+  for(let t=0;t<N;t++){
+   let c=base[t]+(t===P+1?fee:0);const i_=bal*v('rate')/12;intr[t]=i_;c+=i_;cost[t]=c;
+   let need=c-rev[t];
+   if(need>0){const e=Math.max(0,Math.min(need,eqNeed-eqC));eq[t]+=e;eqC+=e;need-=e;const d=Math.min(need,Math.max(0,L-drawn));drawn+=d;bal+=d;need-=d;if(need>1e-6){eq[t]+=need;eqC+=need}}
+   else{let cash=-need;const r=Math.min(bal,cash);bal-=r;cash-=r;dist[t]+=cash}
+   balA[t]=bal}
+  if(bal>0){eq[N-1]+=bal;bal=0}
+  intT=intr.reduce((a,b)=>a+b,0);
+  o={N,C,P,rev,cost,eq,dist,balA,fee,L,drawn}}
+ const sum=a=>a.reduce((x,y)=>x+y,0);
+ const total=baseT+intT+o.fee,revN=sum(rev),profit=revN-total;
+ let cum=0;const cumA=o.cost.map((c,t)=>cum+=rev[t]-c);
+ const eqT=sum(o.eq),distT=sum(o.dist);
+ return {...o,hard,cont,soft,imp,ins,landC:land[0],other:sum(oth),interest:intT,total,revN,gdv,noi,profit,
+  moc:profit/total,mor:gdv?profit/gdv:null,unlev:irr(rev.map((r,t)=>r-base[t])),lev:irr(o.dist.map((d,t)=>d-o.eq[t])),
+  eqT,em:eqT?distT/eqT:null,peakLoan:Math.max(...o.balA),cum:cumA,yoc:rental?noi/total:null,net,gross,rental,U}}
+function irr(cf){const npv=r=>cf.reduce((a,c,t)=>a+c/(1+r)**t,0);let lo=-.95,hi=1;if(npv(lo)*npv(hi)>0)return null;
+ for(let i=0;i<80;i++){const mid=(lo+hi)/2;npv(lo)*npv(mid)<=0?hi=mid:lo=mid}return (1+(lo+hi)/2)**12-1}
+
+/* ---------- render ---------- */
+function renderLog(){
+ $('log').innerHTML=S.log.map((m,i)=>`<div class="m ${m.r}${m.think?' think':''}" data-i="${i}">${esc(m.t)}${m.ch&&m.ch.length?`<div class="chg">${m.ch.map(c=>`<div><span>${esc(c[0])}</span><span><em>${esc(c[1])}</em>${c[2]?' · '+esc(c[2]):''}</span></div>`).join('')}</div>`:''}</div>`).join('');
+ $('log').scrollTop=1e9;
+ $('chips').innerHTML=(busy?[]:S.chips||[]).map(c=>`<button type="button">${esc(c)}</button>`).join('');
+}
+function setBubble(i,t,think){const m=S.log[i];m.t=t;m.think=!!think;const el=$('log').querySelector(`[data-i="${i}"]`);if(el){el.textContent=t;el.classList.toggle('think',!!think)}$('log').scrollTop=1e9}
+
+function renderModel(){
+ const ph=G.map(([g,l])=>{const fs=F.filter(f=>f.g===g&&vis(f));const done=g==='review'?(missing().length===0&&S.reviewed):fs.every(f=>S.src[f.k]);return {g,l,done}});
+ const on=ph.find(p=>!p.done);
+ $('phases').innerHTML=ph.map(p=>`<span class="${p.done?'done':p===on?'on':''}">${p.l}</span>`).join('');
+ const miss=missing();
+ R=miss.length?null:calc();
+ const nm=S.a.name||(S.a.units?`${S.a.units} ${prod()==='rental'?'rental units':'units for sale'}`:'');
+ if(!R){
+  $('title').innerHTML=`${nm?esc(nm):'Your pro forma builds here as we talk'}<small>${miss.length<7?'Still needed for the first numbers: '+miss.map(k=>esc(FK[k].l.toLowerCase())).join(', ')+'.':"Answer the agent's questions on the left. Every number you give, or that the agent assumes, appears below with its source."}</small>`;
+  $('kpis').innerHTML='';$('su').innerHTML='<div class="empty">Appears once units, size, land, hard cost and price are in.</div>';$('sens').innerHTML='';
+ }else{
+  const verdict=R.profit<0?'loses money as modeled':R.moc<.15?'is thin as modeled':'works as modeled';
+  $('title').innerHTML=`${esc(nm||'This project')} ${verdict}: ${money(R.profit)} profit, ${pct(R.moc)} on cost<small>${esc(S.a.location||'')}${S.a.location?' · ':''}${R.U} units · ${Math.round(R.net).toLocaleString('en-US')} sf sellable · ${R.N-1} months from land to last ${R.rental?'lease':'closing'}</small>`;
+  const k=[['Total development cost',money(R.total),`${money(R.total/R.U)} per unit`],['Peak equity needed',money(R.eqT),'',1],['Construction loan',money(R.L),`${pct(val('ltc'),0)} of cost, interest ${money(R.interest)}`],[R.rental?'Value at stabilization':'Sales revenue (gross)',money(R.gdv),R.rental?`yield on cost ${pct(R.yoc,2)}`:`net ${money(R.revN)}`],['Equity IRR',pct(R.lev),R.em?R.em.toFixed(2)+'x multiple':''],['Project IRR (unlevered)',pct(R.unlev),'']];
+  $('kpis').innerHTML=k.map(x=>`<div class="k${x[3]?' hl':''}"><p>${x[0]}</p><strong>${x[1]}</strong><p>${x[2]}</p></div>`).join('');
+  const uses=[['Land',R.landC,'#0b5a6e'],['Hard + contingency',R.hard+R.cont,'#2f7f93'],['Soft costs',R.soft,'#5ea3b4'],['Fees, tax, insurance, team',R.other,'#8fbfcb'],['Interest + loan fees',R.interest+R.fee,'#d9572b']];
+  const src=[['Loan',R.drawn,'#0b5a6e'],['Equity',R.eqT,'#d9572b']];
+  const bar=(a,tot)=>`<div class="bar">${a.map(x=>`<div style="width:${(x[1]/tot*100).toFixed(2)}%;background:${x[2]}" title="${x[0]}">${x[1]/tot>.12?money(x[1]):''}</div>`).join('')}</div><div class="keys">${a.map(x=>`<span><i style="background:${x[2]}"></i>${x[0]} ${money(x[1])}</span>`).join('')}</div>`;
+  const ut=uses.reduce((a,b)=>a+b[1],0),st=src.reduce((a,b)=>a+b[1],0);
+  $('su').innerHTML=`<div class="row"><b>Uses</b><div>${bar(uses,ut)}</div></div><div class="row"><b>Sources</b><div>${bar(src,st)}</div></div>`;
+  const st5=[-.1,-.05,0,.05,.1];
+  $('sens').innerHTML=`<tr><th style="text-align:left">Hard cost ↓ · ${R.rental?'Rent':'Price'} →</th>${st5.map(p=>`<th>${p>0?'+':''}${p*100}%</th>`).join('')}</tr>`+st5.map(h=>`<tr><th style="text-align:left">${h>0?'+':''}${h*100}%</th>${st5.map(p=>{const r=calc({h:1+h,p:1+p}),c=r.moc;const bg=c<0?'var(--coral)':c<.15?'light-dark(#fbe3d9,#3a1f15)':c<.2?'light-dark(#d6eaef,#163a44)':'var(--teal)';const fg=c<0||c>=.2?'#fff':'var(--ink)';return `<td class="${!h&&!p?'base':''}" style="background:${bg};color:${fg}">${pct(c)}</td>`}).join('')}</tr>`).join('');
+  $('senscap').textContent=`Rows change hard cost, columns change ${R.rental?'rent':'sale price'}. The outlined cell is your base case. Coral cells fall below a 15% margin on cost, a common rule of thumb for small for-sale projects.`;
+ }
+ $('asm').innerHTML=Object.keys(GN).map(g=>`<div class="grp"><h3>${GN[g]}</h3>${F.filter(f=>f.g===g&&vis(f)).map(f=>{const v=fmt(f.k,S.a[f.k]),d=fmt(f.k,f.d),s=S.src[f.k];
+  return `<div class="as"><span>${esc(f.l)}</span><button type="button" class="v" data-k="${f.k}">${v?esc(v):d?`<span style="font-weight:400;color:var(--mute)">${esc(d)}</span>`:`<span class="need">${f.req?'needed':'—'}</span>`}</button><span class="src ${s||''}">${s?SRC[s]:d?'default':''}</span></div>`}).join('')}</div>`).join('');
+ drawChart();
+}
+function drawChart(){
+ const svg=$('cf'),W=svg.clientWidth||600,H=Math.max(220,Math.min(300,W*.45));
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';
+ if(!R){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="currentColor" opacity=".5" font-size="14">The monthly cash flow appears here.</text>`;return}
+ const {rev,cost,cum,N,C}=R,pl=58,pr=12,pt=26,pb=26,iw=W-pl-pr,ih=H-pt-pb;
+ const hi=Math.max(...rev,...cum,0),lo=Math.min(...cost.map(c=>-c),...cum,0);
+ const y=v=>pt+(hi-v)/((hi-lo)||1)*ih,bw=iw/N,x=i=>pl+i*bw;
+ let s='';
+ [hi,0,lo].forEach(v=>{s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity="${v?0.12:0.4}"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".7">${money(v)}</text>`});
+ for(let i=0;i<N;i++){const c=cost[i],r=rev[i];
+  if(c>0)s+=`<rect x="${x(i)+bw*.15}" y="${y(0)}" width="${Math.max(1,bw*.7)}" height="${y(-c)-y(0)}" fill="var(--teal2)"/>`;
+  if(r>0)s+=`<rect x="${x(i)+bw*.15}" y="${y(r)}" width="${Math.max(1,bw*.7)}" height="${y(0)-y(r)}" fill="var(--tealL)"/>`}
+ const cx=x(C+1);s+=`<line x1="${cx}" x2="${cx}" y1="${pt-8}" y2="${H-pb}" stroke="currentColor" stroke-dasharray="3 4" opacity=".45"/><text x="${cx>W*.7?cx-4:cx+4}" y="${pt-12}" text-anchor="${cx>W*.7?'end':'start'}" font-size="12" fill="currentColor" opacity=".75">Construction done</text>`;
+ s+=`<path d="${cum.map((v,i)=>(i?'L':'M')+(x(i)+bw/2).toFixed(1)+' '+y(v).toFixed(1)).join('')}" fill="none" stroke="var(--coral)" stroke-width="2.5"/>`;
+ let mi=0;cum.forEach((v,i)=>{if(v<cum[mi])mi=i});
+ const mx=x(mi)+bw/2,my=y(cum[mi]),left=mi>N*.6;
+ s+=`<circle cx="${mx}" cy="${my}" r="5" fill="var(--coral)"/><text x="${mx+(left?-8:8)}" y="${Math.min(my+18,H-pb-4)}" text-anchor="${left?'end':'start'}" font-size="13" font-weight="600" fill="var(--coral2)">Most cash out: ${money(-cum[mi])} in month ${mi}</text>`;
+ const step=N>30?6:3;for(let i=0;i<N;i+=step)s+=`<text x="${x(i)+bw/2}" y="${H-8}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6">${i}</text>`;
+ svg.innerHTML=s}
+
+/* ---------- agent ---------- */
+const KEYS=F.map(f=>`${f.k}: ${f.l} (${{text:'text',choice:'"for-sale" or "rental"',int:'integer',sf:'sq ft',usd:'USD',pct:'decimal, 0.065 = 6.5%',psf:'USD per gross sq ft',mo:'months'}[f.t]})${f.only?' [only '+f.only+']':''}${f.d!=null?' default '+f.d:''}`).join('\n');
+const RULES=`You are the pro forma agent of Renato W. Gomes, an economist who works as a fractional CFO / development-finance advisor for small Florida builders (1 to 5 projects). You interview the person in this chat (a builder, their bookkeeper, or a site assistant) and build a development pro forma with them, one step at a time. The page computes all numbers; you collect and challenge the inputs and explain the results.
+
+Method, in order:
+1 Site and product: location (city, county), for-sale or rental, number of units, average unit size.
+2 Land: price, closing costs.
+3 Costs: hard cost per gross sf (ask if it comes from a GC bid), soft costs, contingency, impact and permit fees, builder's risk insurance, property tax.
+4 Schedule: predevelopment/permitting, construction, sell-out or lease-up months.
+5 Team overhead: how many people work on the project and their monthly cost.
+6 Financing: loan-to-cost, interest rate, fees.
+7 Revenue and exit: sale price per unit, presales, selling costs; or rent, operating expenses, exit cap rate.
+8 Review: read the results, name the 1-2 biggest risks, point to the sensitivity table.
+
+Style: friendly and brief, plain words, at most two questions per message, never more than about 110 words. Reply in the language the person writes in (English or Portuguese). Record every number they give. If they give several at once, record them all and skip ahead. If they don't know a value, propose a reasonable Florida benchmark range, pick a value, record it and list its key in "assumed", and say it is a placeholder to verify (GC bid, county impact fee schedule, lender term sheet, local comps). Push back politely on inputs that look off and say why. Never invent facts about a specific parcel, comparable sale, lender or law. When results exist, comment on the one or two numbers that matter (margin on cost, peak equity, interest carry, schedule) and what would move them. Never say the numbers are bank-ready: Renato reviews and validates every pro forma before it goes to a lender or investor.
+
+Output format, always: your message to the person as plain text (no markdown, no headings), then a line with exactly @@UPDATE@@, then one JSON object:
+{"set":{key:value},"assumed":["keys you filled with benchmarks"],"chips":["up to 3 short replies the person might tap next"]}
+Only include keys that changed. Percentages as decimals. Money as plain numbers in USD.
+
+Keys:
+${KEYS}`;
+function context(){
+ const lines=F.filter(vis).map(f=>`${f.k} = ${S.a[f.k]!=null?JSON.stringify(S.a[f.k])+' ['+S.src[f.k]+']':'(not given'+(f.d!=null?', default '+f.d:'')+')'}`).join('\n');
+ let res='Results: not enough inputs yet. Still needed: '+missing().join(', ');
+ if(R)res=`Results: total cost ${money(R.total)}, net revenue ${money(R.revN)}, profit ${money(R.profit)}, margin on cost ${pct(R.moc)}, peak equity ${money(R.eqT)}, loan ${money(R.L)}, interest ${money(R.interest)}, equity IRR ${pct(R.lev)}, project IRR ${pct(R.unlev)}, duration ${R.N-1} months${R.rental?', yield on cost '+pct(R.yoc,2):''}. Sensitivity: hard cost +10% gives margin ${pct(calc({h:1.1,p:1}).moc)}; price -10% gives ${pct(calc({h:1,p:.9}).moc)}.`;
+ return `[Current model]\n${lines}\n${res}\n\n[Person says]\n`}
+function apply(set,assumed,how){
+ const ch=[];
+ for(const [k,v] of Object.entries(set||{})){if(!FK[k])continue;const c=coerce(k,v);if(c==null)continue;S.a[k]=c;S.src[k]=how||((assumed||[]).includes(k)?'assumed':'user');ch.push([FK[k].l,fmt(k,c),S.src[k]==='assumed'?'benchmark':''])}
+ return ch}
+async function ask(text,tier){
+ if(busy)return;
+ S.log.push({r:'u',t:text});S.chips=[];
+ if(mode==='wait'){busy=true;renderLog();await modeReady;busy=false}
+ if(mode!=='ai'){guided(text);return}
+ busy=true;S.turns.push({role:'user',content:text});
+ const turns=S.turns.slice(-16);
+ const input=[{role:'user',content:RULES},...turns.slice(0,-1),{role:'user',content:context()+text}];
+ S.log.push({r:'a',t:'Thinking…',think:1});const bi=S.log.length-1;renderLog();
+ ctl=new AbortController();$('stop').hidden=false;$('send').disabled=true;
+ try{
+  const {text:out}=await sample(input,{modelTier:tier||'quick',cache:false,signal:ctl.signal,onText:({text})=>setBubble(bi,text.split('@@UPDATE@@')[0].trim()||'…')});
+  const [msg,js]=out.split('@@UPDATE@@');S.log[bi].t=(msg||'').trim()||'Done.';S.log[bi].think=0;
+  let u={};try{const j=js||'';u=JSON.parse(j.slice(j.indexOf('{'),j.lastIndexOf('}')+1))}catch(e){}
+  S.log[bi].ch=apply(u.set,u.assumed);S.chips=Array.isArray(u.chips)?u.chips.slice(0,3).map(String):[];
+  S.turns.push({role:'assistant',content:out});
+  if(tier==='default')S.reviewed=1;
+ }catch(e){
+  S.turns.pop();
+  if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e.code)){S.log.splice(bi,1);setMode('guided');busy=false;S.log.pop();ask(text);return}
+  S.log[bi].think=0;
+  S.log[bi].t=e.code==='cancelled'?((e.text||'').split('@@UPDATE@@')[0].trim()||'(stopped)'):e.code==='rate_limited'?'Too many messages for now. Wait a minute and send again.':e.code==='session_expired'?'Your Claude session expired. Sign in again and resend.':'That reply failed. Send your message again.';
+ }finally{busy=false;$('stop').hidden=true;$('send').disabled=false;renderLog();changed()}
+}
+
+/* ---------- guided mode (no Claude) ---------- */
+const GQ={location:'Where is the project? City and county.',product:'Is it for sale or for rent?',units:'How many units?',unitSf:'Average unit size, in net sellable square feet?',land:'What is the land price (USD)?',hardPsf:'Hard construction cost per gross square foot? A GC estimate or recent bid is best.',softPct:'Soft costs as % of hard cost (design, engineering, permits, legal)? Type "default" for 15%.',contPct:'Contingency as % of hard cost? "default" for 5%.',impactPerUnit:'Impact and permit fees per unit? Check the county schedule. "default" for $12,000.',predevMo:'Months of predevelopment (design, permits) before construction starts? "default" for 6.',buildMo:'Months of construction? "default" for 14.',sellMo:'Months to sell out (or lease up) after completion? "default" for 9.',staff:'How many people on your team work on this project? "default" for 1.',staffCost:'Monthly cost per person? "default" for $8,000.',ltc:'Loan-to-cost on the construction loan? "default" for 65%.',rate:'Interest rate on the loan? "default" for 9.5%.',pricePerUnit:'Expected sale price per unit?',rent:'Expected monthly rent per unit?',capRate:'Exit cap rate? "default" for 6%.'};
+function guided(text){
+ const ch=[];
+ if(S.gq){const k=S.gq;const dk=/default|skip|don.?t know|n[aã]o sei|padr[aã]o/i.test(text)&&FK[k].d!=null;
+  const c=dk?FK[k].d:coerce(k,text);
+  if(c==null){S.log.push({r:'a',t:'I need a number for this one. '+GQ[k]});return changed(1)}
+  S.a[k]=c;S.src[k]=dk?'default':'user';ch.push([FK[k].l,fmt(k,c),dk?'default':''])}
+ const next=Object.keys(GQ).find(k=>vis(FK[k])&&!S.src[k]);
+ S.gq=next||null;
+ let t=next?GQ[next]:'';
+ if(!next){R=missing().length?null:calc();t=R?`Your first pro forma is ready: ${money(R.profit)} profit, ${pct(R.moc)} margin on cost, peak equity ${money(R.eqT)}. Tap any value on the right to change it.`:'Done.'}
+ S.log.push({r:'a',t,ch});S.chips=next&&FK[next].d!=null?['default']:[];changed(1)}
+function setMode(m){mode=m;if(m!=='wait')modeOk();if(m==='guided'&&S&&S.log.length===1){S.log[0].t=GREET_G;S.chips=['Start the questions','Load the sample deal'];renderLog()}const el=$('mode');el.className='pill'+(m==='ai'?' ai':'');el.innerHTML='<i></i>'+(m==='ai'?'Agent online':m==='guided'?'Guided questions':'Connecting…');$('reviewBtn').hidden=m!=='ai'}
+
+/* ---------- events ---------- */
+function changed(log){if(log)renderLog();renderModel();
+ if(matchMedia('(max-width:860px)').matches&&!document.body.classList.contains('show-model'))$('tabModel').classList.add('dot')}
+$('f').addEventListener('submit',e=>{e.preventDefault();const t=$('msg').value.trim();if(!t||busy)return;$('msg').value='';S.draft='';autosize();send(t)});
+function send(t){if(/^load (the )?sample/i.test(t)){loadSample();return}ask(t)}
+$('msg').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('f').requestSubmit()}});
+const autosize=()=>{const m=$('msg');m.style.height='auto';m.style.height=Math.min(160,m.scrollHeight)+'px'};
+$('msg').addEventListener('input',()=>{S.draft=$('msg').value;autosize()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!busy)send(b.textContent)});
+$('stop').addEventListener('click',()=>ctl&&ctl.abort());
+function loadSample(){S.a={...SAMPLE};S.src=Object.fromEntries(Object.keys(SAMPLE).map(k=>[k,'sample']));S.gq=null;
+ S.log.push({r:'a',t:'I loaded a sample deal: 16 for-sale townhomes in Lakeland, Polk County. The numbers are illustrative, not market data. Look at the pro forma on the right, then tell me what to change, or ask what drives the margin.'});
+ S.chips=['Why is the margin thin?','What if construction takes 18 months?','Change the price to $589k'];
+ S.turns.push({role:'user',content:'Load the sample deal.'},{role:'assistant',content:'I loaded the illustrative sample deal (16 for-sale townhomes in Lakeland). @@UPDATE@@ {"set":{},"assumed":[],"chips":[]}'});
+ changed(1)}
+$('sampleBtn').addEventListener('click',()=>{if(!busy)loadSample()});
+$('resetBtn').addEventListener('click',()=>{if(busy)return;S=fresh();$('msg').value='';changed(1)});
+$('tabChat').addEventListener('click',()=>{document.body.classList.remove('show-model');$('tabChat').classList.add('on');$('tabModel').classList.remove('on')});
+$('tabModel').addEventListener('click',()=>{document.body.classList.add('show-model');$('tabModel').classList.add('on');$('tabModel').classList.remove('dot');$('tabChat').classList.remove('on');drawChart()});
+$('asm').addEventListener('click',e=>{const b=e.target.closest('button.v');if(!b)return;const k=b.dataset.k,f=FK[k];
+ const cur=S.a[k]!=null?S.a[k]:f.d;let el;
+ if(f.t==='choice'){el=document.createElement('select');el.innerHTML='<option value="for-sale">For sale</option><option value="rental">Rental (build to rent)</option>';el.value=cur||'for-sale'}
+ else{el=document.createElement('input');el.inputMode=f.t==='text'?'text':'decimal';el.value=cur==null?'':f.t==='pct'?+(cur*100).toFixed(3):cur;el.setAttribute('aria-label',f.l)}
+ el.id='edit-'+k;b.replaceWith(el);el.focus();
+ const done=ok=>{if(ok&&el.value!==''){const c=coerce(k,f.t==='pct'&&!/%/.test(el.value)?el.value+'%':el.value);if(c!=null){S.a[k]=c;S.src[k]='edited';S.turns.push({role:'user',content:`(I edited ${k} in the table to ${JSON.stringify(c)}.)`},{role:'assistant',content:'Noted. @@UPDATE@@ {"set":{},"assumed":[],"chips":[]}'})}}renderModel()};
+ el.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();done(1)}if(ev.key==='Escape')done(0)});
+ el.addEventListener(f.t==='choice'?'change':'blur',()=>done(1),{once:true})});
+$('reviewBtn').addEventListener('click',()=>{if(!busy)ask('Please give me a full review of this pro forma: the main risks, which assumptions most need checking, and what you would change before showing it to a lender.','default')});
+function summary(){
+ const L=[`Pro forma summary: ${S.a.name||'project'}${S.a.location?' ('+S.a.location+')':''}`,''];
+ if(R)L.push(`Total cost ${money(R.total)} | Profit ${money(R.profit)} | Margin on cost ${pct(R.moc)} | Peak equity ${money(R.eqT)} | Loan ${money(R.L)} | Equity IRR ${pct(R.lev)} | ${R.N-1} months`,'');
+ L.push('Assumptions (source):');F.filter(vis).forEach(f=>{const v=fmt(f.k,S.a[f.k]??f.d);if(v)L.push(`- ${f.l}: ${v} (${S.src[f.k]?SRC[S.src[f.k]]:'default'})`)});
+ return L.join('\n')}
+$('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary());$('note').textContent='Summary copied. Paste it into your message to Renato (see Contact on the main page).'}catch(e){$('note').textContent='Copy was blocked by the browser.'}});
+new ResizeObserver(()=>drawChart()).observe($('cf'));
+
+/* ---------- boot ---------- */
+function start(d){S=d&&d.a?d:fresh();$('msg').value=S.draft||'';setMode('wait');changed(1);
+ window.claude?.hot?.snapshot?.(()=>S);
+ const t=setTimeout(()=>{if(mode==='wait')setMode('guided')},12000);
+ (window.claude?window.claude.use('sample'):Promise.resolve(null)).then(s=>{clearTimeout(t);sample=s;if(s)setMode('ai');else if(mode==='wait')setMode('guided')}).catch(()=>{clearTimeout(t);setMode('guided')});
+ if(!window.claude){clearTimeout(t);setMode('guided')}}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
