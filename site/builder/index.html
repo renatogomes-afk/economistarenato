@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Renato W. Gomes | Development finance for Florida builders</title>
+<meta name="claude:search" content="A one-page consulting website for a fractional CFO serving small Florida real estate developers. It shows current condo market figures, an illustrative cash and loan scenario chart for a 60-unit condo project, the services offered and the consultant's background. Clean layout in deep teal and coral with bold sans-serif headlines.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 52 52%27%3E%3Crect x=%272%27 y=%2728%27 width=%2711%27 height=%2724%27 fill=%27%230b5a6e%27/%3E%3Crect x=%2715%27 y=%2718%27 width=%2711%27 height=%2734%27 fill=%27%230b5a6e%27/%3E%3Crect x=%2728%27 y=%276%27 width=%2711%27 height=%2746%27 fill=%27%230b5a6e%27/%3E%3Crect x=%2741%27 y=%2722%27 width=%2711%27 height=%2730%27 fill=%27%23d9572b%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Inter+Tight:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1c21);--ink:light-dark(#10262c,#eaf3f5);--mute:light-dark(#555c61,#a7b3ba);--red:light-dark(#d9572b,#ff8a5c);--slate:light-dark(#0b5a6e,#6fc3d6);--panel:light-dark(#e8f2f4,#132a30);--rule:light-dark(#d2e0e3,#24414a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--mute)}}
+a{color:var(--slate)}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:14px}
+h3{font-size:21px;margin-bottom:6px}
+p{max-width:68ch}
+.top{border-bottom:1px solid var(--rule);background:var(--bg)}
+.top .w{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;text-decoration:none;color:var(--ink)}
+.tab{flex:none}
+.brand small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+nav a{color:var(--ink);text-decoration:none;padding:10px 0}
+nav a:hover,nav a:focus-visible{color:var(--red)}
+@media(min-width:900px){.top{position:sticky;top:0;z-index:5}}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;padding-block:48px 56px;align-items:center}
+@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:19px;color:var(--mute);margin:18px 0 24px}
+.btn{display:inline-block;background:var(--red);color:#fff;font-weight:600;text-decoration:none;padding:13px 22px;min-height:44px}
+.btn:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.fig{background:var(--panel);padding:22px 22px 16px}
+.fig h3{font-size:19px}
+.fig .sub{font-size:14px;color:var(--mute);margin:0 0 16px}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;margin:10px 0}
+.row .l{font-size:14px;font-weight:600}
+.track{position:relative;height:44px}
+.bar{position:absolute;left:0;height:18px;display:flex;align-items:center;font-size:13px;color:#fff;padding-left:6px;white-space:nowrap}
+.bar.loan{top:0;background:var(--slate)}
+.bar.sell{top:22px;background:var(--ink);color:var(--bg)}
+.mat{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--red)}
+.axis{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;font-size:13px;color:var(--mute)}
+.axis div{position:relative;height:18px}
+.axis span{position:absolute;transform:translateX(-50%)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:12px}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.note{font-size:13px;color:var(--mute)}
+section{padding-block:56px;border-top:1px solid var(--rule)}
+.band{background:var(--panel)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin:24px 0 8px;border-top:2px solid var(--ink)}
+.kpi{padding:16px 16px 16px 0;border-bottom:1px solid var(--rule)}
+.kpi b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:40px;line-height:1.05}
+.kpi span{font-size:14px;color:var(--mute)}
+.kpi em{font-style:normal;color:var(--red);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;margin-top:24px}
+.svc{border-top:2px solid var(--red);padding-top:14px}
+.svc p{font-size:16px;margin:6px 0}
+.svc .who{font-size:14px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:16px 0}
+th,td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.bad{color:var(--red);font-weight:600}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+.about ul{padding-left:18px;margin:8px 0}.about li{margin:6px 0}
+footer{border-top:2px solid var(--ink);padding:28px 0 60px;font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.bar{transition:width .4s}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="w">
+    <a class="brand" href="#top"><svg class="tab" viewBox="0 0 52 52" width="34" height="34" aria-hidden="true"><rect x="2" y="28" width="11" height="24" fill="var(--slate)"/><rect x="15" y="18" width="11" height="34" fill="var(--slate)"/><rect x="28" y="6" width="11" height="46" fill="var(--slate)"/><rect x="41" y="22" width="11" height="30" fill="var(--red)"/></svg><span>Renato W. Gomes<small>Development finance for Florida builders</small></span></a>
+    <nav>
+      <a href="#market">Market</a><a href="#case">Case study</a><a href="#problems">Problems</a><a href="#services">Services</a><a href="#cpas">For CPAs</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="w">
+    <div>
+      <h1>Know how long your cash lasts before your lender asks.</h1>
+      <p class="lead">I build and run the numbers for small Florida developers with one to five projects: cash flow by project, sales-pace scenarios, lender and investor packages. Fractional CFO work, at a fraction of a full-time hire.</p>
+      <a class="btn" href="#contact">Send me one project's pro forma</a>
+      <p class="note" style="margin-top:12px">I return a cash diagnostic with three scenarios within one week.</p>
+    </div>
+    <figure class="fig" style="margin:0" aria-label="Illustrative chart: months until the construction loan is repaid and until the last unit closes, for three sales-pace scenarios, compared with a loan maturity at month 24.">
+      <h3>At 1.5 sales a month, the loan outlives its maturity</h3>
+      <p class="sub">Illustrative 60-unit condo, 18-month build, loan maturing at month 24</p>
+      <div id="chart"></div>
+      <div class="axis"><span></span><div id="ticks"></div></div>
+      <div class="key"><span><i style="background:var(--slate)"></i>Loan fully repaid</span><span><i style="background:var(--ink)"></i>Last unit closes</span><span><i style="background:var(--red)"></i>Loan maturity</span></div>
+      <p class="note">Sample numbers for illustration, not a real project. Assumptions in the case study below.</p>
+    </figure>
+  </div>
+</div>
+
+<main>
+<section id="market" class="band">
+  <div class="w">
+    <h2>The Florida condo cycle has turned</h2>
+    <p>Inventory is building, sales are slowing, and the assumptions in pro formas written two years ago no longer hold. Insurance and property tax are moving too.</p>
+    <div class="kpis">
+      <div class="kpi"><b>8.0</b><span>Months of condo supply statewide, October 2026 <em>(up from 7.7)</em></span></div>
+      <div class="kpi"><b>61,983</b><span>Condos and townhouses listed for sale, October 2026</span></div>
+      <div class="kpi"><b>−11.9%</b><span>Pending condo sales vs. October 2025</span></div>
+      <div class="kpi"><b>$250K</b><span>Non-school homestead exemption from 2028 under Amendment 3 ($150K in 2027)</span></div>
+    </div>
+    <p class="note">Sources: <a href="https://www.floridarealtors.org/news-media/news-articles/2026/11/florida-condo-sales-dip-october-stay-ahead-2025">Florida Realtors, November 2026</a>; <a href="https://cbs12.com/news/local/florida-amendment-3-what-a-yes-or-no-vote-means-for-homeowners-and-local-services">CBS12 on Amendment 3</a>.</p>
+  </div>
+</section>
+
+<section id="case">
+  <div class="w">
+    <h2>Case study: one project, three sales paces</h2>
+    <p>A hypothetical 60-unit condo in the Tampa Bay area. Average price $450,000, total cost $21.6 million, construction loan for 65% of cost at 9%, 18-month build, loan maturing at month 24. 24 units (40%) are presold and close at completion; each closing repays $405,000 of the loan. Selling costs are 6% of price. After completion, each unsold unit costs $1,200 a month (association dues, tax, insurance) plus $40,000 a month of overhead and marketing. The stress case also cuts prices on unsold units by 7%.</p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Scenario</th><th>Units sold per month after completion</th><th>Loan repaid (month)</th><th>Last unit closes (month)</th><th>Carrying cost after completion</th><th>Developer profit</th><th>Return on equity</th></tr></thead>
+        <tbody id="tbl"></tbody>
+      </table>
+    </div>
+    <p>What it shows: presales protect the loan but not the equity. In the stress case the lender is still owed money after maturity, which means an extension fee or a refinancing conversation, and the developer's profit falls by about two-thirds, from $3.3 million to $1.1 million. A monthly model shows that gap months ahead, while there is still time to adjust pricing, release equity or talk to the bank.</p>
+    <p class="note">Illustrative model with simplified assumptions: interest during construction is inside total cost; after completion, interest accrues monthly on the outstanding balance, plus the holding costs above. A real engagement uses the project's own budget, draw schedule, loan terms and sales data.</p>
+  </div>
+</section>
+
+<section id="problems">
+  <div class="w">
+    <h2>What is squeezing small developers now</h2>
+    <div class="cols">
+      <div class="svc"><h3>Costs moved after the budget closed</h3><p>Construction input prices rose 8.9% in the year to August 2026, with steel up 23% and aluminum up 27%. 55% of contractors delayed, cancelled or scaled back a project in six months.</p><p class="who"><a href="https://www.agc.org/news/2026/09/10/construction-input-costs-climb-89-between-august-2025-and-august-2026-association-survey-finds-war">AGC, September 2026</a></p></div>
+      <div class="svc"><h3>Draws stall on paperwork</h3><p>Slow and disputed payments cost U.S. construction an estimated $437 billion a year. One missing lien waiver can hold up the contractor's pay application, your draw and the lender's funding.</p><p class="who"><a href="https://www.mannpublications.com/mannreport/2026/12/01/slow-payments-cost-u-s-construction-an-estimated-437-billion-a-year-rabbet-report-finds/">Rabbet report, December 2026</a></p></div>
+      <div class="svc"><h3>Lenders are pickier, and insurance is part of the price</h3><p>Lenders are stress-testing construction loans. Their insurance requirements can cost more than the rate difference: one Miami developer chose a lender with flexible insurance terms and saved $600 to $700 per unit.</p><p class="who"><a href="https://commercialobserver.com/2026/09/rates-construction-costs-development-financing/">Commercial Observer, September 2026</a>; <a href="https://www.bisnow.com/news/south-florida/capital-markets/developers-skip-out-on-lenders-not-willing-to-budge-on-insurance-policies-132289">Bisnow, December 2025</a></p></div>
+      <div class="svc"><h3>Labor shortages turn into carrying costs</h3><p>42% of contractors blame worker shortages for project delays, and 42% in the South report effects of immigration enforcement. Every month of delay adds interest and holding costs.</p><p class="who"><a href="https://www.agc.org/news/2026/09/03/construction-workforce-shortages-remain-acute-despite-soft-market-conditions-data-centers-strain">AGC, September 2026</a></p></div>
+    </div>
+    <p class="note" style="margin-top:18px">In a survey of 505 owners and developers, only 24% said they had the right skills for financial controls and reporting (<a href="https://www.bisnow.com/news/national/construction-development/most-construction-projects-over-budget-idc-survey-finds-109849">IDC for Procore, 2021</a>).</p>
+  </div>
+</section>
+
+<section id="services" class="band">
+  <div class="w">
+    <h2>Services</h2>
+    <p>I work with your CPA and your lender. Your CPA keeps the books and files the taxes; I look forward: cash, scenarios, lenders and decisions.</p>
+    <div class="cols">
+      <div class="svc">
+        <h3>1. Cash diagnostic</h3>
+        <p>One project, one week, fixed fee. Your pro forma rebuilt as a monthly cash model: cost to complete, buyer deposits and what they can legally fund, three sales-pace scenarios, and the cost of each month of delay, tested against your loan terms.</p>
+        <p class="who">Where to start. For a developer heading into a lender meeting or a slow sales quarter.</p>
+      </div>
+      <div class="svc">
+        <h3>2. Fractional CFO</h3>
+        <p>Monthly. Budget-to-actual and cost to complete by project, the draw package checked before it goes to the lender, covenant tracking, and the investor update, ready to send.</p>
+        <p class="who">For developers with one to five active projects and no full-time finance lead.</p>
+      </div>
+      <div class="svc">
+        <h3>3. Financing and refinancing</h3>
+        <p>Lender package, side-by-side comparison of term sheets including the insurance each lender requires, and extension or refinancing models when the schedule slips.</p>
+        <p class="who">Per transaction. For a new construction loan, an extension or a recapitalization.</p>
+      </div>
+      <div class="svc">
+        <h3>4. Foreign investor returns</h3>
+        <p>Net return to Brazilian and Latin American investors under each ownership structure, with Florida transfer taxes and U.S. and home-country taxes in the model. U.S. tax assumptions reviewed by a partner CPA.</p>
+        <p class="who">For projects raising equity abroad. In English, Portuguese and Spanish.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cpas">
+  <div class="w">
+    <h2>For CPA firms</h2>
+    <p>Your developer clients need forward-looking cash and lender work that does not fit a tax and accounting engagement. I handle that part and send the books, the taxes and the attest work back to you. Referral and co-delivery arrangements available.</p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="w about">
+    <div>
+      <h2>About</h2>
+      <p>I am an economist with 15 years in investment banking, asset management and corporate finance advisory. I have built valuation and M&amp;A models, restructured debt for a hospital, and set up FP&amp;A and dashboards for mid-sized companies.</p>
+      <ul>
+        <li>Economics, FGV EPGE (Brazil)</li>
+        <li>BTG Pactual, asset management (2011–2013) and private banking (2013–2015)</li>
+        <li>Partner at WGSA since 2015: sell-side M&amp;A, valuation, debt restructuring, FP&amp;A</li>
+        <li>English, Portuguese and Spanish</li>
+      </ul>
+    </div>
+    <div>
+      <h2>How I work</h2>
+      <p>I am based in Brazil, at most one hour from Eastern Time, so we work in the same business day. Weekly video calls, shared files, and visits to Florida for key meetings.</p>
+      <p>I am not a U.S. CPA, attorney or appraiser, and I do not sign tax returns, audits or appraisals. U.S. tax matters are reviewed by your CPA or a partner CPA.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="band">
+  <div class="w">
+    <h2>Start with one project</h2>
+    <p>Send the pro forma and the current budget of one project. Within a week you get a monthly cash model, three scenarios and a short list of what to watch. If it is useful, we talk about what comes next.</p>
+    <p class="note">Contact details to be added before launch.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <p>Market data: <a href="https://www.floridarealtors.org/news-media/news-articles/2026/11/florida-condo-sales-dip-october-stay-ahead-2025">Florida Realtors</a>, <a href="https://cbs12.com/news/local/florida-amendment-3-what-a-yes-or-no-vote-means-for-homeowners-and-local-services">CBS12</a>, accessed December 2026. The case study is illustrative and uses hypothetical numbers.</p>
+    <p>Financial analysis only. Not tax, legal, appraisal or investment advice.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const units=60, price=450000, cost=21.6e6, loan0=0.65*cost, eq=cost-loan0, rate=0.09/12, pre=24, repay=405000, sellCost=0.06, done=18, maturity=24, maxM=44;
+  const sc=[
+    {n:'Base',pace:6,cut:0},
+    {n:'Slow',pace:3,cut:0},
+    {n:'Stress',pace:1.5,cut:0.07}
+  ];
+  const fmt=v=>'$'+(v/1e6).toFixed(2)+'M';
+  const run=s=>{
+    let bal=loan0, sold=0, rev=0, interest=0, m=done, repaidAt=null, last=null, carry=0;
+    const close=(k,p)=>{for(let i=0;i<k&&sold<units;i++){sold++;const net=p*(1-sellCost);rev+=net;const r=Math.min(bal,repay);bal-=r;}};
+    close(pre,price);
+    if(bal<=0&&repaidAt===null)repaidAt=m;
+    while(sold<units){
+      m++;
+      interest+=bal*rate+(units-sold)*1200+40000;
+      carry+=s.pace;const k=Math.floor(carry);carry-=k;
+      close(k,price*(1-s.cut));
+      if(bal<=0&&repaidAt===null)repaidAt=m;
+    }
+    last=m;
+    const profit=rev-cost-interest;
+    return {...s,repaidAt,last,interest,profit,roe:profit/eq};
+  };
+  const res=sc.map(run);
+  const pct=v=>(v/maxM*100).toFixed(1)+'%';
+  document.getElementById('chart').innerHTML=res.map(r=>`<div class="row"><div class="l">${r.n}</div><div class="track"><div class="bar loan" style="width:${pct(r.repaidAt)}">${r.repaidAt}</div><div class="bar sell" style="width:${pct(r.last)}">${r.last}</div><div class="mat" style="left:${pct(maturity)}"></div></div></div>`).join('');
+  document.getElementById('ticks').innerHTML=[0,12,18,24,36,44].map(t=>`<span style="left:${pct(t)}">${t===44?'month 44':t}</span>`).join('');
+  document.getElementById('tbl').innerHTML=res.map(r=>`<tr><td>${r.n}${r.cut?' (prices −7%)':''}</td><td>${r.pace}</td><td class="${r.repaidAt>maturity?'bad':''}">${r.repaidAt}</td><td>${r.last}</td><td>${fmt(r.interest)}</td><td>${fmt(r.profit)}</td><td>${(r.roe*100).toFixed(0)}%</td></tr>`).join('');
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body>
+</html>
