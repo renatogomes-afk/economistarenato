@@ -73,6 +73,24 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
 @media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
 .about ul{padding-left:18px;margin:8px 0}.about li{margin:6px 0}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:26px 0 8px;counter-reset:ph}
+@media(max-width:760px){.phases{grid-template-columns:minmax(0,1fr)}}
+.ph{position:relative;padding:18px 22px 18px 0;border-top:6px solid var(--slate)}
+.ph:nth-child(2){border-top-color:color-mix(in srgb,var(--slate) 60%,var(--bg))}
+.ph:last-child{border-top-color:var(--red)}
+.ph .when{font-size:13px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.ph h3{margin:4px 0 8px}
+.ph ul{margin:0;padding-left:18px;font-size:15px}.ph li{margin:4px 0}
+.ph .you{font-size:14px;color:var(--mute);margin-top:10px}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:18px 0 8px}
+.ind{background:var(--bg);border:1px solid var(--rule);border-left:6px solid var(--g);padding:12px 14px}
+.ind b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:26px;line-height:1.1}
+.ind span{font-size:14px;color:var(--mute)}
+.ind small{display:block;font-size:13px;margin-top:4px;font-weight:600;color:var(--g)}
+.ok{--g:light-dark(#1d7a4a,#5fd39a)}.watch{--g:light-dark(#a86a00,#f0b440)}.act{--g:var(--red)}
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;margin:16px 0 0;border-top:2px solid var(--ink)}
+.cal div{padding:12px 14px 12px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.cal b{display:block;font-size:13px;color:var(--red)}
 footer{border-top:2px solid var(--ink);padding:28px 0 60px;font-size:14px;color:var(--mute)}
 @media(prefers-reduced-motion:no-preference){.bar{transition:width .4s}}
 </style>
@@ -83,7 +101,7 @@ footer{border-top:2px solid var(--ink);padding:28px 0 60px;font-size:14px;color:
   <div class="w">
     <a class="brand" href="#top"><svg class="tab" viewBox="0 0 52 52" width="34" height="34" aria-hidden="true"><rect x="2" y="28" width="11" height="24" fill="var(--slate)"/><rect x="15" y="18" width="11" height="34" fill="var(--slate)"/><rect x="28" y="6" width="11" height="46" fill="var(--slate)"/><rect x="41" y="22" width="11" height="30" fill="var(--red)"/></svg><span>Renato W. Gomes<small>Development finance for Florida builders</small></span></a>
     <nav>
-      <a href="#market">Market</a><a href="#case">Case study</a><a href="#problems">Problems</a><a href="#services">Services</a><a href="#cpas">For CPAs</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a href="#market">Market</a><a href="#case">Case study</a><a href="#problems">Problems</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#cpas">For CPAs</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -157,7 +175,7 @@ footer{border-top:2px solid var(--ink);padding:28px 0 60px;font-size:14px;color:
     <div class="cols">
       <div class="svc">
         <h3>1. Cash diagnostic</h3>
-        <p>One project, one week, fixed fee. Your pro forma rebuilt as a monthly cash model: cost to complete, buyer deposits and what they can legally fund, three sales-pace scenarios, and the cost of each month of delay, tested against your loan terms.</p>
+        <p>One project, two weeks, fixed fee. Your pro forma rebuilt as a monthly cash model: cost to complete, buyer deposits and what they can legally fund, three sales-pace scenarios, and the cost of each month of delay, tested against your loan terms.</p>
         <p class="who">Where to start. For a developer heading into a lender meeting or a slow sales quarter.</p>
       </div>
       <div class="svc">
@@ -175,6 +193,56 @@ footer{border-top:2px solid var(--ink);padding:28px 0 60px;font-size:14px;color:
         <p>Net return to Brazilian and Latin American investors under each ownership structure, with Florida transfer taxes and U.S. and home-country taxes in the model. U.S. tax assumptions reviewed by a partner CPA.</p>
         <p class="who">For projects raising equity abroad. In English, Portuguese and Spanish.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="w">
+    <h2>How it works</h2>
+    <p>You send documents you already have. You get a clear view of your cash every week and a short list of decisions every month. Your time: about two hours a month plus one meeting.</p>
+    <div class="phases">
+      <div class="ph">
+        <div class="when">Weeks 1–2 · fixed fee</div>
+        <h3>Cash diagnostic</h3>
+        <ul><li>Your project rebuilt as a monthly cash model</li><li>Base, slow-sales and stress scenarios</li><li>How many months of cash you have, and when the lender becomes a problem</li><li>Ten actions, ranked, each with an owner</li></ul>
+        <p class="you">You send: budget, schedule, loan agreement, last three draws, bank statements, sales contracts.</p>
+      </div>
+      <div class="ph">
+        <div class="when">Month 1</div>
+        <h3>Setup</h3>
+        <ul><li>Weekly cash report and dashboard built around your project</li><li>First draw package and lender report</li><li>Monthly calendar agreed with you, your CPA and your lender</li></ul>
+        <p class="you">You give: read-only access to bank and construction software. Never passwords by email.</p>
+      </div>
+      <div class="ph">
+        <div class="when">Every month</div>
+        <h3>Fractional CFO</h3>
+        <ul><li>13-week cash forecast, updated every Monday</li><li>Budget-to-actual and cost to complete</li><li>Lender package checked before it goes out</li><li>Quarterly investor update, in English or Portuguese</li></ul>
+        <p class="you">You get: one page every week, one report and one 45-minute meeting every month.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:40px">What you see every Monday</h3>
+    <p class="note">Illustrative dashboard for the 60-unit condo in the case study, month 12 of construction. Each indicator has a written limit; red means a decision this month.</p>
+    <div class="dash">
+      <div class="ind act"><b>7 / 3 months</b><span>Cash runway, base / stress</span><small>Act: below 4 months in stress</small></div>
+      <div class="ind act"><b>$8.4M vs $7.9M</b><span>Cost to complete vs undrawn loan</span><small>Act: $0.5M gap to fund</small></div>
+      <div class="ind act"><b>24 of 30</b><span>Presales vs pace needed to repay on time</span><small>Act: 6 sales behind</small></div>
+      <div class="ind watch"><b>61% vs 55%</b><span>Budget spent vs work complete</span><small>Watch: spending ahead of progress</small></div>
+      <div class="ind watch"><b>$310k · 38%</b><span>Contingency left</span><small>Watch: under 40%</small></div>
+      <div class="ind watch"><b>5 months</b><span>Interest reserve left</span><small>Watch: under 6 months</small></div>
+      <div class="ind ok"><b>12 months</b><span>To loan maturity</span><small>OK</small></div>
+      <div class="ind ok"><b>$2.2M</b><span>Buyer deposits in escrow, reconciled to contracts</span><small>OK</small></div>
+    </div>
+
+    <h3 style="margin-top:40px">The monthly rhythm</h3>
+    <div class="cal">
+      <div><b>Every Monday</b>Cash forecast and dashboard</div>
+      <div><b>Day 5</b>Statements, draw and books received</div>
+      <div><b>Day 8</b>Budget-to-actual, cost to complete</div>
+      <div><b>Day 10</b>Lender package ready</div>
+      <div><b>Day 15</b>45-minute meeting: three decisions</div>
+      <div><b>Quarterly</b>Scenarios refreshed, investor update</div>
     </div>
   </div>
 </section>
