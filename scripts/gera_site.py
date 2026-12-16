@@ -212,6 +212,23 @@ def pagina_inicio():
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Renato W. Gomes</title>
+<meta name="description" content="Renato W. Gomes, economista.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Renato W. Gomes">
+<meta property="og:title" content="Renato W. Gomes">
+<meta property="og:description" content="Renato W. Gomes, economista.">
+<meta property="og:url" content="https://economistarenato.com.br/">
+<meta property="og:image" content="https://economistarenato.com.br/assets/og/capa.png">
+<meta property="og:image:secure_url" content="https://economistarenato.com.br/assets/og/capa.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de Renato W. Gomes: quatro barras de gráfico formando um prédio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Renato W. Gomes">
+<meta name="twitter:description" content="Renato W. Gomes, economista.">
+<meta name="twitter:image" content="https://economistarenato.com.br/assets/og/capa.png">
+<link rel="apple-touch-icon" href="https://economistarenato.com.br/assets/og/icone-512.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 52 52%27%3E%3Crect x=%272%27 y=%2728%27 width=%2711%27 height=%2724%27 fill=%27%230b5a6e%27/%3E%3Crect x=%2715%27 y=%2718%27 width=%2711%27 height=%2734%27 fill=%27%230b5a6e%27/%3E%3Crect x=%2728%27 y=%276%27 width=%2711%27 height=%2746%27 fill=%27%230b5a6e%27/%3E%3Crect x=%2741%27 y=%2722%27 width=%2711%27 height=%2730%27 fill=%27%23d9572b%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&display=swap" rel="stylesheet">
