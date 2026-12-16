@@ -22,8 +22,9 @@ verificável, sempre visível para o leitor.
 
 ---
 
-**Capa + uma página por interesse (24/11/2026, em revisão):** a raiz é uma capa enigmática (marca, uma frase e
-três portas), não divulgada. O marketing vai direto para cada página de entrada, que precisa funcionar sozinha:
+**Capa + uma página por interesse (24/11/2026, em revisão):** desde 16/12/2026 a raiz é só uma capa com o logo de prédio
+de barras do /builder e o nome, sem nenhum link (o domínio é de testes; as páginas vivem em subcaminhos). `/builder/` é
+o site de development finance para incorporadores da Flórida: cópia estática com `noindex`, fora do `gera_site.py`. O marketing vai direto para cada página de entrada, que precisa funcionar sozinha:
 `/tech/` (agentes de IA para PMEs, com o contato), `/historia/` (livros comentados: Leituras) e `/economia/`
 (periódicos: Arquivo). As páginas internas continuam em `/arquivo/` e `/leituras/`. `/servicos/` redireciona
 para `/tech/`. `/bitcoin/` é o piloto público de análise técnica, em cinco páginas (24/11/2026): painel ao vivo (`/bitcoin/`),
