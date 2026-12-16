@@ -3,11 +3,7 @@
  "ultima_checagem": "2026-12-16",
  "situacao": "ok",
  "checagem_erros": [
-  "ibge_municipios: HTTP 403",
-  "ppm_bovinos: HTTP 403",
-  "embargos: ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'dadosabertos.ibama.gov.br\\', port=443): Max retries exceeded with url: /dados/SIFISC/termo_embargo/termo_embargo/termo_embargo_csv.zip (Caused by NameResolutionError(\"HTTPSConnection(host=\\'dadosabertos.ibama.gov.br\\', port=443): Fa",
-  "asv: HTTP 403",
-  "car: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='geoserver.car.gov.br', port=443): Max retries exceeded with url: /geoserver/sicar/ows?service=WFS&request=GetCapabilities (Caused by ConnectTimeoutError(<HTTPSConnection(host='geoserver.car.gov.br', port=443) at 0x7a7025cddbe0>, 'Connectio"
+  "embargos: ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'dadosabertos.ibama.gov.br\\', port=443): Max retries exceeded with url: /dados/SIFISC/termo_embargo/termo_embargo/termo_embargo_csv.zip (Caused by NameResolutionError(\"HTTPSConnection(host=\\'dadosabertos.ibama.gov.br\\', port=443): Fa"
  ],
  "corte_eudr": "2020-12-31",
  "anos": {
