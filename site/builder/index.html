@@ -111,6 +111,15 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 .cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;margin:16px 0 0;border-top:2px solid var(--ink)}
 .cal div{padding:12px 14px 12px 0;border-bottom:1px solid var(--rule);font-size:15px}
 .cal b{display:block;font-size:13px;color:var(--red)}
+.dgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:24px}
+@media(max-width:980px){.dgs{grid-template-columns:minmax(0,1fr)}}
+.dg h3{border-top:3px solid var(--ink);padding-top:10px;font-size:17px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.dq{list-style:none;margin:0;padding:0}
+.dq li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.qn{width:28px;height:28px;border-radius:50%;background:var(--slate);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.dq h4{font-family:"Inter Tight",Inter,sans-serif;font-size:19px;line-height:1.2;margin:2px 0 6px}
+.dq .why{font-size:14px;color:var(--mute);margin:0 0 6px}
+.dq .get{font-size:15px;margin:0}
 footer{border-top:2px solid var(--ink);padding:28px 0 60px;font-size:14px;color:var(--mute)}
 @media(prefers-reduced-motion:no-preference){.bar{transition:width .4s}}
 </style>
@@ -121,7 +130,7 @@ footer{border-top:2px solid var(--ink);padding:28px 0 60px;font-size:14px;color:
   <div class="w">
     <a class="brand" href="#top"><svg class="tab" viewBox="0 0 52 52" width="34" height="34" aria-hidden="true"><rect x="2" y="28" width="11" height="24" fill="var(--slate)"/><rect x="15" y="18" width="11" height="34" fill="var(--slate)"/><rect x="28" y="6" width="11" height="46" fill="var(--slate)"/><rect x="41" y="22" width="11" height="30" fill="var(--red)"/></svg><span>Renato W. Gomes<small>Development finance for Florida builders</small></span></a>
     <nav>
-      <a href="#market">Market</a><a href="#case">Case study</a><a href="#problems">Problems</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#cpas">For CPAs</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a href="#market">Market</a><a href="#case">Case study</a><a href="#problems">Problems</a><a href="#decisions">Decisions</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#cpas">For CPAs</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -188,6 +197,14 @@ footer{border-top:2px solid var(--ink);padding:28px 0 60px;font-size:14px;color:
   </div>
 </section>
 
+<section id="decisions">
+  <div class="w">
+    <h2>Ten decisions I help you make</h2>
+    <p>The dashboard is the tool. What you pay for is a better answer to the questions that decide whether a project makes money in today's Florida market.</p>
+    <div class="dgs"><div class="dg"><h3>Before you build</h3><ol class="dq"><li><span class="qn">1</span><div><h4>Do the numbers still work at today's costs?</h4><p class="why">Input prices rose 8.9% in a year, steel 23%. <a href="https://www.agc.org/news/2026/09/10/construction-input-costs-climb-89-between-august-2025-and-august-2026-association-survey-finds-war">AGC</a></p><p class="get"><b>You get:</b> Your pro forma re-run at current costs and rates, with the price or scope that makes it work.</p></div></li><li><span class="qn">2</span><div><h4>Which lender's offer is really the cheapest?</h4><p class="why">Insurance terms can cost more than the rate gap: $600 to $700 per unit in one Miami deal. <a href="https://www.bisnow.com/news/south-florida/capital-markets/developers-skip-out-on-lenders-not-willing-to-budge-on-insurance-policies-132289">Bisnow</a></p><p class="get"><b>You get:</b> Term sheets compared on all-in cost: rate, fees, insurance, guarantees and extension terms.</p></div></li><li><span class="qn">3</span><div><h4>How much personal guarantee should I give?</h4><p class="why">Lenders are stress-testing construction loans. <a href="https://commercialobserver.com/2026/09/rates-construction-costs-development-financing/">Commercial Observer</a></p><p class="get"><b>You get:</b> Options priced side by side: partial or burn-off guarantee, more equity, a different lender.</p></div></li></ol></div><div class="dg"><h3>While you build</h3><ol class="dq"><li><span class="qn">4</span><div><h4>Why is my draw taking so long?</h4><p class="why">Slow and disputed payments cost U.S. construction $437 billion a year. <a href="https://www.mannpublications.com/mannreport/2026/12/01/slow-payments-cost-u-s-construction-an-estimated-437-billion-a-year-rabbet-report-finds/">Rabbet</a></p><p class="get"><b>You get:</b> A draw package that matches the inspector, the title update and the lien waivers on the first try.</p></div></li><li><span class="qn">5</span><div><h4>Is my contractor billing ahead of the work?</h4><p class="why">Only 24% of owners and developers say they have the skills for financial controls. <a href="https://www.bisnow.com/news/national/construction-development/most-construction-projects-over-budget-idc-survey-finds-109849">IDC for Procore</a></p><p class="get"><b>You get:</b> Billing checked line by line against progress before you approve it.</p></div></li><li><span class="qn">6</span><div><h4>Will my contingency last until completion?</h4><p class="why">Ground-up projects usually carry about 5%; 25% of projects on one platform overrun. <a href="https://rabbet.com/blog/real-estate-development-how-much-contingency-do-i-need">Rabbet</a></p><p class="get"><b>You get:</b> Contingency tracked by use, with a forecast to completion and an early warning.</p></div></li><li><span class="qn">7</span><div><h4>What does each month of delay cost me?</h4><p class="why">42% of contractors blame labor shortages for delays. <a href="https://www.agc.org/news/2026/09/03/construction-workforce-shortages-remain-acute-despite-soft-market-conditions-data-centers-strain">AGC</a></p><p class="get"><b>You get:</b> The cost of a month: interest, holding costs, insurance, and the effect on your maturity date.</p></div></li><li><span class="qn">8</span><div><h4>How much of my buyers' deposits can I use?</h4><p class="why">Above 10% of the price can fund construction only if the contract allows, and never interest or marketing. <a href="https://www.flsenate.gov/Laws/Statutes/2025/718.202">Florida Statutes 718.202</a></p><p class="get"><b>You get:</b> Deposits reconciled to contracts, with what can legally be used and when.</p></div></li></ol></div><div class="dg"><h3>When you sell or refinance</h3><ol class="dq"><li><span class="qn">9</span><div><h4>Cut prices, hold, sell in bulk or rent?</h4><p class="why">Florida condo supply is at 8 months; pending sales fell 11.9% in October. <a href="https://www.floridarealtors.org/news-media/news-articles/2026/11/florida-condo-sales-dip-october-stay-ahead-2025">Florida Realtors</a></p><p class="get"><b>You get:</b> Each exit modeled on cash, loan payoff and investor return, so the choice is a number, not a guess.</p></div></li><li><span class="qn">10</span><div><h4>Extend or refinance before the loan matures?</h4><p class="why">13 South Florida development sites were in foreclosure or bankruptcy in late 2025, mostly financed by private lenders. <a href="https://therealdeal.com/miami/2025/12/01/a-slew-of-south-florida-dev-sites-are-in-distress/">The Real Deal</a></p><p class="get"><b>You get:</b> A refinancing package and an extension case ready months before maturity, not weeks.</p></div></li></ol></div></div>
+  </div>
+</section>
+
 <section id="services" class="band">
   <div class="w">
     <h2>Services</h2>
@@ -196,22 +213,22 @@ footer{border-top:2px solid var(--ink);padding:28px 0 60px;font-size:14px;color:
       <div class="svc">
         <h3>1. Cash diagnostic</h3>
         <p>One project, two weeks, fixed fee. Your pro forma rebuilt as a monthly cash model: cost to complete, buyer deposits and what they can legally fund, three sales-pace scenarios, and the cost of each month of delay, tested against your loan terms.</p>
-        <p class="who">Where to start. For a developer heading into a lender meeting or a slow sales quarter.</p>
+        <p class="who"><b>Result:</b> you know how many months you have and the ten moves that buy more. Where to start, before a lender meeting or a slow sales quarter.</p>
       </div>
       <div class="svc">
         <h3>2. Fractional CFO</h3>
         <p>Monthly. Budget-to-actual and cost to complete by project, the draw package checked before it goes to the lender, covenant tracking, and the investor update, ready to send.</p>
-        <p class="who">For developers with one to five active projects and no full-time finance lead.</p>
+        <p class="who"><b>Result:</b> draws approved without back-and-forth, no surprises for your lender, three decisions on your desk each month. For one to five active projects and no full-time finance lead.</p>
       </div>
       <div class="svc">
         <h3>3. Financing and refinancing</h3>
         <p>Lender package, side-by-side comparison of term sheets including the insurance each lender requires, and extension or refinancing models when the schedule slips.</p>
-        <p class="who">Per transaction. For a new construction loan, an extension or a recapitalization.</p>
+        <p class="who"><b>Result:</b> the cheapest money on terms you can live with, and extensions negotiated before the lender has leverage. Per transaction.</p>
       </div>
       <div class="svc">
         <h3>4. Foreign investor returns</h3>
         <p>Net return to Brazilian and Latin American investors under each ownership structure, with Florida transfer taxes and U.S. and home-country taxes in the model. U.S. tax assumptions reviewed by a partner CPA.</p>
-        <p class="who">For projects raising equity abroad. In English, Portuguese and Spanish.</p>
+        <p class="who"><b>Result:</b> investors see what they actually take home, before they commit. In English, Portuguese and Spanish.</p>
       </div>
     </div>
   </div>
