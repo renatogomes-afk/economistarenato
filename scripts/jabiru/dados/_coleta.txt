@@ -1,8 +1,9 @@
 Coleta do mês já feita em 2026-12-15 - só checando as fontes.
 mb_desmatamento 206
-ibge_municipios 403
-ppm_bovinos 403
-asv 403
+ibge_municipios 200
+ppm_bovinos 200
+asv 200
 prodes-cerrado-nb 200
 prodes-pantanal-nb 200
 prodes-mata-atlantica-nb 200
+car ok
