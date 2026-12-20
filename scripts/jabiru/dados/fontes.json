@@ -1,6 +1,6 @@
 {
  "gerado_em": "2026-12-15",
- "ultima_checagem": "2026-12-19",
+ "ultima_checagem": "2026-12-20",
  "situacao": "ok",
  "checagem_erros": [
   "embargos: ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'dadosabertos.ibama.gov.br\\', port=443): Max retries exceeded with url: /dados/SIFISC/termo_embargo/termo_embargo/termo_embargo_csv.zip (Caused by NameResolutionError(\"HTTPSConnection(host=\\'dadosabertos.ibama.gov.br\\', port=443): Fa"
