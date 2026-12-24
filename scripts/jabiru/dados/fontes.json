@@ -1,10 +1,10 @@
 {
  "gerado_em": "2026-12-15",
- "ultima_checagem": "2026-12-23",
+ "ultima_checagem": "2026-12-24",
  "situacao": "ok",
  "checagem_erros": [
   "embargos: HTTP 403",
-  "car: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='geoserver.car.gov.br', port=443): Max retries exceeded with url: /geoserver/sicar/ows?service=WFS&request=GetCapabilities (Caused by ConnectTimeoutError(<HTTPSConnection(host='geoserver.car.gov.br', port=443) at 0x7f3b07ce5250>, 'Connectio"
+  "car: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='geoserver.car.gov.br', port=443): Max retries exceeded with url: /geoserver/sicar/ows?service=WFS&request=GetCapabilities (Caused by ConnectTimeoutError(<HTTPSConnection(host='geoserver.car.gov.br', port=443) at 0x7f37ef2e4fe0>, 'Connectio"
  ],
  "corte_eudr": "2020-12-31",
  "anos": {
