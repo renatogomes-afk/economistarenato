@@ -6,17 +6,9 @@
 # Rodado à mão, também grava a prévia do dia em curso.
 name: Bitcoin - boletim diário
 
+# Pausado em 14/12/2026 (site em reformulação, /bitcoin fora do ar): sem agendamento, só roda à mão.
+# Para religar, devolver o bloco "schedule" (e o "push" do teste dos sinais) do histórico do git.
 on:
-  schedule:
-    - cron: "17 0 * * *"
-    - cron: "47 1 * * *"
-    - cron: "17 3 * * *"
-    - cron: "47 6 * * *"
-    - cron: "17 12 * * *"
-    - cron: "37 14 * * *"
-    - cron: "37 15 * * *"
-    - cron: "37 16 * * *"
-    - cron: "37 17 * * *"
   workflow_dispatch:
     inputs:
       teste_mercado:
