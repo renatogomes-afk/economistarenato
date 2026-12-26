@@ -22,8 +22,9 @@ verificável, sempre visível para o leitor.
 
 ---
 
-**Capa + uma página por interesse (24/11/2026, em revisão):** desde 16/12/2026 a raiz é só uma capa com o logo de prédio
-de barras do /builder e o nome, sem nenhum link (o domínio é de testes; as páginas vivem em subcaminhos). `/builder/` é
+**Capa + uma página por interesse (24/11/2026, em revisão):** desde 26/12/2026 a raiz é o site do serviço de escritório
+(orçamento, fatura, lembretes, prestação de contas) para empresas de brasileiros na Flórida, no lugar da capa só com o logo. Fonte: `scripts/inicio/index.html`,
+copiada por `pagina_inicio()`; três páginas num arquivo (`#apresentacao`, `#atividades`, `#contas`), sem link para as demais. `/builder/` é
 o site de development finance para incorporadores da Flórida: cópia estática com `noindex`, fora do `gera_site.py`. `/builder/agent/` (16/12/2026) é o agente de pro forma por conversa: cópia de `proforma-agent/index.html` da pasta do projeto Claude; fora do claude.ai não há IA (sem servidor), então roda no modo de perguntas guiadas. O marketing vai direto para cada página de entrada, que precisa funcionar sozinha:
 `/tech/` (agentes de IA para PMEs, com o contato), `/historia/` (livros comentados: Leituras) e `/economia/`
 (periódicos: Arquivo). As páginas internas continuam em `/arquivo/` e `/leituras/`. `/servicos/` redireciona
