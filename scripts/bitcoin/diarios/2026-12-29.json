@@ -1,0 +1,201 @@
+{
+ "data": "2026-12-29",
+ "parcial": false,
+ "gerado_em": "2026-12-30 06:28 UTC",
+ "domingo": "2026-12-27",
+ "btc_usd": {
+  "fech": 48029.25,
+  "alta": 49240.0,
+  "baixa": 47676.0,
+  "ontem": 48964.52,
+  "domingo": 49249.08,
+  "alta_semana": 49403.66,
+  "baixa_semana": 47646.46
+ },
+ "votos_domingo": 2,
+ "votos_agora": 2,
+ "estrategias": [
+  {
+   "nome": "Média de 40 semanas",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": true,
+   "acionada_usd": null,
+   "ordem": {
+    "tipo": "compra",
+    "nivel_usd": 69664.82
+   }
+  },
+  {
+   "nome": "Cruzamento 10 x 40 semanas",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "IFR semanal (30/70)",
+   "domingo": true,
+   "agora": true,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Rompimento 20 semanas",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": true,
+   "acionada_usd": null,
+   "ordem": {
+    "tipo": "compra",
+    "nivel_usd": 86507.11
+   }
+  },
+  {
+   "nome": "MACD semanal",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Topos e fundos (Dow)",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": true,
+   "acionada_usd": null,
+   "ordem": {
+    "tipo": "compra",
+    "nivel_usd": 86507.11
+   }
+  },
+  {
+   "nome": "Faixas de percentis 52 semanas",
+   "domingo": true,
+   "agora": true,
+   "mudou": false,
+   "book": true,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Consenso 7 x 0",
+   "domingo": true,
+   "agora": true,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Consenso 6 x 1",
+   "domingo": true,
+   "agora": true,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Consenso 5 x 2",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  },
+  {
+   "nome": "Consenso 4 x 3",
+   "domingo": false,
+   "agora": false,
+   "mudou": false,
+   "book": false,
+   "acionada_usd": null,
+   "ordem": null
+  }
+ ],
+ "mercado": {
+  "variaveis": [
+   {
+    "rotulo": "S&P 500",
+    "simbolo": "^GSPC",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 7393.39990234375,
+    "anterior": 7418.97021484375
+   },
+   {
+    "rotulo": "Nasdaq",
+    "simbolo": "^IXIC",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 24936.330078125,
+    "anterior": 25090.630859375
+   },
+   {
+    "rotulo": "Dólar (DXY)",
+    "simbolo": "DX-Y.NYB",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 106.80999755859375,
+    "anterior": 106.4000015258789
+   },
+   {
+    "rotulo": "Ouro",
+    "simbolo": "GC=F",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 3564.199951171875,
+    "anterior": 3603.10009765625
+   },
+   {
+    "rotulo": "Juro de 10 anos dos EUA",
+    "simbolo": "^TNX",
+    "unidade": "pb",
+    "aberto": true,
+    "valor": 5.064000129699707,
+    "anterior": 5.035999774932861
+   },
+   {
+    "rotulo": "VIX (medo na bolsa)",
+    "simbolo": "^VIX",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 15.550000190734863,
+    "anterior": 15.430000305175781
+   },
+   {
+    "rotulo": "Ether (ETH)",
+    "simbolo": "ETH-USD",
+    "unidade": "pct",
+    "aberto": true,
+    "valor": 1535.93,
+    "anterior": 1572.88
+   }
+  ],
+  "erros": [
+   "rss: HTTPError"
+  ],
+  "medo_ganancia": {
+   "valor": 12,
+   "classe": "medo extremo"
+  }
+ },
+ "consideracoes": [
+  "O bitcoin caiu 1,9% no dia, entre US$ 47.676 e US$ 49.240.",
+  "O bitcoin acompanhou as bolsas americanas: a Nasdaq caiu 0,6%.",
+  "O índice do dólar (DXY) subiu 0,4%. Dólar forte costuma pesar sobre o bitcoin.",
+  "O ouro caiu 1,1%.",
+  "O índice Fear & Greed do cripto marcava 12 de 100 (medo extremo)."
+ ]
+}
