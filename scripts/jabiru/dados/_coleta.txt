@@ -1,9 +1,109 @@
-Coleta do mês já feita em 2026-12-15 - só checando as fontes.
-mb_desmatamento 206
-ibge_municipios 200
-ppm_bovinos 200
-embargos 403
-asv 200
-prodes-cerrado-nb 200
-prodes-pantanal-nb 200
-prodes-mata-atlantica-nb 200
+ibge_municipios: 37,797 bytes
+mb_cobertura: 78,296,450 bytes
+zip com: ['MAPBIOMAS_BRAZIL-COL.11-BIOME_STATE_MUNICIPALITY.xlsx']
+aba COVERAGE_11 de ['READ_ME', 'COVERAGE_11', 'PIVOT_COVERAGE', 'METADATA', 'LEGEND_CODE']
+cabeçalho: ['ID', 'COUNTRY', 'BIOME', 'REGION', 'STATE', 'GEOCODE', 'MUNICIPALITY', 'MUNICIPALITY-STATE', 'CLASS', 'CLASS_LEVEL_0', 'CLASS_LEVEL_1', 'CLASS_LEVEL_2', 'CLASS_LEVEL_3', 'CLASS_LEVEL_4', 'Y1985', 'Y1986', 'Y1987', 'Y1988', 'Y1989', 'Y1990'] ...
+mb_desmatamento: 31,841,648 bytes
+aba ANNUAL_DEFORESTATION de ['READ_ME', 'ANNUAL_DEFORESTATION', 'PIVOT_DEFORESTATION', 'METADATA', 'LEGEND']
+cabeçalho: ['COUNTRY', 'BIOME', 'REGION', 'STATE', 'MUNICIPALITY', 'GEOCODE', 'VERSION', 'COLLECTION', 'TRANSITION_CLASS_ID', 'TRANSITION_CLASS_NAME', 'CLASS_ID', 'CLASS_LEVEL_0', 'CLASS_LEVEL_1', 'CLASS_LEVEL_2', 'CLASS_LEVEL_3', 'CLASS_LEVEL_4', 'Y1987', 'Y1988', 'Y1989', 'Y1990'] ...
+ibge_malha: 373,409 bytes
+prodes-cerrado-nb: 14,748,617 bytes
+prodes-cerrado-nb polígonos MS desde 2021 : 9346
+  sem município (fora da malha): 1
+prodes-pantanal-nb: 7,731,654 bytes
+prodes-pantanal-nb polígonos MS desde 2021 : 4014
+  sem município (fora da malha): 1
+prodes-mata-atlantica-nb: 395,808 bytes
+prodes-mata-atlantica-nb polígonos MS desde 2021 : 293
+ERRO em car
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connection.py", line 252, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/connection.py", line 85, in create_connection
+    raise err
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/connection.py", line 73, in create_connection
+    sock.connect(sa)
+TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 783, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1115, in _validate_conn
+    conn.connect()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connection.py", line 853, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connection.py", line 261, in _new_conn
+    raise ConnectTimeoutError(
+urllib3.exceptions.ConnectTimeoutError: (<HTTPSConnection(host='geoserver.car.gov.br', port=443) at 0x7fcf175ddf10>, 'Connection to geoserver.car.gov.br timed out. (connect timeout=120)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 837, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/retry.py", line 564, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='geoserver.car.gov.br', port=443): Max retries exceeded with url: /geoserver/sicar/ows?service=WFS&version=2.0.0&request=GetCapabilities (Caused by ConnectTimeoutError(<HTTPSConnection(host='geoserver.car.gov.br', port=443) at 0x7fcf175ddf10>, 'Connection to geoserver.car.gov.br timed out. (connect timeout=120)'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/economistarenato/economistarenato/scripts/jabiru/coleta_radar.py", line 466, in main
+    try: passos[nome] = f(m)
+                        ^^^^
+  File "/home/runner/work/economistarenato/economistarenato/scripts/jabiru/coleta_radar.py", line 225, in car
+    cap = s.get(CAR_WFS + "?service=WFS&version=2.0.0&request=GetCapabilities", headers=UA, timeout=120)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py", line 717, in send
+    raise ConnectTimeout(e, request=request)
+requests.exceptions.ConnectTimeout: HTTPSConnectionPool(host='geoserver.car.gov.br', port=443): Max retries exceeded with url: /geoserver/sicar/ows?service=WFS&version=2.0.0&request=GetCapabilities (Caused by ConnectTimeoutError(<HTTPSConnection(host='geoserver.car.gov.br', port=443) at 0x7fcf175ddf10>, 'Connection to geoserver.car.gov.br timed out. (connect timeout=120)'))
+
+ERRO em embargos
+Traceback (most recent call last):
+  File "/home/runner/work/economistarenato/economistarenato/scripts/jabiru/coleta_radar.py", line 466, in main
+    try: passos[nome] = f(m)
+                        ^^^^
+  File "/home/runner/work/economistarenato/economistarenato/scripts/jabiru/coleta_radar.py", line 274, in embargos
+    r = baixa("embargos")
+        ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/economistarenato/economistarenato/scripts/jabiru/coleta_radar.py", line 59, in baixa
+    r.raise_for_status()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://dadosabertos.ibama.gov.br/dados/SIFISC/termo_embargo/termo_embargo/termo_embargo_csv.zip
+
+SINAFLOR com geometria: 4359 de 5598
+SINAFLOR total MS (contagem do servidor): 5598
+SINAFLOR MS: 5598 | órgãos: {'Instituto de Meio Ambiente de Mato Grosso do Sul - Imasul': 5578, 'Coordenação de Licenciamento Ambiental de Mineração e Pesquisa Sísmica Terrestre': 10, 'Coordenação de Licenciamento Ambiental de Transportes': 7, 'Serviço de Regularização Ambiental': 2, 'Secretaria Municipal de Meio Ambiente de Inocência / MS': 1}
+  tipos: {'Uso Alternativo do Solo': 5510, 'Autorização de Supressão de Vegetação - ASV': 88}
+  situação: {'Autorização Emitida': 5598}
+  início da validade por ano: {2018: 8, 2019: 24, 2020: 523, 2021: 929, 2022: 624, 2023: 536, 2024: 690, 2025: 1006, 2026: 1258}
+  ASV válidas com polígono: 4359 | área declarada (ha): 1279509
+PRODES 2021–25 dentro de ASV (ha): 167653
+  ...com autorização emitida antes do desmate (ha): 164105
+  autorizações vigentes: 2690 | área (ha): 721914 | ainda não desmatada no PRODES (ha): 675548
+ppm_bovinos: 24,343 bytes
+pam_soja: 26,873 bytes
