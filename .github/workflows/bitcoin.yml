@@ -2,12 +2,9 @@
 # Roda toda segunda às 00:30 UTC (domingo 21h30 em Brasília), depois do fechamento semanal.
 name: Bitcoin - teste dos sinais
 
+# Pausado em 14/12/2026 (site em reformulação, /bitcoin fora do ar): sem agendamento, só roda à mão.
+# Para religar, devolver o bloco "schedule" (e o "push" do teste dos sinais) do histórico do git.
 on:
-  schedule:
-    - cron: "30 0 * * 1"
-  push:
-    branches: [bitcoin-testes]
-    paths: ["scripts/bitcoin/**", ".github/workflows/bitcoin.yml"]
   workflow_dispatch:
 
 permissions:
